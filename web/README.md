@@ -87,6 +87,10 @@ is `null`, which is every ordinary project.
   getter for a canvas whose subject is smaller than itself (the ontology canvas's chosen
   component) — without it, a panel below growing by one row silently zooms the user back out
   from the component they picked to all seventy.
+- **No canvas has a `fitView` prop; `FitOnResize` fits, with a legibility floor.** `minZoom`
+  (0.8 on the boards, 0.6 on the ontology) stops a fit from shrinking cards below readable size —
+  a graph too big for that is shown top-aligned and panned instead. The prop's own fit would run
+  first and undo the floor.
 - **Fitting to nodes that were just replaced does nothing.** Rebuilding the node array — which
   the ontology canvas does whenever the chosen component changes, because the dim styles live
   on the nodes — makes React Flow re-adopt every card as *unmeasured*, and a `fitView` in that
@@ -157,5 +161,8 @@ is `null`, which is every ordinary project.
   mid-condition is not a statement of what was asked.
 - **Materialise is a job, not a request.** Unlimited by default, started automatically, polled at
   2 Hz, cancellable — and cancelling *abandons* rather than halts, which the UI says out loud.
+- **A CSV upload is lifted, not special-cased.** The server turns it into a one-class graph
+  (`service/api/tabular.py`), so every panel works unchanged; the only CSV-aware UI is the lift
+  note in 1·1 (`source.table`) and the dropped-rows note in 1·4. Don't add a table-only path.
 - **The service persists nothing.** A project is a session-scoped workspace in the API process's
   memory; the Export menu is the only durable copy. See Plan 3 W14.

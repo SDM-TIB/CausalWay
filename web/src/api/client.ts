@@ -137,8 +137,28 @@ export interface NodesPayload {
   auto_component: number | null
 }
 
+/** How a CSV was lifted to a one-class graph (G11, `service/api/tabular.py`). */
+export interface TableLift {
+  class_label: string
+  rows: number
+  columns: number
+  id_column: string | null
+  kinds: Record<string, 'numeric' | 'categorical'>
+  not_lifted: string[]
+  start_excluded: string[]
+  missing_cells: number
+  rows_with_missing: number
+  warning: string | null
+}
+
 export interface SchemaPayload {
-  source: { kind: string; name: string; sha256: string | null; bytes: number | null } | null
+  source: {
+    kind: string
+    name: string
+    sha256: string | null
+    bytes: number | null
+    table?: TableLift
+  } | null
   schema: {
     n_classes: number
     n_object_properties: number

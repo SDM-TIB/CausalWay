@@ -159,7 +159,7 @@ export function DensityCurve({
           <text
             x={clamp(sx(clamp(hover, lo, hi)) + 3, 2, width - 26)}
             y={padTop + 8}
-            fontSize={8}
+            fontSize={10}
             fill="var(--ck-muted)"
             fontFamily="var(--ck-mono, ui-monospace)"
           >
@@ -169,10 +169,10 @@ export function DensityCurve({
       )}
 
       {/* Axis extremes: without them the crosshair readout is the only scale on screen. */}
-      <text x={0} y={height - 2} fontSize={7.5} fill="var(--ck-faint)">
+      <text x={0} y={height - 2} fontSize={10} fill="var(--ck-faint)">
         {fmtNum(lo)}
       </text>
-      <text x={width} y={height - 2} fontSize={7.5} fill="var(--ck-faint)" textAnchor="end">
+      <text x={width} y={height - 2} fontSize={10} fill="var(--ck-faint)" textAnchor="end">
         {fmtNum(hi)}
       </text>
     </svg>

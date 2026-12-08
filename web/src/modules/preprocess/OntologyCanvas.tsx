@@ -20,8 +20,8 @@ import { forceLayout, type ForceLink, type ForceNode } from '../../flow/forceLay
 import { ringAngle, useLayoutSync } from '../../flow/useLayoutSync'
 import { Badge, Button, Icon, Info, Panel } from '../../app/ui'
 
-const CLASS_R = 250
-const SAT_R = 195
+const CLASS_R = 200
+const SAT_R = 140
 
 // Card footprints, used as collision radii and to place a centre as a top-left
 // corner.
@@ -93,8 +93,8 @@ function ontologyPositions(nodesData: ReturnType<typeof useStore.getState>['node
       w: cw,
       h: CLASS_H,
       seed: centre[c],
-      charge: -1900,
-      pad: 22,
+      charge: -1200,
+      pad: 18,
     })
     // Fan this class's properties outward from the class, away from the centre
     // of the ring, so the simulation starts with satellites already sorted by
@@ -112,15 +112,18 @@ function ontologyPositions(nodesData: ReturnType<typeof useStore.getState>['node
           x: centre[c].x + SAT_R * Math.cos(a),
           y: centre[c].y + SAT_R * Math.sin(a),
         },
-        charge: -620,
-        pad: 12,
+        charge: -380,
+        pad: 10,
       })
       // Rest lengths are measured edge-to-edge, not centre-to-centre: a fixed
       // centre distance parks a satellite *inside* a wide class card.
       springs.push({
         source: `c:${c}`,
         target: `p:${p.name}`,
-        distance: 105 + cw / 2 + pw / 2,
+        // 105px edge-to-edge left a three-class sample 2000px wide, fitted into an
+        // 800×320 canvas at zoom 0.29 — every label 4px. 55 keeps satellites clear
+        // of their class and of each other (the collider guarantees that), and no more.
+        distance: 55 + cw / 2 + pw / 2,
         strength: 0.85,
       })
     })
@@ -139,7 +142,7 @@ function ontologyPositions(nodesData: ReturnType<typeof useStore.getState>['node
         // much slacker spring produces, since a value-only class has no
         // satellites of its own to anchor it) inflates the bounding box every
         // `fitView` then has to zoom out to cover.
-        distance: gap + (n.join_excluded ? 350 : 270),
+        distance: gap + (n.join_excluded ? 230 : 170),
         strength: n.join_excluded ? 0.26 : 0.45,
       })
     })
@@ -360,8 +363,7 @@ function Canvas() {
       onEdgeClick={(_, e) => e.id.startsWith('o:') && toggleJoin(e.id.slice(2))}
       nodesConnectable={false}
       elementsSelectable
-      fitView
-      fitViewOptions={{ padding: 0.18, maxZoom: 1.1 }}
+      // Fitted by FitOnResize (initial), with a legibility floor — see there.
       minZoom={0.15}
       proOptions={{ hideAttribution: true }}
     >
@@ -378,7 +380,7 @@ function Canvas() {
         </FlowPanel>
       )}
       <Controls showInteractive={false} position="bottom-right" />
-      <FitOnResize focus={focus} />
+      <FitOnResize focus={focus} padding={0.08} minZoom={0.6} initial />
     </ReactFlow>
   )
 }
@@ -399,6 +401,10 @@ export function OntologyCanvas() {
       title="Ontology — classes, properties & relationships"
       flush
       grow
+      // Taller than the default floor: this canvas is where variables are dropped by
+      // clicking their cards, so they have to be drawn large enough to read. The
+      // materialisation panel below scrolls into view instead.
+      floor="clamp(420px, 64vh, 780px)"
       resizeId="ontology-canvas"
       right={
         <div className="flex items-center gap-1.5">
@@ -453,19 +459,24 @@ export function OntologyCanvas() {
         <Legend colour="var(--ck-teal)" label="class" />
         <Legend colour="var(--ck-sky)" label="numeric data property" />
         <Legend colour="var(--ck-amber)" label="string / date data property" />
-        <Legend colour="var(--ck-green)" label="object property — as a causal variable (card)" />
+        <Legend colour="var(--ck-green)" label="object property as variable" />
         <span className="flex items-center gap-1.5">
           <svg width="20" height="8" aria-hidden>
             <path d="M1 4h13" stroke="var(--ck-green)" strokeWidth="2" />
             <path d="M13 1.5 18 4l-5 2.5z" fill="var(--ck-green)" />
           </svg>
-          object property — as a relationship (edge), dashed when not joined
+          as relationship (dashed: not joined)
         </span>
-        <span className="ml-auto">
-          Drag any card. Click a data-property card to drop its column, or a green relationship
-          edge to switch that object property between its two roles — it is a relationship{' '}
-          <em>or</em> a causal variable, never both.
-          {scoping && ' Click a class card to join its component instead.'}
+        {/* The how-to used to be a two-line sentence under the legend, taking canvas
+            height from a panel that is only ~320px tall on a laptop. */}
+        <span className="ml-auto flex items-center gap-1.5">
+          Click a card to drop it
+          <Info topic="Using the ontology canvas">
+            Drag any card. Click a data-property card to drop its column, or a green
+            relationship edge to switch that object property between its two roles — it is a
+            relationship <em>or</em> a causal variable, never both.
+            {scoping && ' Click a class card to join its component instead.'}
+          </Info>
         </span>
       </div>
     </Panel>

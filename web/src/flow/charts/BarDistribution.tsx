@@ -20,7 +20,7 @@ export interface BarDatum {
 
 export function BarDistribution({
   data,
-  rowHeight = 17,
+  rowHeight = 20,
   pickedLabel = null,
   factualLabel = null,
   tone = 'var(--ck-indigo)',
@@ -50,13 +50,13 @@ export function BarDistribution({
               d.ghost === undefined ? '' : ` (prior ${(d.ghost * 100).toFixed(1)}%)`
             }${onPick ? '\nClick to pin this level' : ''}`}
             onClick={onPick ? (e) => { e.stopPropagation(); onPick(d.label) } : undefined}
-            className={`group grid grid-cols-[minmax(0,4.6rem)_1fr_auto] items-center gap-1.5 rounded-[4px] ${
+            className={`group grid grid-cols-[minmax(0,5rem)_1fr_auto] items-center gap-1.5 rounded-[4px] ${
               onPick ? 'cursor-pointer hover:bg-surface3/60' : ''
             }`}
             style={{ height: rowHeight }}
           >
             <span
-              className={`truncate text-[9.5px] leading-none ${
+              className={`truncate text-[11px] leading-none ${
                 picked ? 'font-semibold' : factual ? 'font-medium' : 'text-faint'
               }`}
               style={{ color: picked || factual ? pickedTone : undefined }}
@@ -85,7 +85,7 @@ export function BarDistribution({
             </span>
             {showValues && (
               <span
-                className="w-[2.1rem] text-right font-mono text-[9px] leading-none tabular-nums"
+                className="w-[2.4rem] text-right font-mono text-[11px] leading-none tabular-nums"
                 style={{ color: picked ? pickedTone : 'var(--ck-faint)' }}
               >
                 {fmtPct(d.value)}
@@ -95,7 +95,7 @@ export function BarDistribution({
         )
       })}
       {data.length === 0 && (
-        <li className="py-2 text-center text-[9.5px] text-faint">no levels</li>
+        <li className="py-2 text-center text-[10px] text-faint">no levels</li>
       )}
     </ul>
   )

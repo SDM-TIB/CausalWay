@@ -17,7 +17,7 @@ import { FitOnResize } from '../../flow/FitOnResize'
 import { ring, useLayoutSync } from '../../flow/useLayoutSync'
 import type { ArrowTone } from '../../flow/Defs'
 import type { LedgerEdge } from '../../api/client'
-import { Badge, Button, Empty, Icon, Info, Panel, Tabs } from '../../app/ui'
+import { Badge, Button, ConfirmButton, Empty, Icon, Info, Panel, Tabs } from '../../app/ui'
 
 /** Status colour is never overridden by selection — the two are separate signals. */
 function tone(e: LedgerEdge): ArrowTone {
@@ -72,7 +72,10 @@ function Canvas({ colourBy }: { colourBy: EdgeColouring }) {
     const cols = ledger?.columns ?? []
     const edges = ledger?.edges ?? []
     const maxFreq = Math.max(1, ...edges.map((e) => e.frequency))
-    const r = Math.max(230, cols.length * 46)
+    // Arc length per card ≈ 2πr / n. 46px of radius per node gave ~290px of arc for a
+    // 130px card, so an 11-variable ring needed zoom 0.57 to fit and its labels drew at
+    // 5px. ~200px of arc keeps the cards clear of each other and the ring readable.
+    const r = Math.max(170, (cols.length * 200) / (2 * Math.PI))
 
     const deg: Record<string, { i: number; o: number; sel: number }> = {}
     cols.forEach((c) => (deg[c] = { i: 0, o: 0, sel: 0 }))
@@ -172,14 +175,12 @@ function Canvas({ colourBy }: { colourBy: EdgeColouring }) {
         toggleSelected(s, t)
       }}
       nodesConnectable={false}
-      fitView
-      fitViewOptions={{ padding: 0.2, maxZoom: 1.1 }}
       minZoom={0.15}
       proOptions={{ hideAttribution: true }}
     >
       <Background variant={BackgroundVariant.Dots} gap={22} size={1} color="var(--ck-grid)" />
       <Controls showInteractive={false} position="bottom-right" />
-      <FitOnResize padding={0.2} />
+      <FitOnResize padding={0.1} minZoom={0.8} initial />
     </ReactFlow>
   )
 }
@@ -214,7 +215,7 @@ export function CausalCanvas() {
           {graph && graph.n_edges > 0 && <Badge tone="indigo">{graph.n_edges} selected</Badge>}
           <button
             onClick={() => setShowRuns((o) => !o)}
-            className="rounded-full border border-line bg-surface2 px-2 py-0.5 text-[10.5px] font-medium text-faint transition-colors hover:border-indigo/50 hover:text-indigo"
+            className="rounded-full border border-line bg-surface2 px-2 py-0.5 text-[11px] font-medium text-faint transition-colors hover:border-indigo/50 hover:text-indigo"
           >
             {runs.length} run{runs.length === 1 ? '' : 's'}
           </button>
@@ -249,7 +250,7 @@ export function CausalCanvas() {
         </Button>
         <span className="flex-1" />
         <span className="flex items-center gap-1.5">
-          <span className="text-[10.5px] text-faint">Colour by</span>
+          <span className="text-[11px] text-faint">Colour by</span>
           <Tabs
             value={colourBy}
             onChange={setColourBy}
@@ -259,15 +260,20 @@ export function CausalCanvas() {
             ]}
           />
         </span>
-        <Button size="sm" variant="danger" onClick={clearRuns} disabled={!runs.length}>
+        <ConfirmButton
+          confirmLabel={`Clear ${runs.length} run${runs.length === 1 ? '' : 's'}`}
+          onConfirm={clearRuns}
+          disabled={!runs.length}
+          title="Removes every run and its edges from the ledger. Not recoverable — export first."
+        >
           <Icon name="trash" className="text-[12px]" />
           Clear all runs
-        </Button>
+        </ConfirmButton>
       </div>
       {showRuns && (
         <div className="shrink-0 border-b border-linesoft px-3 py-2">
           {runs.length === 0 ? (
-            <p className="py-2 text-center text-[11.5px] text-faint">
+            <p className="py-2 text-center text-[12px] text-faint">
               No runs yet. Each run appends to the ledger; the graph accumulates.
             </p>
           ) : (

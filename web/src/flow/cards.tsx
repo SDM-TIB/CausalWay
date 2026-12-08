@@ -41,10 +41,10 @@ export function ClassCard({ data }: NodeProps) {
         aria-hidden
       />
       <div className="pl-1.5">
-        <div className="font-mono text-[12.5px] font-semibold leading-tight text-teal">
+        <div className="font-mono text-[13px] font-semibold leading-tight text-teal">
           {d.label}
         </div>
-        <div className="text-[10px] leading-tight text-muted">
+        <div className="text-[11px] leading-tight text-muted">
           class · {d.nProps} propert{d.nProps === 1 ? 'y' : 'ies'}
         </div>
       </div>
@@ -81,10 +81,10 @@ export function PropCard({ data }: NodeProps) {
       title={`${d.full}\nClick to exclude this candidate node`}
     >
       <Ports />
-      <div className={`font-mono text-[11.5px] font-semibold leading-tight ${tone.text}`}>
+      <div className={`font-mono text-[13px] font-semibold leading-tight ${tone.text}`}>
         {d.label}
       </div>
-      <div className="text-[9.5px] leading-tight text-faint">{sub}</div>
+      <div className="text-[11px] leading-tight text-faint">{sub}</div>
     </div>
   )
 }
@@ -113,9 +113,9 @@ export function VarCard({ data }: NodeProps) {
       title={`${d.cls}.${d.prop}\n${d.inDeg} in / ${d.outDeg} out in the ledger · ${d.selectedDeg} selected`}
     >
       <Ports />
-      <div className="text-[9.5px] uppercase leading-tight tracking-wide text-faint">{d.cls}</div>
+      <div className="text-[10px] uppercase leading-tight tracking-wide text-faint">{d.cls}</div>
       <div
-        className={`font-mono text-[12px] font-semibold leading-tight ${live ? 'text-indigo' : 'text-ink'}`}
+        className={`font-mono text-[14px] font-semibold leading-tight ${live ? 'text-indigo' : 'text-ink'}`}
       >
         {d.prop}
       </div>

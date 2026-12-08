@@ -1,4 +1,13 @@
-import { EdgeLabelRenderer, useInternalNode, type EdgeProps, type InternalNode, type Node } from '@xyflow/react'
+import { useCallback } from 'react'
+import {
+  EdgeLabelRenderer,
+  useInternalNode,
+  useStore,
+  type EdgeProps,
+  type InternalNode,
+  type Node,
+  type ReactFlowState,
+} from '@xyflow/react'
 import { arrow, type ArrowTone } from './Defs'
 
 /**
@@ -7,11 +16,15 @@ import { arrow, type ArrowTone } from './Defs'
  * it sensibly. Adapted from React Flow's floating-edges example — the geometry
  * is the standard ellipse/rect intersection, the styling is ours.
  */
-function intersection(from: InternalNode<Node>, to: InternalNode<Node>) {
+function intersection(
+  from: InternalNode<Node>,
+  to: InternalNode<Node>,
+  off: { x: number; y: number } = { x: 0, y: 0 },
+) {
   const w = (from.measured.width ?? 120) / 2
   const h = (from.measured.height ?? 40) / 2
-  const cx = from.internals.positionAbsolute.x + w
-  const cy = from.internals.positionAbsolute.y + h
+  const cx = from.internals.positionAbsolute.x + w + off.x
+  const cy = from.internals.positionAbsolute.y + h + off.y
   const tx = to.internals.positionAbsolute.x + (to.measured.width ?? 120) / 2
   const ty = to.internals.positionAbsolute.y + (to.measured.height ?? 40) / 2
 
@@ -21,6 +34,71 @@ function intersection(from: InternalNode<Node>, to: InternalNode<Node>) {
   if (!denom) return { x: cx, y: cy }
   const a = 1 / denom
   return { x: w * (a * x1 + a * y1) + cx, y: h * (-a * x1 + a * y1) + cy }
+}
+
+/**
+ * Where on a card's border this edge attaches, among the edges sharing that end.
+ *
+ * Every edge used to aim at the card's centre, so three causes of `survival` arriving
+ * from above met at one point and read as one thick arrow — which source was which
+ * could not be seen. The edges sharing an end are ranked by where their other end sits
+ * (left-to-right for edges arriving over the top or bottom, top-to-bottom for the
+ * sides, so they never cross on the way in) and spread along that side. Returned as a
+ * string so the selector is value-stable and an edge only re-renders when its own
+ * slot moves.
+ */
+function useAnchorSlot(node: string, other: string, end: 'source' | 'target'): string {
+  return useStore(
+    useCallback(
+      (s: ReactFlowState) => {
+        const self = s.nodeLookup.get(node)
+        if (!self) return '0/1/v'
+        const peers: string[] = []
+        for (const e of s.edges) {
+          if (e.source === e.target) continue
+          if (end === 'target' && e.target === node) peers.push(e.source)
+          if (end === 'source' && e.source === node) peers.push(e.target)
+        }
+        if (peers.length < 2) return '0/1/v'
+        const centre = (n: InternalNode<Node>) => ({
+          x: n.internals.positionAbsolute.x + (n.measured.width ?? 120) / 2,
+          y: n.internals.positionAbsolute.y + (n.measured.height ?? 40) / 2,
+        })
+        const c = centre(self)
+        const o = s.nodeLookup.get(other)
+        const oc = o ? centre(o) : c
+        const w = self.measured.width ?? 120
+        const h = self.measured.height ?? 40
+        // Which side the other end is on decides the axis to spread along.
+        const vertical = Math.abs(oc.y - c.y) / h >= Math.abs(oc.x - c.x) / w
+        const key = (id: string) => {
+          const n = s.nodeLookup.get(id)
+          const p = n ? centre(n) : c
+          return vertical ? p.x : p.y
+        }
+        const sameSide = peers.filter((id) => {
+          const n = s.nodeLookup.get(id)
+          const p = n ? centre(n) : c
+          const v = Math.abs(p.y - c.y) / h >= Math.abs(p.x - c.x) / w
+          return v === vertical
+        })
+        sameSide.sort((a, b) => key(a) - key(b) || a.localeCompare(b))
+        return `${sameSide.indexOf(other)}/${sameSide.length}/${vertical ? 'v' : 'h'}`
+      },
+      [node, other, end],
+    ),
+  )
+}
+
+function slotOffset(slot: string, n: InternalNode<Node>) {
+  const [i, count, axis] = slot.split('/')
+  const k = Number(i)
+  const total = Number(count)
+  if (total < 2 || k < 0) return { x: 0, y: 0 }
+  const span = axis === 'v' ? (n.measured.width ?? 120) * 0.6 : (n.measured.height ?? 40) * 0.6
+  const step = Math.min(26, span / (total - 1))
+  const d = (k - (total - 1) / 2) * step
+  return axis === 'v' ? { x: d, y: 0 } : { x: 0, y: d }
 }
 
 export interface FloatingEdgeData extends Record<string, unknown> {
@@ -48,6 +126,8 @@ export interface FloatingEdgeData extends Record<string, unknown> {
 export function FloatingEdge({ id, source, target, data, markerEnd: _m }: EdgeProps) {
   const s = useInternalNode(source)
   const t = useInternalNode(target)
+  const outSlot = useAnchorSlot(source, target, 'source')
+  const inSlot = useAnchorSlot(target, source, 'target')
   if (!s || !t) return null
 
   const d = (data ?? {}) as FloatingEdgeData
@@ -67,8 +147,8 @@ export function FloatingEdge({ id, source, target, data, markerEnd: _m }: EdgePr
     lx = x
     ly = y - 40
   } else {
-    const a = intersection(s, t)
-    const b = intersection(t, s)
+    const a = intersection(s, t, slotOffset(outSlot, s))
+    const b = intersection(t, s, slotOffset(inSlot, t))
     // A gentle arc, perpendicular to the chord, so reciprocal pairs (A→B and
     // B→A) never collapse onto the same line — which is exactly the
     // Markov-equivalence conflict the user needs to see as two edges.

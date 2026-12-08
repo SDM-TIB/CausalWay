@@ -22,9 +22,12 @@
   --ck-line: #d8dee8;
   --ck-line-soft: #e6eaf1;
   --ck-text: #0d1219;
-  --ck-muted: #5d6779;
-  --ck-faint: #8b95a7;
-  --ck-teal: #0d9488;
+  /* muted and faint are *text* colours, so both clear 4.5:1 on every surface
+     (faint: 5.44 on surface, 4.63 on surface-3; muted: 7.54 / 6.41). A step
+     between them is kept by darkening muted rather than by letting faint fail. */
+  --ck-muted: #4b5565;
+  --ck-faint: #606a7e;
+  --ck-teal: #0f766e;
   --ck-amber: #b45309;
   --ck-sky: #0369a1;
   --ck-indigo: #4f46e5;
@@ -33,6 +36,8 @@
   --ck-red: #be123c;
   --ck-shadow: 0 1px 2px rgb(13 18 25 / 0.06), 0 8px 24px -12px rgb(13 18 25 / 0.18);
   --ck-grid: #ccd4e0;
+  /* Text on a filled accent (the primary button, the active module chip). */
+  --ck-on-accent: #ffffff;
 }
 
 .dark {
@@ -44,8 +49,8 @@
   --ck-line: #262e3d;
   --ck-line-soft: #1c2330;
   --ck-text: #e7eaf1;
-  --ck-muted: #8f99ad;
-  --ck-faint: #6b7488;
+  --ck-muted: #a3acbe;
+  --ck-faint: #848ea2;
   --ck-teal: #2dd4bf;
   --ck-amber: #f5b942;
   --ck-sky: #38bdf8;
@@ -55,6 +60,25 @@
   --ck-red: #f87171;
   --ck-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.8);
   --ck-grid: #232b39;
+  --ck-on-accent: #0b0e14;
+}
+
+/* Increase Contrast (macOS) / "more contrast" (other platforms). Secondary text
+   moves towards primary and hairlines darken — the hierarchy survives, the
+   low-contrast end of it does not. */
+@media (prefers-contrast: more) {
+  :root {
+    --ck-muted: #2f3846;
+    --ck-faint: #3f4857;
+    --ck-line: #9aa4b6;
+    --ck-line-soft: #b6bfd0;
+  }
+  .dark {
+    --ck-muted: #c9d0dc;
+    --ck-faint: #b6bfd0;
+    --ck-line: #4b5568;
+    --ck-line-soft: #3a4354;
+  }
 }
 
 @theme inline {
@@ -74,6 +98,7 @@
   --color-green: var(--ck-green);
   --color-orange: var(--ck-orange);
   --color-red: var(--ck-red);
+  --color-onaccent: var(--ck-on-accent);
 
   --font-sans: ui-sans-serif, -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;

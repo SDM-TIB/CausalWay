@@ -143,7 +143,7 @@ export function PriorsPanel() {
                 </div>
                 {v.schema_text && (
                   <p
-                    className="mb-1.5 line-clamp-2 text-[10.5px] leading-snug text-faint"
+                    className="mb-1.5 line-clamp-2 text-[11px] leading-snug text-faint"
                     title={v.schema_text}
                   >
                     from the T-Box: {v.schema_text}
@@ -154,7 +154,7 @@ export function PriorsPanel() {
                   onChange={(e) => setText((t) => ({ ...t, [v.column]: e.target.value }))}
                   rows={2}
                   placeholder="Override with your own description…"
-                  className="mb-1 w-full rounded-lg border border-line bg-surface2 px-2 py-1 text-[11.5px] text-ink transition-colors hover:border-faint/60 focus:border-indigo focus:outline-none"
+                  className="mb-1 w-full rounded-lg border border-line bg-surface2 px-2 py-1 text-[12px] text-ink transition-colors hover:border-faint/60 focus:border-indigo focus:outline-none"
                 />
                 <Input
                   value={qids[v.column] ?? ''}
@@ -197,8 +197,9 @@ export function PriorsPanel() {
         />
       </div>
 
+      {/* Bordered: this one spends money (an LLM call per pair), and the module's
+          filled button is the hand-off to inference. */}
       <Button
-        variant="primary"
         className="w-full"
         disabled={!!busy || !priors?.llm_configured || overBudget}
         onClick={() => estimatePriors(useKg)}

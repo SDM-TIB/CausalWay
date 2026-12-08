@@ -44,6 +44,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from service.api import bundle  # noqa: E402
+from service.api import tabular  # noqa: E402
 
 from causalway import bgp  # noqa: E402
 from causalway.constraints import EdgeConstraint, render_label  # noqa: E402
@@ -63,7 +64,14 @@ SAMPLE_DIR = REPO_ROOT / "kgs" / "ttls"
 SAMPLES = {
     "synthetic_clinic": SAMPLE_DIR / "synthetic_clinic.ttl",
     "sclc_patients": SAMPLE_DIR / "SCLC_patients.ttl",
+    # Flat tables, lifted on load exactly like an uploaded CSV (see tabular.py):
+    # one click to try the CSV path without hunting for a file.
+    "metabolic_clinic (csv)": REPO_ROOT / "kgs" / "csvs" / "metabolic_clinic.csv",
+    "child (csv)": REPO_ROOT / "kgs" / "csvs" / "child.csv",
 }
+
+#: Suffixes read as a flat table and lifted to a one-class graph (G11).
+TABLE_SUFFIXES = {".csv", ".tsv"}
 
 app = FastAPI(title="CausalWay web service (Module 1 slice)")
 app.add_middleware(
@@ -476,6 +484,9 @@ def add_sample_source(pid: str, body: SampleSource):
     if path is None or not path.exists():
         raise HTTPException(404, f"Unknown sample '{body.sample_id}'")
     data = path.read_bytes()
+    if path.suffix.lower() in TABLE_SUFFIXES:
+        _attach_file(p, data, path.name, {"kind": "sample"})
+        return _schema_payload(p)
     schema = resolve_schema(str(path))
     _set_schema(p, schema, {
         "kind": "sample", "name": path.name, "sha256": _sha256_bytes(data),
@@ -484,24 +495,63 @@ def add_sample_source(pid: str, body: SampleSource):
     return _schema_payload(p)
 
 
+def _lift_if_table(data: bytes, filename: str) -> tuple[bytes, str, Optional[dict]]:
+    """A CSV becomes N-Triples before anything parses it (G11, `tabular.py`).
+
+    Returns the bytes to parse, the suffix to parse them as, and the lift report
+    (None for an RDF file). The source record keeps the *CSV's* sha256, not the
+    lifted graph's: that is the file the user holds, so it is the one a bundle
+    re-attach will be offered and must match.
+    """
+    suffix = Path(filename or "upload.ttl").suffix.lower() or ".ttl"
+    if suffix not in TABLE_SUFFIXES:
+        return data, suffix, None
+    try:
+        nt, report = tabular.lift_csv(data)
+    except tabular.TabularError as exc:
+        raise HTTPException(400, f"Could not read '{filename}' as a table: {exc}") from exc
+    return nt.encode("utf-8"), ".nt", {**report.to_dict(), "_prop_iris": report.prop_iris}
+
+
+def _apply_table_defaults(p: ProjectState, table: Optional[dict]) -> None:
+    """Start the lift's extra identifier-like columns excluded (visible, reversible)."""
+    if not table:
+        return
+    iris = table.pop("_prop_iris", {})
+    drop = {iris[c] for c in table.get("start_excluded", []) if c in iris}
+    p.excluded |= {n.name for n in p.nodes if str(n.prop) in drop}
+
+
+def _attach_file(p: ProjectState, data: bytes, filename: str, meta: dict) -> str:
+    """Parse an uploaded (or sample) file — RDF or a lifted table — into the project.
+
+    Returns the path the source now lives at. The temp file is deliberately not
+    deleted: module 3 re-reads the source to materialise independently (Plan 2
+    §3.3), so it has to outlive the request.
+    """
+    parse_bytes, suffix, table = _lift_if_table(data, filename)
+    handle, path = tempfile.mkstemp(suffix=suffix, prefix="causalway-src-")
+    with os.fdopen(handle, "wb") as fh:
+        fh.write(parse_bytes)
+    try:
+        schema = resolve_schema(path)
+    except Exception as exc:  # noqa: BLE001 — surfaced to the UI verbatim
+        os.unlink(path)
+        raise HTTPException(400, f"Could not parse '{filename}': {exc}") from exc
+    source = {"kind": "file", "name": filename, "sha256": _sha256_bytes(data),
+              "bytes": len(data), **meta}
+    if table is not None:
+        source["table"] = table
+    _set_schema(p, schema, source, source_ref=path)
+    _apply_table_defaults(p, table)
+    return path
+
+
 @app.post("/api/projects/{pid}/sources/upload")
 async def upload_source(pid: str, file: UploadFile = File(...)):
     p = _get_project(pid)
     data = await file.read()
-    suffix = Path(file.filename or "upload.ttl").suffix or ".ttl"
-    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
-        tmp.write(data)
-        tmp_path = tmp.name
-    try:
-        schema = resolve_schema(tmp_path)
-    except Exception as exc:  # noqa: BLE001 — surfaced to the UI verbatim
-        raise HTTPException(400, f"Could not parse '{file.filename}': {exc}") from exc
-    # The temp file is deliberately not deleted: module 3 re-reads the source to
-    # materialise independently (Plan 2 §3.3), so the upload has to outlive this request.
-    _set_schema(p, schema, {
-        "kind": "file", "name": file.filename, "sha256": _sha256_bytes(data),
-        "bytes": len(data),
-    }, source_ref=tmp_path)
+    _attach_file(p, data, file.filename or "upload.ttl", {})
     return _schema_payload(p)
 
 
@@ -3950,11 +4000,10 @@ def _curated_turtle(p: ProjectState) -> str:
 # --------------------------------------------------------------------------- #
 # W27 — the vocabulary, served
 #
-# `http://sdm-causalway.org/` does not dereference and this project does not
-# control the domain, so a consumer of an exported TTL has no way to look up
-# what `cw:predictedValue` means. Serving the ontology here is the honest
-# substitute: wherever this service is deployed, `GET /api/vocab` is a URL that
-# returns the term definitions.
+# `https://w3id.org/causalway/` is a w3id.org permanent identifier that redirects to
+# the published `causalway/ontology.ttl` (docs/w3id/). Serving the ontology here as
+# well means a deployment answers term look-ups by itself, with the definitions of
+# the exact version it runs: `GET /api/vocab` returns them.
 #
 # It is generated by `vocabulary()` on each request rather than read from
 # `causalway/ontology.ttl`, so what the service serves is by construction what
@@ -4642,10 +4691,12 @@ async def reattach_source(pid: str, file: UploadFile = File(...), force: bool = 
     except bundle.BundleError as exc:
         raise HTTPException(409, str(exc)) from exc
 
-    suffix = Path(file.filename or "source.ttl").suffix or ".ttl"
+    # A CSV is lifted the same way it was the first time; the lift is a pure
+    # function of the bytes, so a matching hash means matching entity IRIs.
+    parse_bytes, suffix, table = _lift_if_table(data, file.filename or "source.ttl")
     handle, path = tempfile.mkstemp(suffix=suffix, prefix="causalway-src-")
     with os.fdopen(handle, "wb") as fh:
-        fh.write(data)
+        fh.write(parse_bytes)
 
     keep_model = p.model
     try:
@@ -4656,9 +4707,11 @@ async def reattach_source(pid: str, file: UploadFile = File(...), force: bool = 
 
     excluded, excluded_joins = set(p.excluded), set(p.excluded_joins)
     selected, manual, layouts = list(p.selected_edges), list(p.manual_edges), p.layouts
+    if table is not None:
+        table.pop("_prop_iris", None)
     _set_schema(p, schema, {
         "kind": "file", "name": file.filename, "sha256": digest,
-        "reattached": True,
+        "reattached": True, **({"table": table} if table is not None else {}),
     }, path)
     # `_set_schema` resets curation to defaults, which is right for a *new*
     # source and wrong here: this is the same KG the curation was made against,

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useStore } from '../../stores/useStore'
 import { AppShell } from '../../app/AppShell'
-import { Button, Empty, Icon, Note, Panel } from '../../app/ui'
+import { Button, Empty, Icon, Note, Panel, Select } from '../../app/ui'
 import { BoardLegend, QueryBoard, defaultValue, useBoardMenu } from '../query/QueryBoard'
 import { BoardContextMenu } from '../query/BoardContextMenu'
 import { CommandBar } from '../query/CommandBar'
@@ -250,7 +250,7 @@ function AssignmentsPanel() {
           >
             <div className="mb-1 flex items-baseline gap-1.5">
               <span
-                className={`font-mono text-[9.5px] font-semibold ${orange ? 'text-orange' : 'text-green'}`}
+                className={`font-mono text-[10px] font-semibold ${orange ? 'text-orange' : 'text-green'}`}
               >
                 {orange ? 'do' : '='}
               </span>
@@ -266,17 +266,18 @@ function AssignmentsPanel() {
               </button>
             </div>
             {levels?.length ? (
-              <select
+              <Select
+                compact
                 value={String(a.value)}
+                aria-label={`Value of ${node}`}
                 onChange={(e) => assign(node, a.mode, e.target.value)}
-                className="h-7 w-full rounded-lg border border-line bg-surface2 px-1.5 text-[11.5px] text-ink focus:border-indigo focus:outline-none"
               >
                 {levels.map((l) => (
                   <option key={l} value={l}>
                     {l}
                   </option>
                 ))}
-              </select>
+              </Select>
             ) : (
               <input
                 type="number"
@@ -285,8 +286,9 @@ function AssignmentsPanel() {
                 placeholder={
                   dist?.min !== undefined ? `${dist.min} – ${dist.max}` : undefined
                 }
+                aria-label={`Value of ${node}`}
                 onChange={(e) => assign(node, a.mode, Number(e.target.value))}
-                className="h-7 w-full rounded-lg border border-line bg-surface2 px-1.5 text-[11.5px] text-ink focus:border-indigo focus:outline-none"
+                className="h-7 w-full rounded-lg border border-line bg-surface2 px-1.5 text-[12px] text-ink transition-colors hover:border-faint/60 focus:border-indigo focus:outline-none"
               />
             )}
           </div>

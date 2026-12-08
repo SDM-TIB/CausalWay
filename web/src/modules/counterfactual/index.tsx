@@ -237,16 +237,44 @@ export function CounterfactualModule() {
           title={menuNode}
           onClose={close}
           items={[
-            {
-              label: current ? 'Change the hypothetical' : 'Hypothetical intervention',
-              hint: `What if this unit had had a different ${menuNode.split('.').pop()}?`,
-              tone: 'orange',
-              onSelect: () =>
-                setHypothetical(
-                  menuNode,
-                  current?.value ?? baseline?.[menuNode] ?? defaultValue(model, menuNode, dist),
-                ),
-            },
+            /* A categorical offers its levels directly. The single "Hypothetical
+               intervention" item used to start from the unit's *factual* value, so the
+               first counterfactual anyone asked was do(smoking = Yes) for a smoker — a
+               question whose answer is the unit itself. The factual level is listed,
+               marked, and disabled: you cannot set something to what it already is. */
+            ...((model.levels[menuNode]?.length ?? 0) > 0
+              ? [
+                  {
+                    label: `What if ${menuNode.split('.').pop()} had been…`,
+                    heading: true,
+                    onSelect: () => {},
+                  },
+                  ...model.levels[menuNode].map((lv) => {
+                    const isFactual = baseline?.[menuNode] !== undefined &&
+                      String(baseline[menuNode]) === lv
+                    const isCurrent = current !== undefined && String(current.value) === lv
+                    return {
+                      label: lv,
+                      hint: isFactual ? 'factual — what actually happened' : undefined,
+                      tone: 'orange' as const,
+                      checked: isCurrent,
+                      disabled: isFactual || isCurrent,
+                      onSelect: () => setHypothetical(menuNode, lv),
+                    }
+                  }),
+                ]
+              : [
+                  {
+                    label: current ? 'Change the hypothetical' : 'Hypothetical intervention',
+                    hint: 'Then click the curve at the value you want.',
+                    tone: 'orange' as const,
+                    onSelect: () =>
+                      setHypothetical(
+                        menuNode,
+                        current?.value ?? baseline?.[menuNode] ?? defaultValue(model, menuNode, dist),
+                      ),
+                  },
+                ]),
             {
               label: 'Release',
               tone: 'red',

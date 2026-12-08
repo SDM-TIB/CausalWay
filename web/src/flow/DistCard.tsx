@@ -82,7 +82,9 @@ const ROLE = {
   },
 } as const
 
-const CARD_W = 176
+// Sized for 13px names and 11px levels — the floor the board's zoom is held at (0.8)
+// still draws them at ≥ 9–10px, where 176px cards at zoom 0.6 drew 9px text at 5px.
+const CARD_W = 204
 
 export function DistCard({ data }: NodeProps) {
   const d = data as unknown as DistCardData
@@ -124,7 +126,7 @@ export function DistCard({ data }: NodeProps) {
           annotation *on* the unit rather than as another of its properties. */}
       {d.hypothetical !== null && d.hypothetical !== undefined && (
         <div
-          className="absolute inset-x-0 bottom-[calc(100%+7px)] flex items-center gap-1 rounded-full border border-dashed border-orange px-2 py-[2px] text-[9.5px] text-orange"
+          className="absolute inset-x-0 bottom-[calc(100%+7px)] flex items-center gap-1 rounded-full border border-dashed border-orange px-2 py-[2px] text-[11px] text-orange"
           style={{ background: 'color-mix(in srgb, var(--ck-orange) 12%, var(--ck-surface))' }}
         >
           <span className="min-w-0 flex-1 truncate">
@@ -153,12 +155,12 @@ export function DistCard({ data }: NodeProps) {
         <Handle type="target" position={Position.Left} isConnectable={false} />
         <Handle type="source" position={Position.Right} isConnectable={false} />
 
-        <header className="flex items-baseline gap-1.5 border-b border-linesoft px-2 py-1">
-          <span className="truncate text-[8.5px] uppercase leading-none tracking-wide text-faint">
+        <header className="flex items-baseline gap-1.5 border-b border-linesoft px-2.5 py-1.5">
+          <span className="truncate text-[10px] uppercase leading-none tracking-wide text-faint">
             {d.cls}
           </span>
           <span
-            className={`min-w-0 flex-1 truncate font-mono text-[11px] font-semibold leading-none ${
+            className={`min-w-0 flex-1 truncate font-mono text-[13px] font-semibold leading-none ${
               d.role === 'free' ? 'text-ink' : r.text
             }`}
             title={d.node}
@@ -166,18 +168,18 @@ export function DistCard({ data }: NodeProps) {
             {d.prop}
           </span>
           {r.tag && (
-            <span className={`shrink-0 font-mono text-[8.5px] font-semibold ${r.text}`}>
+            <span className={`shrink-0 font-mono text-[11px] font-semibold ${r.text}`}>
               {r.tag}
             </span>
           )}
         </header>
 
-        <div className="px-2 py-1.5">
+        <div className="px-2.5 py-1.5">
           {numeric ? (
             <DensityCurve
               x={gridX}
               y={gridY}
-              width={CARD_W - 16}
+              width={CARD_W - 20}
               height={56}
               pinned={d.value === null ? null : Number(d.value)}
               pinnedTone={pinnedTone}
@@ -185,7 +187,7 @@ export function DistCard({ data }: NodeProps) {
               onPick={(v) => d.onPick(d.node, v)}
               overlays={
                 ghosted && d.posterior
-                  ? priorOverlay(d.prior?.x, d.prior?.y, domain, CARD_W - 16, 56)
+                  ? priorOverlay(d.prior?.x, d.prior?.y, domain, CARD_W - 20, 56)
                   : null
               }
             />
@@ -200,7 +202,7 @@ export function DistCard({ data }: NodeProps) {
           )}
         </div>
 
-        <footer className="flex items-baseline gap-1.5 border-t border-linesoft px-2 py-[3px] text-[9px]">
+        <footer className="flex items-baseline gap-1.5 border-t border-linesoft px-2.5 py-[3px] text-[11px]">
           <span className="truncate text-faint">
             {numeric
               ? dist?.mean === null || dist?.mean === undefined
@@ -231,9 +233,9 @@ export function DistCard({ data }: NodeProps) {
 /** React Flow needs a height before the card renders, or the layout overlaps itself. */
 export function distCardHeight(dtype: string, nLevels: number): number {
   const body = dtype === 'categorical' || dtype === 'ordinal'
-    ? Math.max(24, nLevels * 19)
+    ? Math.max(24, nLevels * 22)
     : 56
-  return 20 + body + 12 + 14
+  return 26 + body + 12 + 19
 }
 
 export const distCardWidth = CARD_W

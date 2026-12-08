@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useStore } from '../stores/useStore'
 import { PanelResizer } from './Resize'
 
@@ -26,6 +34,13 @@ const PATHS: Record<string, ReactNode> = {
     </>
   ),
   moon: <path d="M16.5 12.4A7 7 0 0 1 7.6 3.5a7 7 0 1 0 8.9 8.9Z" />,
+  // Half-filled disc: "follows the system appearance".
+  contrast: (
+    <>
+      <circle cx="10" cy="10" r="7" />
+      <path d="M10 3a7 7 0 0 0 0 14Z" fill="currentColor" />
+    </>
+  ),
   download: (
     <>
       <path d="M10 2.6v9.6M6.2 8.6 10 12.4l3.8-3.8" />
@@ -133,12 +148,12 @@ export function Button({
     'inline-flex items-center justify-center gap-1.5 rounded-lg font-medium ' +
     'transition-[background-color,border-color,color,box-shadow] duration-150 ' +
     'disabled:opacity-40 disabled:pointer-events-none select-none border'
-  const sizes = { sm: 'h-7 px-2 text-[11.5px]', md: 'h-8 px-3 text-[12.5px]' }[size]
+  const sizes = { sm: 'h-7 px-2 text-[12px]', md: 'h-8 px-3 text-[13px]' }[size]
   const variants = {
     default:
       'border-line bg-surface2 text-ink hover:bg-surface3 hover:border-faint/60 active:translate-y-px',
     primary:
-      'border-transparent bg-indigo text-white shadow-sm hover:brightness-110 active:translate-y-px dark:text-[#0b0e14]',
+      'border-transparent bg-indigo text-onaccent shadow-sm hover:brightness-110 active:translate-y-px',
     ghost: 'border-transparent text-muted hover:bg-surface2 hover:text-ink',
     danger: 'border-line bg-surface2 text-red hover:bg-red/10 hover:border-red/40',
   }[variant]
@@ -151,6 +166,93 @@ export function IconButton({
   ...rest
 }: BtnProps & { label: string; name?: keyof typeof PATHS }) {
   return <Button aria-label={label} title={label} {...rest} className={`!px-2 ${rest.className ?? ''}`} />
+}
+
+/**
+ * A destructive action that asks once, in place.
+ *
+ * The service persists nothing (W14), so "Clear all runs" or "Discard the trained
+ * model" is unrecoverable — a fit that took twenty seconds, or a priors run that
+ * spent real LLM calls, is simply gone. A modal alert would be heavier than the act
+ * deserves; instead the button turns into "Confirm / Cancel" where it stands. The
+ * armed state does not time out (HIG: avoid time-boxed controls) — it disarms when
+ * focus or the pointer goes elsewhere, or on Escape.
+ */
+export function ConfirmButton({
+  confirmLabel,
+  onConfirm,
+  children,
+  className = '',
+  size = 'sm',
+  disabled,
+  title,
+}: {
+  confirmLabel: string
+  onConfirm: () => void
+  children: ReactNode
+  className?: string
+  size?: 'sm' | 'md'
+  disabled?: boolean
+  title?: string
+}) {
+  const [armed, setArmed] = useState(false)
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!armed) return
+    const onDoc = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setArmed(false)
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setArmed(false)
+    document.addEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [armed])
+  useEffect(() => {
+    if (disabled) setArmed(false)
+  }, [disabled])
+
+  if (!armed) {
+    return (
+      <span ref={ref} className={`inline-flex ${className}`}>
+        <Button
+          size={size}
+          variant="danger"
+          disabled={disabled}
+          title={title}
+          className="w-full"
+          onClick={() => setArmed(true)}
+        >
+          {children}
+        </Button>
+      </span>
+    )
+  }
+  return (
+    <span ref={ref} className={`inline-flex gap-1 ${className}`} role="group" aria-label="Confirm">
+      <Button
+        size={size}
+        variant="ghost"
+        autoFocus
+        className="flex-1"
+        onClick={() => setArmed(false)}
+      >
+        Cancel
+      </Button>
+      <Button
+        size={size}
+        className="flex-1 !border-red/50 !bg-red/12 !text-red hover:!bg-red/20"
+        onClick={() => {
+          setArmed(false)
+          onConfirm()
+        }}
+      >
+        {confirmLabel}
+      </Button>
+    </span>
+  )
 }
 
 /* ------------------------------------------------------------------ *
@@ -184,6 +286,14 @@ export function IconButton({
  * no number, because numbering it implies an order to do it in that does not
  * exist.
  * ------------------------------------------------------------------ */
+/**
+ * The panel a `?` sits in, so its accessible name can say what it explains.
+ * Every help button used to be called "Why this matters" — six identical names
+ * in the first twelve tab stops of module 2, which a screen reader cannot tell
+ * apart. Read from context rather than threaded through forty call sites.
+ */
+const PanelTitle = createContext<string | null>(null)
+
 export function Panel({
   title,
   step,
@@ -194,6 +304,7 @@ export function Panel({
   bodyClass = '',
   flush,
   grow,
+  floor,
   resizeId,
 }: {
   title?: ReactNode
@@ -205,12 +316,16 @@ export function Panel({
   bodyClass?: string
   flush?: boolean
   grow?: boolean
+  /** Overrides the `grow` panel's minimum height (default `clamp(320px, 52vh, 720px)`). */
+  floor?: string
   resizeId?: string
 }) {
   const override = useStore((s) => (resizeId ? s.panelHeight[resizeId] : undefined))
   const stretch = grow || override !== undefined
+  const titleText = typeof title === 'string' ? title : null
 
   return (
+    <PanelTitle.Provider value={titleText}>
     <section
       className={`themed rounded-xl border border-line bg-surface shadow-[var(--ck-shadow)] ${
         stretch ? 'flex flex-col' : ''
@@ -224,7 +339,7 @@ export function Panel({
       style={
         override === undefined
           ? grow
-            ? { minHeight: 'clamp(320px, 52vh, 720px)' }
+            ? { minHeight: floor ?? 'clamp(320px, 52vh, 720px)' }
             : undefined
           : { height: override, flex: '0 0 auto' }
       }
@@ -232,7 +347,7 @@ export function Panel({
       {title && (
         <header className="flex shrink-0 items-center gap-2 border-b border-linesoft px-3 py-2">
           {step !== undefined && (
-            <span className="grid size-5 shrink-0 place-items-center rounded-md bg-indigo/12 font-mono text-[10.5px] font-semibold text-indigo">
+            <span className="grid size-5 shrink-0 place-items-center rounded-md bg-indigo/12 font-mono text-[11px] font-semibold text-indigo">
               {step}
             </span>
           )}
@@ -254,6 +369,7 @@ export function Panel({
       )}
       {resizeId && <PanelResizer id={resizeId} />}
     </section>
+    </PanelTitle.Provider>
   )
 }
 
@@ -282,18 +398,26 @@ export function Field({
 }
 
 const control =
-  'w-full h-8 rounded-lg border border-line bg-surface2 px-2 text-[12.5px] text-ink ' +
+  'w-full h-8 rounded-lg border border-line bg-surface2 px-2 text-[13px] text-ink ' +
   'transition-colors hover:border-faint/60 focus:border-indigo focus:outline-none'
 
 export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${control} ${props.className ?? ''}`} />
 }
 
-export function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
+/**
+ * The one select. `compact` is for selects that sit in a dense row (the unit's
+ * constraints, a pinned value) — it used to be a hand-rolled native <select> with
+ * the OS chevron, which looked foreign beside this one, most of all in dark mode.
+ */
+export function Select({
+  compact,
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement> & { compact?: boolean }) {
   return (
     <select
       {...props}
-      className={`${control} appearance-none bg-[length:14px] bg-[right_6px_center] bg-no-repeat pr-6 ${props.className ?? ''}`}
+      className={`${control} ${compact ? '!h-7 !text-[12px] !pl-1.5' : ''} appearance-none bg-[length:14px] bg-[right_6px_center] bg-no-repeat pr-6 ${props.className ?? ''}`}
       style={{
         backgroundImage:
           "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238f99ad' stroke-width='1.6' stroke-linecap='round'><path d='M6 8l4 4 4-4'/></svg>\")",
@@ -365,7 +489,7 @@ export function Badge({
 
 export function StatGrid({ rows }: { rows: [ReactNode, ReactNode][] }) {
   return (
-    <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-[3px] text-[11.5px]">
+    <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-[3px] text-[12px]">
       {rows.map(([k, v], i) => (
         <div key={i} className="contents">
           <dt className="truncate text-muted">{k}</dt>
@@ -400,7 +524,7 @@ export function Tabs<T extends string>({
         <button
           key={t.id}
           onClick={() => onChange(t.id)}
-          className={`rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+          className={`rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors ${
             value === t.id ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
           }`}
         >
@@ -412,7 +536,9 @@ export function Tabs<T extends string>({
 }
 
 /** Methodological prose lives behind these, one `?` at a time (Plan 3 §11). */
-export function Info({ children }: { children: ReactNode }) {
+export function Info({ children, topic }: { children: ReactNode; topic?: string }) {
+  const panel = useContext(PanelTitle)
+  const about = topic ?? panel
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
@@ -420,20 +546,32 @@ export function Info({ children }: { children: ReactNode }) {
     const onDoc = (e: MouseEvent) => {
       if (!ref.current?.contains(e.target as Node)) setOpen(false)
     }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     document.addEventListener('mousedown', onDoc)
-    return () => document.removeEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
   }, [open])
   return (
     <span ref={ref} className="relative inline-block align-middle">
+      {/* 20×20 hit area (the macOS minimum) around a 16px glyph. */}
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label="Why this matters"
-        className="grid size-[15px] place-items-center rounded-full border border-line text-[9px] font-semibold text-faint transition-colors hover:border-indigo/50 hover:text-indigo"
+        aria-label={about ? `About ${about.toLowerCase()}` : 'More information'}
+        aria-expanded={open}
+        className="group grid size-5 place-items-center rounded-full"
       >
-        ?
+        <span className="grid size-4 place-items-center rounded-full border border-line text-[10px] font-semibold text-faint transition-colors group-hover:border-indigo/50 group-hover:text-indigo">
+          ?
+        </span>
       </button>
       {open && (
-        <span className="ck-enter absolute right-0 top-5 z-50 block w-64 rounded-lg border border-line bg-surface p-2.5 text-[11.5px] leading-relaxed text-muted shadow-[var(--ck-shadow)]">
+        <span
+          role="note"
+          className="ck-enter absolute right-0 top-6 z-50 block w-72 rounded-lg border border-line bg-surface p-2.5 text-[12px] leading-relaxed text-muted shadow-[var(--ck-shadow)]"
+        >
           {children}
         </span>
       )}
@@ -469,8 +607,156 @@ export function Note({
     ok: 'border-green/30 bg-green/8 text-green',
   }[tone]
   return (
-    <p className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] leading-relaxed ${tones}`}>
+    <p className={`rounded-lg border px-2.5 py-1.5 text-[12px] leading-relaxed ${tones}`}>
       {children}
     </p>
+  )
+}
+
+/**
+ * A searchable picker, for lists too long to scroll: entities, mostly.
+ *
+ * A native <select> over four hundred `patient_N` IRIs in arrival order is not a way
+ * to find patient 13. This filters as you type, sorts naturally (patient_9 before
+ * patient_10), groups by class, and keeps the keyboard model of a combobox:
+ * ↑/↓ to move, Enter to choose, Escape to close.
+ */
+export function Combobox({
+  value,
+  options,
+  onChange,
+  placeholder = 'Search…',
+  disabled,
+  limit = 80,
+}: {
+  value: string | null
+  options: { value: string; label: string; group?: string }[]
+  onChange: (v: string | null) => void
+  placeholder?: string
+  disabled?: boolean
+  limit?: number
+}) {
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+  const [hi, setHi] = useState(0)
+  const ref = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const collator = useMemo(() => new Intl.Collator(undefined, { numeric: true }), [])
+
+  const sorted = useMemo(
+    () =>
+      [...options].sort(
+        (a, b) =>
+          collator.compare(a.group ?? '', b.group ?? '') || collator.compare(a.label, b.label),
+      ),
+    [options, collator],
+  )
+  const matches = useMemo(() => {
+    const needle = q.trim().toLowerCase()
+    const hit = needle
+      ? sorted.filter((o) => `${o.group ?? ''} ${o.label}`.toLowerCase().includes(needle))
+      : sorted
+    return hit
+  }, [sorted, q])
+  const shown = matches.slice(0, limit)
+  const current = options.find((o) => o.value === value) ?? null
+
+  useEffect(() => {
+    if (!open) return
+    const onDoc = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onDoc)
+    return () => document.removeEventListener('mousedown', onDoc)
+  }, [open])
+  useEffect(() => setHi(0), [q])
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-i="${hi}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [hi])
+
+  const choose = (v: string) => {
+    onChange(v)
+    setOpen(false)
+    setQ('')
+  }
+
+  return (
+    <div ref={ref} className="relative">
+      <input
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+        disabled={disabled}
+        value={open ? q : current ? `${current.group ? `${current.group} · ` : ''}${current.label}` : ''}
+        placeholder={current ? undefined : placeholder}
+        onFocus={() => setOpen(true)}
+        onChange={(e) => {
+          setQ(e.target.value)
+          setOpen(true)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            setOpen(true)
+            setHi((h) => Math.min(h + 1, shown.length - 1))
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault()
+            setHi((h) => Math.max(h - 1, 0))
+          } else if (e.key === 'Enter' && open && shown[hi]) {
+            e.preventDefault()
+            choose(shown[hi].value)
+          } else if (e.key === 'Escape') {
+            setOpen(false)
+            setQ('')
+          }
+        }}
+        className={`${control} pr-6`}
+      />
+      <Icon
+        name="chevron"
+        className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[14px] text-faint"
+      />
+      {open && (
+        <ul
+          ref={listRef}
+          role="listbox"
+          className="ck-enter absolute inset-x-0 top-[calc(100%+4px)] z-50 max-h-72 overflow-y-auto rounded-lg border border-line bg-surface p-1 shadow-[var(--ck-shadow)]"
+        >
+          {shown.map((o, i) => {
+            const header = o.group && (i === 0 || shown[i - 1].group !== o.group)
+            return (
+              <li key={o.value} role="presentation">
+                {header && (
+                  <div className="px-2 pb-0.5 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-faint">
+                    {o.group}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={o.value === value}
+                  data-i={i}
+                  onMouseEnter={() => setHi(i)}
+                  onClick={() => choose(o.value)}
+                  className={`block w-full truncate rounded-md px-2 py-1 text-left font-mono text-[12px] ${
+                    i === hi ? 'bg-indigo/12 text-indigo' : 'text-ink'
+                  }`}
+                >
+                  {o.label}
+                </button>
+              </li>
+            )
+          })}
+          {matches.length === 0 && (
+            <li className="px-2 py-1.5 text-[12px] text-faint">No match for “{q}”.</li>
+          )}
+          {matches.length > shown.length && (
+            <li className="px-2 py-1.5 text-[11px] text-faint">
+              {matches.length - shown.length} more — keep typing to narrow.
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
   )
 }
