@@ -55,11 +55,14 @@ request: the messages and parameters sent, the answer, reasoning, log-probabilit
 method asks for them, token usage, and the provider that served it. It contains no keys and no
 instance data, only the benchmark variables' labels and Wikidata context.
 
-It is not in git (about 250 MB unpacked). It is attached to the GitHub release as one archive:
+It is not in git (about 250 MB unpacked). It is archived on Zenodo,
+[10.5281/zenodo.24981261](https://doi.org/10.5281/zenodo.24981261), and also attached to the
+[v1.0.0 GitHub release](https://github.com/SDM-TIB/CausalWay/releases/tag/v1.0.0):
 
 ```bash
 cd experiments/sota
-curl -LO https://github.com/SDM-TIB/CausalWay/releases/download/v1.0.0/causalway-llm-cache.tar.gz
+curl -L -o causalway-llm-cache.tar.gz \
+  'https://zenodo.org/records/24981261/files/causalway-llm-cache.tar.gz?download=1'
 shasum -a 256 causalway-llm-cache.tar.gz      # must match the table below
 tar xzf causalway-llm-cache.tar.gz
 ```
