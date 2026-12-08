@@ -1,0 +1,2221 @@
+{
+ "dataset": "child",
+ "kg": "wikidata",
+ "domain": "Pediatric disease diagnosis of children",
+ "qid": {
+  "BirthAsphyxia": "Q2694437",
+  "DuctFlow": "Q2072063",
+  "CardiacMixing": "Q7333459",
+  "Disease": "Q748442",
+  "LVH": "Q1628627",
+  "Sick": "Q12136",
+  "CO2": "Q1997",
+  "LungParench": "Q3365000",
+  "LungFlow": "Q494603",
+  "HypoxiaInO2": "Q105688",
+  "CO2Report": "Q12371749",
+  "RUQO2": "Q6294669",
+  "Grunting": "Q86911952",
+  "Age": "Q185836",
+  "ChestXray": "Q1283318"
+ },
+ "var2label": {
+  "HypoxiaInO2": "hypoxia",
+  "Sick": "disease",
+  "CO2Report": "PaCO2",
+  "ChestXray": "chest radiograph",
+  "LVH": "Left ventricular hypertrophy",
+  "Age": "age of a person",
+  "CO2": "carbon dioxide",
+  "DuctFlow": "patent ductus arteriosus",
+  "BirthAsphyxia": "asphyxia neonatorum",
+  "RUQO2": "oxygen saturation",
+  "Disease": "Methemoglobinemia",
+  "Grunting": "grunting",
+  "CardiacMixing": "right-to-left cardiac shunt",
+  "LungParench": "lung parenchyma",
+  "LungFlow": "pulmonary circulation"
+ },
+ "neighbor": {
+  "hypoxia": [
+   [
+    "hypoxia",
+    "has description",
+    "condition in which the body or a region of the body is deprived of adequate oxygen supply at the tissue level"
+   ],
+   [
+    "hypoxia",
+    "has alias",
+    "hypoxia"
+   ],
+   [
+    "hypoxia",
+    "health specialty",
+    "medical toxicology"
+   ],
+   [
+    "hypoxia",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 6"
+   ],
+   [
+    "hypoxia",
+    "instance of",
+    "disease"
+   ],
+   [
+    "hypoxia",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Cynosis.JPG"
+   ],
+   [
+    "hypoxia",
+    "topic's main category",
+    "Category:Hypoxia (medical)"
+   ],
+   [
+    "hypoxia",
+    "NCI Thesaurus ID",
+    "C3890"
+   ],
+   [
+    "hypoxia",
+    "studied by",
+    "gasocrinology"
+   ],
+   [
+    "hypoxia",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "hypoxia",
+    "different from",
+    "hypoxia"
+   ],
+   [
+    "hypoxia",
+    "subclass of",
+    "clinical sign"
+   ],
+   [
+    "hypoxia",
+    "health specialty",
+    "pulmonology"
+   ],
+   [
+    "hypoxia",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0012418"
+   ],
+   [
+    "hypoxia",
+    "opposite of",
+    "hyperoxia"
+   ],
+   [
+    "hypoxia",
+    "Commons category",
+    "Hypoxia (medical)"
+   ],
+   [
+    "hypoxia",
+    "described by source",
+    "Armenian Soviet Encyclopedia"
+   ],
+   [
+    "hypoxia",
+    "topic's main category",
+    "Category:Hypoxie"
+   ]
+  ],
+  "disease": [
+   [
+    "disease",
+    "has description",
+    "abnormal condition affecting an organism"
+   ],
+   [
+    "disease",
+    "has alias",
+    "illness"
+   ],
+   [
+    "disease",
+    "has alias",
+    "diseases and disorders"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disease or disorder"
+   ],
+   [
+    "disease",
+    "has alias",
+    "sickness"
+   ],
+   [
+    "disease",
+    "has alias",
+    "condition"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disease"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disorders"
+   ],
+   [
+    "disease",
+    "has alias",
+    "diseased condition"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disorder"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disease type"
+   ],
+   [
+    "disease",
+    "has alias",
+    "ailment"
+   ],
+   [
+    "disease",
+    "has alias",
+    "medical disorder"
+   ],
+   [
+    "disease",
+    "has alias",
+    "diseases"
+   ],
+   [
+    "disease",
+    "has alias",
+    "other disease"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disease or disorder, non-neoplastic"
+   ],
+   [
+    "disease",
+    "has alias",
+    "ailments"
+   ],
+   [
+    "disease",
+    "has alias",
+    "medical condition"
+   ],
+   [
+    "disease",
+    "has alias",
+    "disease of anatomical entity"
+   ],
+   [
+    "disease",
+    "has part(s)",
+    "congenital disorder"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "named after"
+   ],
+   [
+    "disease",
+    "topic has template",
+    "Template:Infobox medical condition"
+   ],
+   [
+    "disease",
+    "topic's main category",
+    "Category:Diseases"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+   ],
+   [
+    "disease",
+    "has effect",
+    "discomfort"
+   ],
+   [
+    "disease",
+    "subclass of",
+    "biological process"
+   ],
+   [
+    "disease",
+    "union of",
+    "list of values as qualifiers"
+   ],
+   [
+    "disease",
+    "different from",
+    "class of disease"
+   ],
+   [
+    "disease",
+    "ICPC 2 ID",
+    "A99"
+   ],
+   [
+    "disease",
+    "described by source",
+    "The Domestic Encyclopædia; Or, A Dictionary Of Facts, And Useful Knowledge"
+   ],
+   [
+    "disease",
+    "opposite of",
+    "physical health"
+   ],
+   [
+    "disease",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Mycobacterium%20tuberculosis.jpg"
+   ],
+   [
+    "disease",
+    "has characteristic",
+    "disease attributes"
+   ],
+   [
+    "disease",
+    "has characteristic",
+    "disease state"
+   ],
+   [
+    "disease",
+    "opposite of",
+    "health"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "disease",
+    "ICD-9-CM",
+    "799.9"
+   ],
+   [
+    "disease",
+    "studied by",
+    "pathology"
+   ],
+   [
+    "disease",
+    "exact match",
+    "http://www.orpha.net/ORDO/Orphanet_377788"
+   ],
+   [
+    "disease",
+    "has part(s)",
+    "acquired disorder"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "drug or therapy used for treatment"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "disease burden"
+   ],
+   [
+    "disease",
+    "handled, mitigated, or managed by",
+    "medical treatment"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "ICPC 2 ID"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "ICD-9-CM"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "Disease Ontology ID"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "medical examination"
+   ],
+   [
+    "disease",
+    "has characteristic",
+    "symptom"
+   ],
+   [
+    "disease",
+    "has effect",
+    "death"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "genetic association"
+   ],
+   [
+    "disease",
+    "subclass of",
+    "manner of death"
+   ],
+   [
+    "disease",
+    "handled, mitigated, or managed by",
+    "early detection of disease"
+   ],
+   [
+    "disease",
+    "studied by",
+    "sociology of health and illness"
+   ],
+   [
+    "disease",
+    "instance of",
+    "variable-order class"
+   ],
+   [
+    "disease",
+    "handled, mitigated, or managed by",
+    "disease management"
+   ],
+   [
+    "disease",
+    "handled, mitigated, or managed by",
+    "disease prevention"
+   ],
+   [
+    "disease",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_4"
+   ],
+   [
+    "disease",
+    "has characteristic",
+    "severity"
+   ],
+   [
+    "disease",
+    "has characteristic",
+    "disease burden"
+   ],
+   [
+    "disease",
+    "main Wikidata property",
+    "suggests the existence of"
+   ],
+   [
+    "disease",
+    "has characteristic",
+    "duration"
+   ],
+   [
+    "disease",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "disease",
+    "main Wikidata property",
+    "established from medical condition"
+   ],
+   [
+    "disease",
+    "Commons category",
+    "Diseases and disorders"
+   ],
+   [
+    "disease",
+    "has cause",
+    "disease causative agent"
+   ],
+   [
+    "disease",
+    "topic has template",
+    "Template:Infobox medical condition (old)"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Gujin Tushu Jicheng"
+   ],
+   [
+    "disease",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Small Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "disease",
+    "different from",
+    "disease of a particular individual"
+   ],
+   [
+    "disease",
+    "topic's main category",
+    "Category:Diseases and disorders"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 6"
+   ],
+   [
+    "disease",
+    "main Wikidata property",
+    "OMIM ID"
+   ],
+   [
+    "disease",
+    "equivalent class",
+    "https://schema.org/MedicalCondition"
+   ],
+   [
+    "disease",
+    "subclass of",
+    "health problem"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "possible treatment"
+   ],
+   [
+    "disease",
+    "equivalent class",
+    "http://dbpedia.org/ontology/Disease"
+   ],
+   [
+    "disease",
+    "on focus list of Wikimedia project",
+    "WikiProject COVID-19"
+   ],
+   [
+    "disease",
+    "partially coincident with",
+    "medical state"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Sytin Military Encyclopedia"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "disease transmission process"
+   ],
+   [
+    "disease",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "disease",
+    "NCI Thesaurus ID",
+    "C2991"
+   ],
+   [
+    "disease",
+    "narrower external class",
+    "http://id.nlm.nih.gov/mesh/vocab#SCR_Disease"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "prevalence"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "symptoms and signs"
+   ],
+   [
+    "disease",
+    "on focus list of Wikimedia project",
+    "Wikipedia:List of articles all languages should have"
+   ],
+   [
+    "disease",
+    "exact match",
+    "http://identifiers.org/doid/DOID:4"
+   ],
+   [
+    "disease",
+    "properties for this type",
+    "health specialty"
+   ],
+   [
+    "disease",
+    "subclass of",
+    "anomaly"
+   ],
+   [
+    "disease",
+    "described by source",
+    "Armenian Soviet Encyclopedia"
+   ],
+   [
+    "disease",
+    "topic's main template",
+    "Template:Infobox medical condition (old)"
+   ],
+   [
+    "disease",
+    "topic's main template",
+    "Template:Infobox medical condition"
+   ],
+   [
+    "disease",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles"
+   ],
+   [
+    "disease",
+    "has quality",
+    "symptom"
+   ],
+   [
+    "disease",
+    "has quality",
+    "disease burden"
+   ],
+   [
+    "disease",
+    "has quality",
+    "duration"
+   ],
+   [
+    "disease",
+    "has quality",
+    "severity"
+   ],
+   [
+    "disease",
+    "has quality",
+    "disease attributes"
+   ],
+   [
+    "disease",
+    "has quality",
+    "disease state"
+   ],
+   [
+    "disease",
+    "Cyprus Bibliography ID",
+    "11656"
+   ]
+  ],
+  "PaCO2": [
+   [
+    "PaCO2",
+    "has description",
+    "partial pressure of carbon dioxide in arterial blood"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "partial arterial pressure of carbon dioxide"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "arterial carbon dioxide partial pressure"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "PaCO₂"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "arterial partial pressure of carbon dioxide"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "PₐCO₂"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "PaCO2"
+   ],
+   [
+    "PaCO2",
+    "instance of",
+    "specialized term"
+   ],
+   [
+    "PaCO2",
+    "anatomical location",
+    "arterial blood"
+   ],
+   [
+    "PaCO2",
+    "subclass of",
+    "PCO2"
+   ],
+   [
+    "PaCO2",
+    "part of",
+    "medicine"
+   ],
+   [
+    "PaCO2",
+    "subclass of",
+    "partial pressure"
+   ],
+   [
+    "PaCO2",
+    "part of",
+    "arterial blood gas analysis"
+   ],
+   [
+    "PaCO2",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "PaCO2",
+    "recommended unit of measurement",
+    "millimetre of mercury"
+   ],
+   [
+    "PaCO2",
+    "uses",
+    "arterial blood gas analysis"
+   ],
+   [
+    "PaCO2",
+    "short name",
+    "PaCO₂"
+   ],
+   [
+    "PaCO2",
+    "reference value",
+    "reference range as qualifier"
+   ],
+   [
+    "PaCO2",
+    "instance of",
+    "technical term"
+   ]
+  ],
+  "chest radiograph": [
+   [
+    "chest radiograph",
+    "has description",
+    "Projection X-ray of the chest"
+   ],
+   [
+    "chest radiograph",
+    "has alias",
+    "chest radiograph"
+   ],
+   [
+    "chest radiograph",
+    "ICD-9-CM",
+    "87.3"
+   ],
+   [
+    "chest radiograph",
+    "ICD-9-CM",
+    "87.4"
+   ],
+   [
+    "chest radiograph",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Chest%20Xray%20PA%203-8-2010.png"
+   ],
+   [
+    "chest radiograph",
+    "subclass of",
+    "roentgenology"
+   ],
+   [
+    "chest radiograph",
+    "Commons category",
+    "X-rays of the chest"
+   ],
+   [
+    "chest radiograph",
+    "instance of",
+    "medical diagnosis"
+   ]
+  ],
+  "Left ventricular hypertrophy": [
+   [
+    "Left ventricular hypertrophy",
+    "has description",
+    "medical condition"
+   ],
+   [
+    "Left ventricular hypertrophy",
+    "has alias",
+    "Left ventricular hypertrophy"
+   ],
+   [
+    "left ventricular hypertrophy",
+    "Commons category",
+    "Left ventricular hypertrophy"
+   ],
+   [
+    "left ventricular hypertrophy",
+    "health specialty",
+    "cardiology"
+   ],
+   [
+    "left ventricular hypertrophy",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Heart%20left%20ventricular%20hypertrophy%20sa.jpg"
+   ],
+   [
+    "left ventricular hypertrophy",
+    "WordLift URL",
+    "http://data.medicalrecords.com/medicalrecords/healthwise/left_ventricular_hypertrophy_lvh"
+   ],
+   [
+    "left ventricular hypertrophy",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0001712"
+   ],
+   [
+    "left ventricular hypertrophy",
+    "subclass of",
+    "ventricular hypertrophy"
+   ]
+  ],
+  "age of a person": [
+   [
+    "age of a person",
+    "has description",
+    "time elapsed since a person was born"
+   ],
+   [
+    "age of a person",
+    "has alias",
+    "age of a person"
+   ],
+   [
+    "age of a person",
+    "has alias",
+    "human age"
+   ],
+   [
+    "age of a person",
+    "has alias",
+    "age"
+   ],
+   [
+    "age of a person",
+    "in defining formula",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><msub><mi>t</mi><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mi mathvariant=\"normal\">b</mi></mrow></mrow></msub></mstyle></mrow></math>"
+   ],
+   [
+    "age of a person",
+    "different from",
+    "Aomar"
+   ],
+   [
+    "age of a person",
+    "part of",
+    "lifetime"
+   ],
+   [
+    "age of a person",
+    "subclass of",
+    "personal data"
+   ],
+   [
+    "age of a person",
+    "ISQ dimension",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mrow data-mjx-texclass=\"ORD\"><mi>𝖳</mi></mrow></mstyle></mrow></math>"
+   ],
+   [
+    "age of a person",
+    "studied by",
+    "sociology of age and generations"
+   ],
+   [
+    "age of a person",
+    "in defining formula",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mi>t</mi></mstyle></mrow></math>"
+   ],
+   [
+    "age of a person",
+    "subclass of",
+    "physical quantity"
+   ],
+   [
+    "age of a person",
+    "in defining formula",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mi>a</mi></mstyle></mrow></math>"
+   ],
+   [
+    "age of a person",
+    "Commons category",
+    "Ages of man"
+   ],
+   [
+    "age of a person",
+    "different from",
+    "old age"
+   ],
+   [
+    "age of a person",
+    "defining formula",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mi>a</mi><mo stretchy=\"false\">=</mo><mi>t</mi><mo stretchy=\"false\">&#x2212;</mo><msub><mi>t</mi><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mi mathvariant=\"normal\">b</mi></mrow></mrow></msub></mstyle></mrow></math>"
+   ],
+   [
+    "age of a person",
+    "different from",
+    "ageing"
+   ],
+   [
+    "age of a person",
+    "recommended unit of measurement",
+    "annum"
+   ],
+   [
+    "age of a person",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "age of a person",
+    "main Wikidata property",
+    "age of subject at event"
+   ],
+   [
+    "age of a person",
+    "subclass of",
+    "age"
+   ],
+   [
+    "age of a person",
+    "maintained by WikiProject",
+    "WikiProject Mathematics"
+   ],
+   [
+    "age of a person",
+    "uses",
+    "date of birth"
+   ],
+   [
+    "age of a person",
+    "subclass of",
+    "duration"
+   ],
+   [
+    "age of a person",
+    "topic's main category",
+    "Category:Ages of man"
+   ],
+   [
+    "age of a person",
+    "NCI Thesaurus ID",
+    "C25150"
+   ],
+   [
+    "age of a person",
+    "calculated from",
+    "date of birth"
+   ],
+   [
+    "age of a person",
+    "topic's main category",
+    "Q20161024"
+   ],
+   [
+    "age of a person",
+    "calculated from",
+    "date of birth"
+   ],
+   [
+    "age of a person",
+    "calculated from",
+    "point in time"
+   ],
+   [
+    "age of a person",
+    "recommended unit of measurement",
+    "year"
+   ]
+  ],
+  "carbon dioxide": [
+   [
+    "carbon dioxide",
+    "has description",
+    "chemical compound"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "Carbonic acid anhydride"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "Carbon-12 dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "CO2"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "carbonic anhydride"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "carbonic acid gas"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "Carbon oxide"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "Carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "methanedione"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "dry ice"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "E 290"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "CO₂"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "R-744"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "E290"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "[CO2]"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "E-290"
+   ],
+   [
+    "carbon dioxide",
+    "has alias",
+    "carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "subject has role",
+    "preservative"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "carbon dioxide homeostasis"
+   ],
+   [
+    "carbon dioxide",
+    "has use",
+    "food additive"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "carbon dioxide transport"
+   ],
+   [
+    "carbon dioxide",
+    "electric dipole moment",
+    "0"
+   ],
+   [
+    "carbon dioxide",
+    "subject has role",
+    "refrigerant"
+   ],
+   [
+    "carbon dioxide",
+    "safety classification and labelling",
+    "NFPA 704: Standard System for the Identification of the Hazards of Materials for Emergency Response"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "air pollution"
+   ],
+   [
+    "carbon dioxide",
+    "chemical structure",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Carbon%20dioxide.svg"
+   ],
+   [
+    "carbon dioxide",
+    "immediately dangerous to life or health",
+    "72000"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "methanogenesis, from carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "has effect",
+    "carbon dioxide exposure"
+   ],
+   [
+    "carbon dioxide",
+    "video",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Einfluss%20von%20Lebensmitteln%20auf%20unser%20Klima.webm"
+   ],
+   [
+    "carbon dioxide",
+    "molar enthalpy of vaporization",
+    "16.7"
+   ],
+   [
+    "carbon dioxide",
+    "global warming potential",
+    "1"
+   ],
+   [
+    "carbon dioxide",
+    "has use",
+    "medication"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "response to carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "instance of",
+    "trace gas"
+   ],
+   [
+    "carbon dioxide",
+    "mass",
+    "43.99"
+   ],
+   [
+    "carbon dioxide",
+    "Commons category",
+    "Carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "described by source",
+    "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+   ],
+   [
+    "carbon dioxide",
+    "found in taxon",
+    "Escherichia coli"
+   ],
+   [
+    "carbon dioxide",
+    "topic's main category",
+    "Category:Carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "associated hazard",
+    "carbon dioxide exposure"
+   ],
+   [
+    "carbon dioxide",
+    "described by source",
+    "The Domestic Encyclopædia; Or, A Dictionary Of Facts, And Useful Knowledge"
+   ],
+   [
+    "carbon dioxide",
+    "instance of",
+    "type of chemical entity"
+   ],
+   [
+    "carbon dioxide",
+    "time-weighted average exposure limit",
+    "9000"
+   ],
+   [
+    "carbon dioxide",
+    "subject has role",
+    "primary metabolite"
+   ],
+   [
+    "carbon dioxide",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "carbon dioxide",
+    "standard enthalpy of formation",
+    "394"
+   ],
+   [
+    "carbon dioxide",
+    "sublimation temperature",
+    "-109"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "carbon dioxide transmembrane transporter activity"
+   ],
+   [
+    "carbon dioxide",
+    "active ingredient in",
+    "carbon dioxide emissions"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "carbon dioxide binding"
+   ],
+   [
+    "carbon dioxide",
+    "has part(s) of the class",
+    "oxygen"
+   ],
+   [
+    "carbon dioxide",
+    "density",
+    "1.9768"
+   ],
+   [
+    "carbon dioxide",
+    "subject has role",
+    "raising agent"
+   ],
+   [
+    "carbon dioxide",
+    "topic has template",
+    "Template:Co2"
+   ],
+   [
+    "carbon dioxide",
+    "discoverer or inventor",
+    "Joseph Priestley"
+   ],
+   [
+    "carbon dioxide",
+    "NIOSH Pocket Guide ID",
+    "0103"
+   ],
+   [
+    "carbon dioxide",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 1"
+   ],
+   [
+    "carbon dioxide",
+    "contributing factor of",
+    "ocean acidification"
+   ],
+   [
+    "carbon dioxide",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "carbon dioxide",
+    "ionization energy",
+    "13.77"
+   ],
+   [
+    "carbon dioxide",
+    "subject has role",
+    "vasodilator agent"
+   ],
+   [
+    "carbon dioxide",
+    "vapor pressure",
+    "56.5"
+   ],
+   [
+    "carbon dioxide",
+    "image of molecular model or crystal lattice model",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Carbon-dioxide-3D-vdW.png"
+   ],
+   [
+    "carbon dioxide",
+    "discoverer or inventor",
+    "Jan Baptist van Helmont"
+   ],
+   [
+    "carbon dioxide",
+    "subclass of",
+    "oxocarbon"
+   ],
+   [
+    "carbon dioxide",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/De-Kohlenstoffdioxid.ogg"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "cellular carbon dioxide homeostasis"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "carbon dioxide transmembrane transport"
+   ],
+   [
+    "carbon dioxide",
+    "molar fusion enthalpy",
+    "9.02"
+   ],
+   [
+    "carbon dioxide",
+    "standard molar entropy",
+    "213.7"
+   ],
+   [
+    "carbon dioxide",
+    "ozone depletion potential",
+    "0"
+   ],
+   [
+    "carbon dioxide",
+    "chemical formula",
+    "CO₂"
+   ],
+   [
+    "carbon dioxide",
+    "density",
+    "1560"
+   ],
+   [
+    "carbon dioxide",
+    "subject has role",
+    "greenhouse gas"
+   ],
+   [
+    "carbon dioxide",
+    "subclass of",
+    "acidic oxide"
+   ],
+   [
+    "carbon dioxide",
+    "part of",
+    "cellular response to carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "discoverer or inventor",
+    "Joseph Black"
+   ],
+   [
+    "carbon dioxide",
+    "has use",
+    "coolant"
+   ],
+   [
+    "carbon dioxide",
+    "described by source",
+    "Small Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "carbon dioxide",
+    "sublimation temperature",
+    "-78.4"
+   ],
+   [
+    "carbon dioxide",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "carbon dioxide",
+    "sublimation temperature",
+    "-78.5"
+   ],
+   [
+    "carbon dioxide",
+    "World Health Organisation  international non-proprietary name",
+    "carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "has part(s) of the class",
+    "carbon"
+   ],
+   [
+    "carbon dioxide",
+    "speed of sound",
+    "259"
+   ],
+   [
+    "carbon dioxide",
+    "video",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Was%20sind%20CO2-Verursacher%3F.webm"
+   ],
+   [
+    "carbon dioxide",
+    "solubility",
+    "0.2"
+   ],
+   [
+    "carbon dioxide",
+    "has part(s) of the class",
+    "carbon–oxygen bond"
+   ],
+   [
+    "carbon dioxide",
+    "density",
+    "925"
+   ],
+   [
+    "carbon dioxide",
+    "short-term exposure limit",
+    "54000"
+   ],
+   [
+    "carbon dioxide",
+    "on focus list of Wikimedia project",
+    "WikiProject Climate change"
+   ],
+   [
+    "carbon dioxide",
+    "canonical SMILES",
+    "C(=O)=O"
+   ],
+   [
+    "carbon dioxide",
+    "instance of",
+    "Chemical compound"
+   ],
+   [
+    "carbon dioxide",
+    "speed of sound",
+    "+259"
+   ],
+   [
+    "carbon dioxide",
+    "immediately dangerous to life or health",
+    "+72000"
+   ],
+   [
+    "carbon dioxide",
+    "Commons gallery",
+    "Carbon dioxide"
+   ],
+   [
+    "carbon dioxide",
+    "vapor pressure",
+    "+56.5"
+   ],
+   [
+    "carbon dioxide",
+    "solubility",
+    "+0.2"
+   ],
+   [
+    "carbon dioxide",
+    "ionization energy",
+    "+13.77"
+   ],
+   [
+    "carbon dioxide",
+    "time-weighted average exposure limit",
+    "+9000"
+   ],
+   [
+    "carbon dioxide",
+    "short-term exposure limit",
+    "+54000"
+   ],
+   [
+    "carbon dioxide",
+    "mass",
+    "+43.99"
+   ],
+   [
+    "carbon dioxide",
+    "instance has part(s) of the class",
+    "Oxygen"
+   ],
+   [
+    "carbon dioxide",
+    "instance has part(s) of the class",
+    "Carbon"
+   ],
+   [
+    "carbon dioxide",
+    "instance has part(s) of the class",
+    "carbon–oxygen bond"
+   ],
+   [
+    "carbon dioxide",
+    "density",
+    "+1.9768"
+   ],
+   [
+    "carbon dioxide",
+    "density",
+    "+925"
+   ],
+   [
+    "carbon dioxide",
+    "density",
+    "+1560"
+   ],
+   [
+    "carbon dioxide",
+    "standard molar entropy",
+    "+213.7"
+   ],
+   [
+    "carbon dioxide",
+    "standard enthalpy of formation",
+    "+394"
+   ],
+   [
+    "carbon dioxide",
+    "molar fusion enthalpy",
+    "+9.02"
+   ],
+   [
+    "carbon dioxide",
+    "molar enthalpy of vaporization",
+    "+16.7"
+   ],
+   [
+    "carbon dioxide",
+    "global warming potential",
+    "+1"
+   ]
+  ],
+  "patent ductus arteriosus": [
+   [
+    "patent ductus arteriosus",
+    "has description",
+    "condition wherein the ductus arteriosus fails to close after birth"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "patent arterial duct"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "patent ductus arteriosus"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "ductus arteriosus, Patent"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "Patent ductus arteriosus familial (type)"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "Patency of the ductus arteriosus"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "patent ductus Botalli"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "Patent ductus arteriosus; PDA"
+   ],
+   [
+    "patent ductus arteriosus",
+    "has alias",
+    "PDA"
+   ],
+   [
+    "patent ductus arteriosus",
+    "afflicts",
+    "ductus arteriosus"
+   ],
+   [
+    "patent ductus arteriosus",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "patent ductus arteriosus",
+    "exact match",
+    "http://www.orpha.net/ORDO/Orphanet_706"
+   ],
+   [
+    "patent ductus arteriosus",
+    "NCI Thesaurus ID",
+    "C84492"
+   ],
+   [
+    "patent ductus arteriosus",
+    "exact match",
+    "http://identifiers.org/doid/DOID:13832"
+   ],
+   [
+    "patent ductus arteriosus",
+    "drug or therapy used for treatment",
+    "L-lysine"
+   ],
+   [
+    "patent ductus arteriosus",
+    "health specialty",
+    "cardiology"
+   ],
+   [
+    "patent ductus arteriosus",
+    "instance of",
+    "developmental defect during embryogenesis"
+   ],
+   [
+    "patent ductus arteriosus",
+    "possible medical findings",
+    "pulsus magnus"
+   ],
+   [
+    "patent ductus arteriosus",
+    "health specialty",
+    "pediatrics"
+   ],
+   [
+    "patent ductus arteriosus",
+    "Commons category",
+    "Patent ductus arteriosus"
+   ],
+   [
+    "patent ductus arteriosus",
+    "possible medical findings",
+    "pulsus celer"
+   ],
+   [
+    "patent ductus arteriosus",
+    "ICD-9-CM",
+    "747.0"
+   ],
+   [
+    "patent ductus arteriosus",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "patent ductus arteriosus",
+    "drug or therapy used for treatment",
+    "indomethacin"
+   ],
+   [
+    "patent ductus arteriosus",
+    "drug or therapy used for treatment",
+    "alprostadil"
+   ],
+   [
+    "patent ductus arteriosus",
+    "subclass of",
+    "arterial duct anomaly"
+   ],
+   [
+    "patent ductus arteriosus",
+    "subclass of",
+    "congenital heart disease"
+   ],
+   [
+    "patent ductus arteriosus",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0001643"
+   ],
+   [
+    "patent ductus arteriosus",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_13832"
+   ],
+   [
+    "patent ductus arteriosus",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "patent ductus arteriosus",
+    "Patientplus ID",
+    "patent-ductus-arteriosus"
+   ],
+   [
+    "patent ductus arteriosus",
+    "drug or therapy used for treatment",
+    "Indometacin"
+   ]
+  ],
+  "asphyxia neonatorum": [
+   [
+    "asphyxia neonatorum",
+    "has description",
+    "Respiratory failure in the newborn. (Dorland, 27th ed)"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Asphyxia, in liveborn infant"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Asphyxia - birth"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Perinatal Asphyxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "perinatal anoxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Fetal Asphyxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Hypoxia neonatorum"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Asphyxia NOS in liveborn infant"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Liveborn with birth asphyxia NOS (disorder)"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Liveborn with birth asphyxia NOS"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Birth asphyxia (disorder)"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "postnatal asphyxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Birth asphyxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "asphyxia neonatorum"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Intrapartum Asphyxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Asphyxia, in liveborn infant (disorder)"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Unspecified severity of birth asphyxia in liveborn infant"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "neonatal asphyxia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Birth Depression"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has alias",
+    "Perinatal Depression"
+   ],
+   [
+    "asphyxia neonatorum",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "asphyxia neonatorum",
+    "exact match",
+    "http://identifiers.org/doid/DOID:11088"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "congenital diaphragmatic hernia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "infant respiratory distress syndrome"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has effect",
+    "cerebral palsy"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "cephalopelvic disproportion"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "intrauterine growth restriction"
+   ],
+   [
+    "asphyxia neonatorum",
+    "health specialty",
+    "pediatrics"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "placental insufficiency"
+   ],
+   [
+    "asphyxia neonatorum",
+    "subclass of",
+    "respiratory disease"
+   ],
+   [
+    "asphyxia neonatorum",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0012768"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "umbilical cord prolapse"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "placental abruption"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "congenital heart disease"
+   ],
+   [
+    "asphyxia neonatorum",
+    "NCI Thesaurus ID",
+    "C116313"
+   ],
+   [
+    "asphyxia neonatorum",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has cause",
+    "oligohydramnios"
+   ],
+   [
+    "asphyxia neonatorum",
+    "subclass of",
+    "perinatal respiratory disorder"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has effect",
+    "epilepsy"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has effect",
+    "hypoxemia"
+   ],
+   [
+    "asphyxia neonatorum",
+    "ICD-9-CM",
+    "768.9"
+   ],
+   [
+    "asphyxia neonatorum",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_11088"
+   ],
+   [
+    "asphyxia neonatorum",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "asphyxia neonatorum",
+    "health specialty",
+    "obstetrics"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has effect",
+    "intellectual disability"
+   ],
+   [
+    "asphyxia neonatorum",
+    "has effect",
+    "mental retardation"
+   ]
+  ],
+  "oxygen saturation": [
+   [
+    "oxygen saturation",
+    "has description",
+    "relative measure of the amount of oxygen that is dissolved or carried in a given medium"
+   ],
+   [
+    "oxygen saturation",
+    "has alias",
+    "oxygen saturation"
+   ],
+   [
+    "oxygen saturation",
+    "different from",
+    "saturation (chemistry)"
+   ],
+   [
+    "oxygen saturation",
+    "Commons category",
+    "Dissolved oxygen"
+   ],
+   [
+    "oxygen saturation",
+    "subclass of",
+    "percent"
+   ],
+   [
+    "oxygen saturation",
+    "instance of",
+    "measurand"
+   ],
+   [
+    "oxygen saturation",
+    "different from",
+    "blood oxygen saturation"
+   ],
+   [
+    "oxygen saturation",
+    "subclass of",
+    "percentage"
+   ]
+  ],
+  "Methemoglobinemia": [
+   [
+    "Methemoglobinemia",
+    "has description",
+    "a form of toxic anemia characterized by the presence of methemoglobin in the blood"
+   ],
+   [
+    "Methemoglobinemia",
+    "has alias",
+    "Methemoglobinemias"
+   ],
+   [
+    "Methemoglobinemia",
+    "has alias",
+    "methemoglobinemia"
+   ],
+   [
+    "Methemoglobinemia",
+    "has alias",
+    "Methemoglobinemia"
+   ],
+   [
+    "methemoglobinemia",
+    "subclass of",
+    "hemoglobinopathy"
+   ],
+   [
+    "methemoglobinemia",
+    "NCI Thesaurus ID",
+    "C34817"
+   ],
+   [
+    "methemoglobinemia",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "methemoglobinemia",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "methemoglobinemia",
+    "ICD-9-CM",
+    "289.7"
+   ],
+   [
+    "methemoglobinemia",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0012119"
+   ],
+   [
+    "methemoglobinemia",
+    "Commons category",
+    "Methemoglobinemia"
+   ],
+   [
+    "methemoglobinemia",
+    "drug or therapy used for treatment",
+    "sodium ascorbate"
+   ],
+   [
+    "methemoglobinemia",
+    "exact match",
+    "http://identifiers.org/doid/DOID:10783"
+   ],
+   [
+    "methemoglobinemia",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "methemoglobinemia",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_10783"
+   ],
+   [
+    "methemoglobinemia",
+    "health specialty",
+    "hematology"
+   ],
+   [
+    "methemoglobinemia",
+    "drug or therapy used for treatment",
+    "methylene blue cation"
+   ]
+  ],
+  "grunting": [
+   [
+    "grunting",
+    "has description",
+    "deep guttural sound of animals or humans"
+   ],
+   [
+    "grunting",
+    "has alias",
+    "oink"
+   ],
+   [
+    "grunting",
+    "has alias",
+    "grunting"
+   ],
+   [
+    "grunting",
+    "has alias",
+    "grunt"
+   ],
+   [
+    "grunting",
+    "instance of",
+    "noise"
+   ],
+   [
+    "grunting",
+    "audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Mudchute%20pig%202.ogg"
+   ],
+   [
+    "grunting",
+    "subclass of",
+    "animal vocalization"
+   ],
+   [
+    "grunting",
+    "subclass of",
+    "animal vocalisation"
+   ]
+  ],
+  "right-to-left cardiac shunt": [
+   [
+    "right-to-left cardiac shunt",
+    "has description",
+    "None"
+   ],
+   [
+    "right-to-left cardiac shunt",
+    "has alias",
+    "right-left cardiac shunt"
+   ],
+   [
+    "right-to-left cardiac shunt",
+    "has alias",
+    "right-to-left cardiac shunt"
+   ],
+   [
+    "right-to-left cardiac shunt",
+    "has alias",
+    "right-to-left shunt"
+   ],
+   [
+    "right-to-left cardiac shunt",
+    "instance of",
+    "medical finding"
+   ],
+   [
+    "right-to-left cardiac shunt",
+    "subclass of",
+    "cardiac shunt"
+   ],
+   [
+    "right-to-left cardiac shunt",
+    "opposite of",
+    "left-to-right cardiac shunt"
+   ]
+  ],
+  "lung parenchyma": [
+   [
+    "lung parenchyma",
+    "has description",
+    "portion of the lung involved in gas transfer"
+   ],
+   [
+    "lung parenchyma",
+    "has alias",
+    "pulmonary parenchyma"
+   ],
+   [
+    "lung parenchyma",
+    "has alias",
+    "lung parenchyma"
+   ],
+   [
+    "lung parenchyma",
+    "has alias",
+    "parenchyma of lung"
+   ],
+   [
+    "lung parenchyma",
+    "subclass of",
+    "parenchyma"
+   ],
+   [
+    "lung parenchyma",
+    "part of",
+    "Lung"
+   ],
+   [
+    "lung parenchyma",
+    "Foundational Model of Anatomy ID",
+    "27360"
+   ]
+  ],
+  "pulmonary circulation": [
+   [
+    "pulmonary circulation",
+    "has description",
+    "the portion of the cardiovascular system which carries deoxygenated blood away from the heart, to the lungs, and returns oxygenated blood back to the heart"
+   ],
+   [
+    "pulmonary circulation",
+    "has alias",
+    "pulmonary circulation"
+   ],
+   [
+    "pulmonary circulation",
+    "Commons category",
+    "Pulmonary circulation"
+   ],
+   [
+    "pulmonary circulation",
+    "subclass of",
+    "circulatory system"
+   ],
+   [
+    "pulmonary circulation",
+    "subclass of",
+    "circulatory system"
+   ],
+   [
+    "pulmonary circulation",
+    "part of",
+    "circulatory system"
+   ]
+  ]
+ }
+}

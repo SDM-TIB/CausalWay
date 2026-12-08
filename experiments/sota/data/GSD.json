@@ -1,0 +1,3660 @@
+{
+ "dataset": "GSD",
+ "kg": "wikidata",
+ "domain": "Human Gonadal Sex Determination (GSD)",
+ "qid": {
+  "AMH": "Q415594",
+  "CBX2": "Q18047753",
+  "CTNNB1": "Q14902794",
+  "DHH": "Q5205018",
+  "DKK1": "Q18036610",
+  "DMRT1": "Q17914024",
+  "FGF9": "Q17927898",
+  "FOXL2": "Q5469818",
+  "GATA4": "Q4039110",
+  "NR0B1": "Q15314615",
+  "NR5A1": "Q15312538",
+  "PGD2": "Q14914168",
+  "RSPO1": "Q18054358",
+  "SOX9": "Q18031654",
+  "SRY": "Q409114",
+  "UGR": "Q18032280",
+  "WNT4": "Q15321841",
+  "WT1mKTS": "Q18032376",
+  "WT1pKTS": "Q18032376"
+ },
+ "var2label": {
+  "CTNNB1": "CTNNB1",
+  "NR5A1": "NR5A1",
+  "NR0B1": "NR0B1",
+  "WNT4": "WNT4",
+  "DMRT1": "DMRT1",
+  "FGF9": "FGF9",
+  "SOX9": "SOX9",
+  "UGR": "UGP2",
+  "DKK1": "DKK1",
+  "CBX2": "CBX2",
+  "RSPO1": "RSPO1",
+  "GATA4": "GATA4",
+  "SRY": "Sex determining region Y",
+  "AMH": "AMH",
+  "DHH": "DHH",
+  "FOXL2": "FOXL2",
+  "PGD2": "PTGDS",
+  "WT1mKTS": "WT1",
+  "WT1pKTS": "WT1"
+ },
+ "neighbor": {
+  "CTNNB1": [
+   [
+    "CTNNB1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "armadillo"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "EVR7"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "catenin beta 1"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "MRD19"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "NEDSDV"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "CTNNB1"
+   ],
+   [
+    "CTNNB1",
+    "has alias",
+    "CTNNB"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "stromal cell of endometrium"
+   ],
+   [
+    "CTNNB1",
+    "genomic end",
+    "41301587"
+   ],
+   [
+    "CTNNB1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "CTNNB1",
+    "genomic end",
+    "41260096"
+   ],
+   [
+    "CTNNB1",
+    "genomic start",
+    "41194741"
+   ],
+   [
+    "CTNNB1",
+    "exact match",
+    "http://identifiers.org/ncbigene/1499"
+   ],
+   [
+    "CTNNB1",
+    "ortholog",
+    "hmp-2"
+   ],
+   [
+    "CTNNB1",
+    "genetic association",
+    "cerebellar medulloblastoma"
+   ],
+   [
+    "CTNNB1",
+    "chromosome",
+    "human chromosome 3"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "seminal vesicula"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "periodontal fiber"
+   ],
+   [
+    "CTNNB1",
+    "genetic association",
+    "autosomal dominant non-syndromic intellectual disability 19"
+   ],
+   [
+    "CTNNB1",
+    "ortholog",
+    "arm"
+   ],
+   [
+    "CTNNB1",
+    "ortholog",
+    "ctnnb1"
+   ],
+   [
+    "CTNNB1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20CTNNB1%20201533%20at.png"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "canal of the cervix"
+   ],
+   [
+    "CTNNB1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "CTNNB1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/2bct%20murinebcat.jpg"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "right ovary"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "ganglionic eminence"
+   ],
+   [
+    "CTNNB1",
+    "cytogenetic location",
+    "3p22.1"
+   ],
+   [
+    "CTNNB1",
+    "ortholog",
+    "Ctnnb1"
+   ],
+   [
+    "CTNNB1",
+    "genetic association",
+    "pilomatrixoma"
+   ],
+   [
+    "CTNNB1",
+    "genetic association",
+    "liver carcinoma"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "ventricular zone"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "mucosa of sigmoid colon"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "Achilles tendon"
+   ],
+   [
+    "CTNNB1",
+    "genetic association",
+    "exudative vitreoretinopathy 7"
+   ],
+   [
+    "CTNNB1",
+    "encodes",
+    "catenin beta 1"
+   ],
+   [
+    "CTNNB1",
+    "genomic start",
+    "41236328"
+   ],
+   [
+    "CTNNB1",
+    "HomoloGene ID",
+    "1434"
+   ],
+   [
+    "CTNNB1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "CTNNB1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "epithelium of colon"
+   ],
+   [
+    "CTNNB1",
+    "genetic association",
+    "colorectal cancer"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "kidney"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "Heart"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "sigmoid colon"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "material anatomical entity"
+   ],
+   [
+    "CTNNB1",
+    "expressed in",
+    "stomach"
+   ]
+  ],
+  "NR5A1": [
+   [
+    "NR5A1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "SF1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "AD4BP"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "ELP"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "NR5A1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "SF-1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "FTZ1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "hSF-1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "POF7"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "nuclear receptor subfamily 5 group A member 1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "SPGF8"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "SRXX4"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "FTZF1"
+   ],
+   [
+    "NR5A1",
+    "has alias",
+    "SRXY3"
+   ],
+   [
+    "NR5A1",
+    "genomic start",
+    "124481236"
+   ],
+   [
+    "NR5A1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20NR5A1%20210333%20at%20fs.png"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "NR5A1",
+    "cytogenetic location",
+    "9q33.3"
+   ],
+   [
+    "NR5A1",
+    "genetic association",
+    "premature ovarian failure"
+   ],
+   [
+    "NR5A1",
+    "exact match",
+    "http://identifiers.org/ncbigene/2516"
+   ],
+   [
+    "NR5A1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "NR5A1",
+    "genomic start",
+    "127243516"
+   ],
+   [
+    "NR5A1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "NR5A1",
+    "genomic end",
+    "127269709"
+   ],
+   [
+    "NR5A1",
+    "encodes",
+    "Steroidogenic factor 1 nuclear receptor"
+   ],
+   [
+    "NR5A1",
+    "genetic association",
+    "male infertility with azoospermia or oligozoospermia due to single gene mutation"
+   ],
+   [
+    "NR5A1",
+    "HomoloGene ID",
+    "3638"
+   ],
+   [
+    "NR5A1",
+    "genomic end",
+    "124507420"
+   ],
+   [
+    "NR5A1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "NR5A1",
+    "ortholog",
+    "Nr5a1"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "left ovary"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "left adrenal cortex"
+   ],
+   [
+    "NR5A1",
+    "encodes",
+    "Nuclear receptor subfamily 5 group A member 1"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "left testis"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "anterior pituitary"
+   ],
+   [
+    "NR5A1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20NR5A1%20PDB%201ymt.png"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "right adrenal cortex"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "left adrenal gland"
+   ],
+   [
+    "NR5A1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "spleen"
+   ],
+   [
+    "NR5A1",
+    "chromosome",
+    "human chromosome 9"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "right ovary"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "adrenal gland"
+   ],
+   [
+    "NR5A1",
+    "expressed in",
+    "ovary"
+   ]
+  ],
+  "NR0B1": [
+   [
+    "NR0B1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "GTD"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "AHCH"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "AHX"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "DSS"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "nuclear receptor subfamily 0 group B member 1"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "AHC"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "Dax1"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "SRXY2"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "NROB1"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "NR0B1"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "DAX1"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "DAX-1"
+   ],
+   [
+    "NR0B1",
+    "has alias",
+    "HHG"
+   ],
+   [
+    "NR0B1",
+    "chromosome",
+    "human X chromosome"
+   ],
+   [
+    "NR0B1",
+    "cytogenetic location",
+    "Xp21.2"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "left testis"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "testicle"
+   ],
+   [
+    "NR0B1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/3F5C.png"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "right adrenal cortex"
+   ],
+   [
+    "NR0B1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20NR0B1%20206645%20s%20at%20fs.png"
+   ],
+   [
+    "NR0B1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20NR0B1%20206644%20at%20fs.png"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "right adrenal gland"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "left adrenal gland"
+   ],
+   [
+    "NR0B1",
+    "HomoloGene ID",
+    "403"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "germinal epithelium"
+   ],
+   [
+    "NR0B1",
+    "encodes",
+    "nuclear receptor subfamily 0 group B member 1"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "NR0B1",
+    "exact match",
+    "http://identifiers.org/ncbigene/190"
+   ],
+   [
+    "NR0B1",
+    "ortholog",
+    "Nr0b1"
+   ],
+   [
+    "NR0B1",
+    "genomic end",
+    "30327715"
+   ],
+   [
+    "NR0B1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "NR0B1",
+    "ortholog",
+    "nr0b1"
+   ],
+   [
+    "NR0B1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "NR0B1",
+    "encodes",
+    "Nuclear receptor DAX1"
+   ],
+   [
+    "NR0B1",
+    "Commons category",
+    "DAX1"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "islet of Langerhans"
+   ],
+   [
+    "NR0B1",
+    "genomic end",
+    "30309390"
+   ],
+   [
+    "NR0B1",
+    "genomic start",
+    "30322323"
+   ],
+   [
+    "NR0B1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "NR0B1",
+    "genomic start",
+    "30304206"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "left adrenal cortex"
+   ],
+   [
+    "NR0B1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "NR0B1",
+    "expressed in",
+    "adrenal gland"
+   ]
+  ],
+  "WNT4": [
+   [
+    "WNT4",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "WNT4",
+    "has alias",
+    "WNT-4"
+   ],
+   [
+    "WNT4",
+    "has alias",
+    "Wnt family member 4"
+   ],
+   [
+    "WNT4",
+    "has alias",
+    "SERKAL"
+   ],
+   [
+    "WNT4",
+    "has alias",
+    "WNT4"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "skin of abdomen"
+   ],
+   [
+    "WNT4",
+    "genomic end",
+    "22143969"
+   ],
+   [
+    "WNT4",
+    "instance of",
+    "gene"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "islet of Langerhans"
+   ],
+   [
+    "WNT4",
+    "cytogenetic location",
+    "1p36.12"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "beta cell"
+   ],
+   [
+    "WNT4",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "WNT4",
+    "ortholog",
+    "wnt4"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "left ovary"
+   ],
+   [
+    "WNT4",
+    "chromosome",
+    "human chromosome 1"
+   ],
+   [
+    "WNT4",
+    "genomic start",
+    "22117313"
+   ],
+   [
+    "WNT4",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "palpebral conjunctiva"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "decidua"
+   ],
+   [
+    "WNT4",
+    "ortholog",
+    "Wnt5"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "right adrenal cortex"
+   ],
+   [
+    "WNT4",
+    "exact match",
+    "http://identifiers.org/ncbigene/54361"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "right ovary"
+   ],
+   [
+    "WNT4",
+    "genomic start",
+    "22443798"
+   ],
+   [
+    "WNT4",
+    "encodes",
+    "Wnt family member 4"
+   ],
+   [
+    "WNT4",
+    "genomic end",
+    "22470462"
+   ],
+   [
+    "WNT4",
+    "HomoloGene ID",
+    "22529"
+   ],
+   [
+    "WNT4",
+    "genetic association",
+    "Müllerian agenesis"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "skin of hip"
+   ],
+   [
+    "WNT4",
+    "ortholog",
+    "Wnt4"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "skin of thigh"
+   ],
+   [
+    "WNT4",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "WNT4",
+    "ortholog",
+    "cwn-1"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "Islets of Langerhans"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "ovary"
+   ],
+   [
+    "WNT4",
+    "expressed in",
+    "zone of skin"
+   ]
+  ],
+  "DMRT1": [
+   [
+    "DMRT1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "DMRT1",
+    "has alias",
+    "doublesex and mab-3 related transcription factor 1"
+   ],
+   [
+    "DMRT1",
+    "has alias",
+    "DMRT1"
+   ],
+   [
+    "DMRT1",
+    "has alias",
+    "DMT1"
+   ],
+   [
+    "DMRT1",
+    "has alias",
+    "CT154"
+   ],
+   [
+    "DMRT1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "DMRT1",
+    "encodes",
+    "Doublesex and mab-3 related transcription factor 1"
+   ],
+   [
+    "DMRT1",
+    "genetic association",
+    "human obesity"
+   ],
+   [
+    "DMRT1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "DMRT1",
+    "genetic association",
+    "testicular cancer"
+   ],
+   [
+    "DMRT1",
+    "ortholog",
+    "Dmrt1"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "male germ cell"
+   ],
+   [
+    "DMRT1",
+    "exact match",
+    "http://identifiers.org/ncbigene/1761"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "left testis"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "testicle"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "thyroid gland"
+   ],
+   [
+    "DMRT1",
+    "genetic association",
+    "testicular germ cell tumor"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "buccal mucosa cell"
+   ],
+   [
+    "DMRT1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "placenta"
+   ],
+   [
+    "DMRT1",
+    "cytogenetic location",
+    "9p24.3"
+   ],
+   [
+    "DMRT1",
+    "chromosome",
+    "human chromosome 9"
+   ],
+   [
+    "DMRT1",
+    "genomic start",
+    "841690"
+   ],
+   [
+    "DMRT1",
+    "HomoloGene ID",
+    "9280"
+   ],
+   [
+    "DMRT1",
+    "genomic end",
+    "969090"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "olfactory zone of nasal mucosa"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "DMRT1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20DMRT1%20220493%20at%20fs.png"
+   ],
+   [
+    "DMRT1",
+    "ortholog",
+    "dmrt1"
+   ],
+   [
+    "DMRT1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "germ cell"
+   ],
+   [
+    "DMRT1",
+    "genetic association",
+    "obesity"
+   ],
+   [
+    "DMRT1",
+    "genetic association",
+    "testicular germ cell cancer"
+   ],
+   [
+    "DMRT1",
+    "expressed in",
+    "ovary"
+   ]
+  ],
+  "FGF9": [
+   [
+    "FGF9",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "SYNS3"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "FGF-9"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "HBFG-9"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "fibroblast growth factor 9"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "GAF"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "FGF9"
+   ],
+   [
+    "FGF9",
+    "has alias",
+    "HBGF-9"
+   ],
+   [
+    "FGF9",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "FGF9",
+    "genomic start",
+    "21671073"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "buccal mucosa cell"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "middle temporal gyrus"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "Brodmann area 23"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "paraflocculus of cerebellum"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "germinal epithelium"
+   ],
+   [
+    "FGF9",
+    "genomic end",
+    "21704498"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "renal medulla"
+   ],
+   [
+    "FGF9",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "parietal pleura"
+   ],
+   [
+    "FGF9",
+    "genomic end",
+    "22278637"
+   ],
+   [
+    "FGF9",
+    "cytogenetic location",
+    "13q12.11"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "cerebellar vermis"
+   ],
+   [
+    "FGF9",
+    "encodes",
+    "Fibroblast growth factor 9"
+   ],
+   [
+    "FGF9",
+    "instance of",
+    "gene"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "pons"
+   ],
+   [
+    "FGF9",
+    "genomic start",
+    "22245522"
+   ],
+   [
+    "FGF9",
+    "ortholog",
+    "fgf20b"
+   ],
+   [
+    "FGF9",
+    "chromosome",
+    "human chromosome 13"
+   ],
+   [
+    "FGF9",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20FGF9%20PDB%201g82.png"
+   ],
+   [
+    "FGF9",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "secondary oocyte"
+   ],
+   [
+    "FGF9",
+    "ortholog",
+    "Fgf9"
+   ],
+   [
+    "FGF9",
+    "exact match",
+    "http://identifiers.org/ncbigene/2254"
+   ],
+   [
+    "FGF9",
+    "HomoloGene ID",
+    "1523"
+   ],
+   [
+    "FGF9",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20FGF9%20206404%20at%20fs.png"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "kidney"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "cerebellum"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "cerebellar hemisphere"
+   ],
+   [
+    "FGF9",
+    "expressed in",
+    "female reproductive system"
+   ]
+  ],
+  "SOX9": [
+   [
+    "SOX9",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "SRY-box transcription factor 9"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "SRXX2"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "SOX9"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "CMPD1"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "CMD1"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "SRXY10"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "SRA1"
+   ],
+   [
+    "SOX9",
+    "has alias",
+    "SRY-box 9"
+   ],
+   [
+    "SOX9",
+    "ortholog",
+    "Sox9"
+   ],
+   [
+    "SOX9",
+    "genomic start",
+    "72121020"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "buccal mucosa cell"
+   ],
+   [
+    "SOX9",
+    "genomic end",
+    "70122561"
+   ],
+   [
+    "SOX9",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "internal globus pallidus"
+   ],
+   [
+    "SOX9",
+    "cytogenetic location",
+    "17q24.3"
+   ],
+   [
+    "SOX9",
+    "ortholog",
+    "sox9a"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "pylorus"
+   ],
+   [
+    "SOX9",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20SOX9%20202936%20s%20at%20fs.png"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "optic nerve"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "retinal pigment epithelium"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "hair follicle"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "ventricular zone"
+   ],
+   [
+    "SOX9",
+    "chromosome",
+    "human chromosome 17"
+   ],
+   [
+    "SOX9",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "SOX9",
+    "exact match",
+    "http://identifiers.org/ncbigene/6662"
+   ],
+   [
+    "SOX9",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20SOX9%20PDB%201S9M.png"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "parotid gland"
+   ],
+   [
+    "SOX9",
+    "genomic end",
+    "72126416"
+   ],
+   [
+    "SOX9",
+    "instance of",
+    "gene"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "lactiferous duct"
+   ],
+   [
+    "SOX9",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "SOX9",
+    "HomoloGene ID",
+    "294"
+   ],
+   [
+    "SOX9",
+    "genomic start",
+    "70117161"
+   ],
+   [
+    "SOX9",
+    "encodes",
+    "SRY-box transcription factor 9"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "cartilage tissue"
+   ],
+   [
+    "SOX9",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20SOX9%20202935%20s%20at%20fs.png"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "Testicle"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "prosencephalon"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "tibia"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "caput epididymis"
+   ],
+   [
+    "SOX9",
+    "expressed in",
+    "cerebral cortex"
+   ]
+  ],
+  "UGP2": [
+   [
+    "UGP2",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UGPP2"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UDPG"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UGP2"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "pHC379"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UDP-glucose pyrophosphorylase 2"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "DEE83"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "EIEE83"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UGPP1"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UGP1"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UDPGP2"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "UDPGP"
+   ],
+   [
+    "UGP2",
+    "has alias",
+    "SVUGP2"
+   ],
+   [
+    "UGP2",
+    "genomic end",
+    "64118696"
+   ],
+   [
+    "UGP2",
+    "genomic start",
+    "64068074"
+   ],
+   [
+    "UGP2",
+    "ortholog",
+    "Ugp2"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "right ventricle"
+   ],
+   [
+    "UGP2",
+    "exact match",
+    "http://identifiers.org/ncbigene/7360"
+   ],
+   [
+    "UGP2",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "UGP2",
+    "ortholog",
+    "rml-1"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "mucosa of sigmoid colon"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "muscle of thigh"
+   ],
+   [
+    "UGP2",
+    "HomoloGene ID",
+    "121676"
+   ],
+   [
+    "UGP2",
+    "instance of",
+    "gene"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "body of tongue"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "parotid gland"
+   ],
+   [
+    "UGP2",
+    "genomic end",
+    "63891562"
+   ],
+   [
+    "UGP2",
+    "encodes",
+    "UDP-glucose pyrophosphorylase 2"
+   ],
+   [
+    "UGP2",
+    "encodes",
+    "UTP--glucose-1-phosphate uridylyltransferase"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "thoracic diaphragm"
+   ],
+   [
+    "UGP2",
+    "cytogenetic location",
+    "2p15"
+   ],
+   [
+    "UGP2",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "secondary oocyte"
+   ],
+   [
+    "UGP2",
+    "chromosome",
+    "human chromosome 2"
+   ],
+   [
+    "UGP2",
+    "genomic start",
+    "63840952"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "Skeletal muscle tissue of rectus abdominis"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "cartilage tissue"
+   ],
+   [
+    "UGP2",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "Skeletal muscle tissue of biceps brachii"
+   ],
+   [
+    "UGP2",
+    "ortholog",
+    "K08E3.5"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "adipose tissue"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "synovial membrane"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "biceps brachii"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "colon"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "myocardium"
+   ],
+   [
+    "UGP2",
+    "expressed in",
+    "abdominal fat"
+   ]
+  ],
+  "DKK1": [
+   [
+    "DKK1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "DKK1",
+    "has alias",
+    "DKK1"
+   ],
+   [
+    "DKK1",
+    "has alias",
+    "SK"
+   ],
+   [
+    "DKK1",
+    "has alias",
+    "dickkopf WNT signaling pathway inhibitor 1"
+   ],
+   [
+    "DKK1",
+    "has alias",
+    "DKK-1"
+   ],
+   [
+    "DKK1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "DKK1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "decidua"
+   ],
+   [
+    "DKK1",
+    "genomic end",
+    "52318042"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "canal of the cervix"
+   ],
+   [
+    "DKK1",
+    "genomic start",
+    "52314281"
+   ],
+   [
+    "DKK1",
+    "ortholog",
+    "Dkk1"
+   ],
+   [
+    "DKK1",
+    "encodes",
+    "Dickkopf WNT signaling pathway inhibitor 1"
+   ],
+   [
+    "DKK1",
+    "ortholog",
+    "LOC100912050"
+   ],
+   [
+    "DKK1",
+    "exact match",
+    "http://identifiers.org/ncbigene/22943"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "tibia"
+   ],
+   [
+    "DKK1",
+    "HomoloGene ID",
+    "7689"
+   ],
+   [
+    "DKK1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20DKK1%20204602%20at%20fs.png"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "vagina"
+   ],
+   [
+    "DKK1",
+    "chromosome",
+    "human chromosome 10"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "sperm"
+   ],
+   [
+    "DKK1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "DKK1",
+    "genomic start",
+    "54074056"
+   ],
+   [
+    "DKK1",
+    "genomic end",
+    "54077802"
+   ],
+   [
+    "DKK1",
+    "ortholog",
+    "dkk1b"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "stromal cell of endometrium"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "epithelium of esophagus"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "mucosa of urinary bladder"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "skin of leg"
+   ],
+   [
+    "DKK1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "DKK1",
+    "cytogenetic location",
+    "10q21.1"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "myometrium"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "vulva"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "kidney"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "oesophagus"
+   ],
+   [
+    "DKK1",
+    "expressed in",
+    "Urinary bladder"
+   ]
+  ],
+  "CBX2": [
+   [
+    "CBX2",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "CBX2",
+    "has alias",
+    "chromobox 2"
+   ],
+   [
+    "CBX2",
+    "has alias",
+    "CDCA6"
+   ],
+   [
+    "CBX2",
+    "has alias",
+    "M33"
+   ],
+   [
+    "CBX2",
+    "has alias",
+    "CBX2"
+   ],
+   [
+    "CBX2",
+    "has alias",
+    "SRXY5"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "CBX2",
+    "ortholog",
+    "cbx2"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "sperm"
+   ],
+   [
+    "CBX2",
+    "ortholog",
+    "Cbx2"
+   ],
+   [
+    "CBX2",
+    "chromosome",
+    "human chromosome 17"
+   ],
+   [
+    "CBX2",
+    "genomic start",
+    "79778148"
+   ],
+   [
+    "CBX2",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "ventricular zone"
+   ],
+   [
+    "CBX2",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20CBX2%20PDB%202d9u.png"
+   ],
+   [
+    "CBX2",
+    "instance of",
+    "gene"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "stromal cell of endometrium"
+   ],
+   [
+    "CBX2",
+    "genomic end",
+    "79787983"
+   ],
+   [
+    "CBX2",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "CBX2",
+    "encodes",
+    "Chromobox 2"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "CBX2",
+    "genomic end",
+    "77761782"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "secondary oocyte"
+   ],
+   [
+    "CBX2",
+    "exact match",
+    "http://identifiers.org/ncbigene/84733"
+   ],
+   [
+    "CBX2",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20CBX2%20215989%20at%20fs.png"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "apex of heart"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "left testis"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "testicle"
+   ],
+   [
+    "CBX2",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20CBX2%20gnf1h00861%20at%20fs.png"
+   ],
+   [
+    "CBX2",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "CBX2",
+    "HomoloGene ID",
+    "7256"
+   ],
+   [
+    "CBX2",
+    "genomic start",
+    "77751931"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "ganglionic eminence"
+   ],
+   [
+    "CBX2",
+    "cytogenetic location",
+    "17q25.3"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "stomach"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "Pancreas"
+   ],
+   [
+    "CBX2",
+    "expressed in",
+    "left ventricle"
+   ]
+  ],
+  "RSPO1": [
+   [
+    "RSPO1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "RSPO1",
+    "has alias",
+    "RSPO1"
+   ],
+   [
+    "RSPO1",
+    "has alias",
+    "CRISTIN3"
+   ],
+   [
+    "RSPO1",
+    "has alias",
+    "R-spondin 1"
+   ],
+   [
+    "RSPO1",
+    "has alias",
+    "RSPO"
+   ],
+   [
+    "RSPO1",
+    "ortholog",
+    "rspo1"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "body of uterus"
+   ],
+   [
+    "RSPO1",
+    "HomoloGene ID",
+    "52148"
+   ],
+   [
+    "RSPO1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "RSPO1",
+    "genomic start",
+    "38076951"
+   ],
+   [
+    "RSPO1",
+    "chromosome",
+    "human chromosome 1"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "smooth muscle tissue"
+   ],
+   [
+    "RSPO1",
+    "encodes",
+    "R-spondin 1"
+   ],
+   [
+    "RSPO1",
+    "ortholog",
+    "Rspo1"
+   ],
+   [
+    "RSPO1",
+    "cytogenetic location",
+    "1p34.3"
+   ],
+   [
+    "RSPO1",
+    "genomic start",
+    "37611350"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "canal of the cervix"
+   ],
+   [
+    "RSPO1",
+    "genetic association",
+    "palmoplantar keratoderma-XX sex reversal-predisposition to squamous cell carcinoma syndrome"
+   ],
+   [
+    "RSPO1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "germinal epithelium"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "left uterine tube"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "gastric mucosa"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "right uterine tube"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "vagina"
+   ],
+   [
+    "RSPO1",
+    "genomic end",
+    "37634892"
+   ],
+   [
+    "RSPO1",
+    "genomic end",
+    "38100595"
+   ],
+   [
+    "RSPO1",
+    "exact match",
+    "http://identifiers.org/ncbigene/284654"
+   ],
+   [
+    "RSPO1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "ectocervix"
+   ],
+   [
+    "RSPO1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "myometrium"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "endometrium"
+   ],
+   [
+    "RSPO1",
+    "expressed in",
+    "fallopian tube"
+   ]
+  ],
+  "GATA4": [
+   [
+    "GATA4",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "GATA4",
+    "has alias",
+    "VSD1"
+   ],
+   [
+    "GATA4",
+    "has alias",
+    "TACHD"
+   ],
+   [
+    "GATA4",
+    "has alias",
+    "GATA binding protein 4"
+   ],
+   [
+    "GATA4",
+    "has alias",
+    "ASD2"
+   ],
+   [
+    "GATA4",
+    "has alias",
+    "GATA4"
+   ],
+   [
+    "GATA4",
+    "has alias",
+    "TOF"
+   ],
+   [
+    "GATA4",
+    "ortholog",
+    "gata4"
+   ],
+   [
+    "GATA4",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "GATA4",
+    "genetic association",
+    "atrial heart septal defect 2"
+   ],
+   [
+    "GATA4",
+    "genetic association",
+    "myopia"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "right coronary artery"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "body of pancreas"
+   ],
+   [
+    "GATA4",
+    "genetic association",
+    "atrial heart septal defect"
+   ],
+   [
+    "GATA4",
+    "ortholog",
+    "Gata4"
+   ],
+   [
+    "GATA4",
+    "chromosome",
+    "human chromosome 8"
+   ],
+   [
+    "GATA4",
+    "cytogenetic location",
+    "8p23.1"
+   ],
+   [
+    "GATA4",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "GATA4",
+    "encodes",
+    "GATA binding protein 4"
+   ],
+   [
+    "GATA4",
+    "instance of",
+    "gene"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "left ovary"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "left coronary artery"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "right auricle of heart"
+   ],
+   [
+    "GATA4",
+    "HomoloGene ID",
+    "1551"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "apex of heart"
+   ],
+   [
+    "GATA4",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "GATA4",
+    "exact match",
+    "http://identifiers.org/ncbigene/2626"
+   ],
+   [
+    "GATA4",
+    "genomic start",
+    "11534468"
+   ],
+   [
+    "GATA4",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20GATA4%20205517%20at%20fs.png"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "duodenum"
+   ],
+   [
+    "GATA4",
+    "genetic association",
+    "tetralogy of Fallot"
+   ],
+   [
+    "GATA4",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/GATA4.png"
+   ],
+   [
+    "GATA4",
+    "genomic start",
+    "11676959"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "left ventricle"
+   ],
+   [
+    "GATA4",
+    "genomic end",
+    "11760002"
+   ],
+   [
+    "GATA4",
+    "genetic association",
+    "ventricular septal defect 1"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "right ovary"
+   ],
+   [
+    "GATA4",
+    "genomic end",
+    "11617511"
+   ],
+   [
+    "GATA4",
+    "genetic association",
+    "testicular anomalies with or without congenital heart disease"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "ovary"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "Heart"
+   ],
+   [
+    "GATA4",
+    "expressed in",
+    "Testicle"
+   ]
+  ],
+  "Sex determining region Y": [
+   [
+    "Sex determining region Y",
+    "has description",
+    "mammalian protein found in Homo sapiens"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "Testis-determining factor"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "truncated sex-determining region Y protein"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "testis-determining factor on Y"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "essential protein for sex determination in human males"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "sex-determining region on Y"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "SRY"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "Sex determining region Y"
+   ],
+   [
+    "Sex determining region Y",
+    "has alias",
+    "sex-determining region Y protein"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "calmodulin binding"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "positive regulation of male gonad development"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "protein binding"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "male sex determination"
+   ],
+   [
+    "Sex determining region Y",
+    "part of",
+    "Transcription factor SRY"
+   ],
+   [
+    "Sex determining region Y",
+    "cell component",
+    "nucleus"
+   ],
+   [
+    "Sex determining region Y",
+    "cell component",
+    "nucleoplasm"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "negative regulation of transcription by RNA polymerase II"
+   ],
+   [
+    "Sex determining region Y",
+    "part of",
+    "High mobility group box domain, protein family"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "DNA-binding transcription factor activity"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "DNA-binding transcription activator activity, RNA polymerase II-specific"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "cell differentiation"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "sex differentiation"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "regulation of transcription by RNA polymerase II"
+   ],
+   [
+    "Sex determining region Y",
+    "cell component",
+    "nuclear speck"
+   ],
+   [
+    "Sex determining region Y",
+    "exact match",
+    "http://purl.uniprot.org/uniprot/Q05066"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "positive regulation of gene expression"
+   ],
+   [
+    "Sex determining region Y",
+    "encoded by",
+    "SRY"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "DNA-binding transcription factor activity, RNA polymerase II-specific"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "transcription, DNA-templated"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "neuron differentiation"
+   ],
+   [
+    "Sex determining region Y",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/SRY%20.png"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "regulation of transcription, DNA-templated"
+   ],
+   [
+    "Sex determining region Y",
+    "has part(s)",
+    "High mobility group box domain"
+   ],
+   [
+    "Sex determining region Y",
+    "Commons category",
+    "SRY"
+   ],
+   [
+    "Sex determining region Y",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "transcription factor binding"
+   ],
+   [
+    "Sex determining region Y",
+    "cell component",
+    "cytoplasm"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "central nervous system development"
+   ],
+   [
+    "Sex determining region Y",
+    "instance of",
+    "protein"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "positive regulation of transcription by RNA polymerase II"
+   ],
+   [
+    "Sex determining region Y",
+    "part of",
+    "High mobility group box domain superfamily"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "DNA binding"
+   ],
+   [
+    "Sex determining region Y",
+    "biological process",
+    "positive regulation of transcription, DNA-templated"
+   ],
+   [
+    "Sex determining region Y",
+    "molecular function",
+    "transcription factor activity, RNA polymerase II distal enhancer sequence-specific binding"
+   ],
+   [
+    "Sex determining region Y",
+    "has part or parts",
+    "High mobility group box domain"
+   ]
+  ],
+  "AMH": [
+   [
+    "AMH",
+    "has description",
+    "Anti-Müllerian hormone gene"
+   ],
+   [
+    "AMH",
+    "has alias",
+    "antim"
+   ],
+   [
+    "AMH",
+    "has alias",
+    "MIS"
+   ],
+   [
+    "AMH",
+    "has alias",
+    "anti-Mullerian hormone"
+   ],
+   [
+    "AMH",
+    "has alias",
+    "MIF"
+   ],
+   [
+    "AMH",
+    "has alias",
+    "AMH"
+   ],
+   [
+    "AMH",
+    "instance of",
+    "gene"
+   ],
+   [
+    "AMH",
+    "exact match",
+    "http://identifiers.org/ncbigene/268"
+   ],
+   [
+    "AMH",
+    "genomic start",
+    "2249308"
+   ],
+   [
+    "AMH",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "AMH",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "AMH",
+    "ortholog",
+    "Amh"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "putamen"
+   ],
+   [
+    "AMH",
+    "genomic end",
+    "2252073"
+   ],
+   [
+    "AMH",
+    "encodes",
+    "Anti-Mullerian hormone"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "caudate nucleus"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "left testis"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "testicle"
+   ],
+   [
+    "AMH",
+    "genetic association",
+    "persistent Müllerian duct syndrome"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "right frontal lobe"
+   ],
+   [
+    "AMH",
+    "cytogenetic location",
+    "19p13.3"
+   ],
+   [
+    "AMH",
+    "genomic start",
+    "2249309"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "anterior pituitary"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "right hemisphere of cerebellum"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "nucleus accumbens"
+   ],
+   [
+    "AMH",
+    "genomic end",
+    "2252072"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "AMH",
+    "chromosome",
+    "human chromosome 19"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "gastrocnemius muscle"
+   ],
+   [
+    "AMH",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "AMH",
+    "HomoloGene ID",
+    "68060"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "cerebellar hemisphere"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "pituitary gland"
+   ],
+   [
+    "AMH",
+    "expressed in",
+    "hypothalamus"
+   ]
+  ],
+  "DHH": [
+   [
+    "DHH",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "GDXYM"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "HHG-3"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "SRXY7"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "C78960"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "DHH"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "desert hedgehog signaling molecule"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "desert hedgehog"
+   ],
+   [
+    "DHH",
+    "has alias",
+    "GDMN"
+   ],
+   [
+    "DHH",
+    "HomoloGene ID",
+    "22431"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "left coronary artery"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "left testis"
+   ],
+   [
+    "DHH",
+    "encodes",
+    "Desert hedgehog signaling molecule"
+   ],
+   [
+    "DHH",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "DHH",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20DHH%20PDB%202WFQ.png"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "appendix"
+   ],
+   [
+    "DHH",
+    "genomic start",
+    "49086656"
+   ],
+   [
+    "DHH",
+    "exact match",
+    "http://identifiers.org/ncbigene/50846"
+   ],
+   [
+    "DHH",
+    "genomic end",
+    "49094801"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "spinal ganglia"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "right testis"
+   ],
+   [
+    "DHH",
+    "genomic start",
+    "49483204"
+   ],
+   [
+    "DHH",
+    "chromosome",
+    "human chromosome 12"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "right coronary artery"
+   ],
+   [
+    "DHH",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "muscle of thigh"
+   ],
+   [
+    "DHH",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20DHH%20gnf1h08867%20at%20fs.png"
+   ],
+   [
+    "DHH",
+    "instance of",
+    "gene"
+   ],
+   [
+    "DHH",
+    "cytogenetic location",
+    "12q13.12"
+   ],
+   [
+    "DHH",
+    "genomic end",
+    "49488602"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "tibial nerve"
+   ],
+   [
+    "DHH",
+    "ortholog",
+    "Dhh"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "sural nerve"
+   ],
+   [
+    "DHH",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "smooth muscle tissue"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "Testicle"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "fundus"
+   ],
+   [
+    "DHH",
+    "expressed in",
+    "substantia nigra"
+   ]
+  ],
+  "FOXL2": [
+   [
+    "FOXL2",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "POF3"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "PINTO"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "BPES1"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "PFRK"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "FOXL2"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "BPES"
+   ],
+   [
+    "FOXL2",
+    "has alias",
+    "forkhead box L2"
+   ],
+   [
+    "FOXL2",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "left ovary"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "stromal cell of endometrium"
+   ],
+   [
+    "FOXL2",
+    "genetic association",
+    "blepharophimosis, ptosis, and epicanthus inversus syndrome"
+   ],
+   [
+    "FOXL2",
+    "HomoloGene ID",
+    "74992"
+   ],
+   [
+    "FOXL2",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "testicle"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "decidua"
+   ],
+   [
+    "FOXL2",
+    "exact match",
+    "http://identifiers.org/ncbigene/668"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "canal of the cervix"
+   ],
+   [
+    "FOXL2",
+    "genomic start",
+    "138663066"
+   ],
+   [
+    "FOXL2",
+    "chromosome",
+    "human chromosome 3"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "right ovary"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "right uterine tube"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "left uterine tube"
+   ],
+   [
+    "FOXL2",
+    "genomic start",
+    "138944224"
+   ],
+   [
+    "FOXL2",
+    "ortholog",
+    "Foxl2"
+   ],
+   [
+    "FOXL2",
+    "genetic association",
+    "premature ovarian failure"
+   ],
+   [
+    "FOXL2",
+    "ortholog",
+    "foxl2b"
+   ],
+   [
+    "FOXL2",
+    "encodes",
+    "Forkhead box L2"
+   ],
+   [
+    "FOXL2",
+    "genomic end",
+    "138665982"
+   ],
+   [
+    "FOXL2",
+    "genomic end",
+    "138947137"
+   ],
+   [
+    "FOXL2",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "FOXL2",
+    "cytogenetic location",
+    "3q22.3"
+   ],
+   [
+    "FOXL2",
+    "instance of",
+    "gene"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "pituitary gland"
+   ],
+   [
+    "FOXL2",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20FOXL2%20220102%20at%20fs.png"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "ovary"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "endometrium"
+   ],
+   [
+    "FOXL2",
+    "expressed in",
+    "cervix"
+   ]
+  ],
+  "PTGDS": [
+   [
+    "PTGDS",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "L-PGDS"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "PGDS"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "prostaglandin D2 synthase"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "PGDS2"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "LPGDS"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "PTGDS"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "PGD2"
+   ],
+   [
+    "PTGDS",
+    "has alias",
+    "PDS"
+   ],
+   [
+    "PTGDS",
+    "instance of",
+    "gene"
+   ],
+   [
+    "PTGDS",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "PTGDS",
+    "HomoloGene ID",
+    "737"
+   ],
+   [
+    "PTGDS",
+    "ortholog",
+    "Ptgds"
+   ],
+   [
+    "PTGDS",
+    "ortholog",
+    "Ptgds"
+   ],
+   [
+    "PTGDS",
+    "encodes",
+    "Prostaglandin D2 synthase"
+   ],
+   [
+    "PTGDS",
+    "encodes",
+    "Prostaglandin-H2 D-isomerase"
+   ],
+   [
+    "PTGDS",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "PTGDS",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "PTGDS",
+    "genomic end",
+    "139879887"
+   ],
+   [
+    "PTGDS",
+    "genomic end",
+    "136981742"
+   ],
+   [
+    "PTGDS",
+    "genomic start",
+    "139871956"
+   ],
+   [
+    "PTGDS",
+    "genomic start",
+    "136975092"
+   ],
+   [
+    "PTGDS",
+    "chromosome",
+    "human chromosome 9"
+   ],
+   [
+    "PTGDS",
+    "cytogenetic location",
+    "9q34.3"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "trigeminal ganglion"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "retinal pigment epithelium"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "dorsal root ganglion"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "substantia nigra"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "corpus callosum"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "metanephric glomerulus"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "Spinal cord"
+   ],
+   [
+    "PTGDS",
+    "expressed in",
+    "internal globus pallidus"
+   ]
+  ],
+  "WT1": [
+   [
+    "WT1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "NPHS4"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "WT33"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "WT1"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "WT-1"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "AWT1"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "EWS-WT1"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "Wilms tumor 1"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "WIT-2"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "WT1 transcription factor"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "GUD"
+   ],
+   [
+    "WT1",
+    "has alias",
+    "WAGR"
+   ],
+   [
+    "WT1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "WT1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "WT1",
+    "HomoloGene ID",
+    "11536"
+   ],
+   [
+    "WT1",
+    "ortholog",
+    "Wt1"
+   ],
+   [
+    "WT1",
+    "ortholog",
+    "Wt1"
+   ],
+   [
+    "WT1",
+    "ortholog",
+    "wt1a"
+   ],
+   [
+    "WT1",
+    "encodes",
+    "WT1 transcription factor"
+   ],
+   [
+    "WT1",
+    "encodes",
+    "Wilms tumor protein"
+   ],
+   [
+    "WT1",
+    "encodes",
+    "WT1 protein"
+   ],
+   [
+    "WT1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "WT1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "WT1",
+    "chromosome",
+    "human chromosome 11"
+   ],
+   [
+    "WT1",
+    "genomic end",
+    "32457176"
+   ],
+   [
+    "WT1",
+    "genomic end",
+    "32435564"
+   ],
+   [
+    "WT1",
+    "genomic start",
+    "32387775"
+   ],
+   [
+    "WT1",
+    "genomic start",
+    "32409321"
+   ],
+   [
+    "WT1",
+    "cytogenetic location",
+    "11p13"
+   ],
+   [
+    "WT1",
+    "genetic association",
+    "Frasier syndrome"
+   ],
+   [
+    "WT1",
+    "genetic association",
+    "Denys-Drash syndrome"
+   ],
+   [
+    "WT1",
+    "genetic association",
+    "Meacham syndrome"
+   ],
+   [
+    "WT1",
+    "genetic association",
+    "nephrotic syndrome, type 4"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "Germinal epithelium"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "ovary"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "metanephric glomerulus"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "Testicle"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "glomerulus"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "fallopian tube"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "parietal pleura"
+   ],
+   [
+    "WT1",
+    "expressed in",
+    "myometrium"
+   ]
+  ]
+ }
+}

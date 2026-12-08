@@ -54,11 +54,11 @@ export function CommandBar({
           must be readable in full, so it is allowed to take the vertical space it needs
           and to scroll past four lines instead of hiding the rest behind a tooltip. */}
       <div className="flex min-w-[16rem] flex-1 items-start gap-2 rounded-lg border border-indigo/30 bg-indigo/8 px-2.5 py-1.5">
-        <span className="mt-[3px] shrink-0 text-[9px] uppercase tracking-wide text-indigo/70">
+        <span className="mt-[3px] shrink-0 text-[10px] uppercase tracking-wide text-indigo/70">
           estimand
         </span>
         <code
-          className="max-h-[5.5rem] min-w-0 flex-1 overflow-y-auto whitespace-pre-wrap break-words text-[11.5px] leading-[1.45] text-indigo"
+          className="max-h-[5.5rem] min-w-0 flex-1 overflow-y-auto whitespace-pre-wrap break-words text-[12px] leading-[1.45] text-indigo"
           title={estimand}
         >
           {estimand}

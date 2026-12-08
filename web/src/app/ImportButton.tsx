@@ -64,10 +64,11 @@ export function ImportButton() {
         size="sm"
         variant="ghost"
         onClick={() => fileRef.current?.click()}
+        aria-label="Import"
         title="Restore a project from an exported .zip. Always opens as a new project — nothing here is overwritten."
       >
-        <Icon name="upload" className="mr-1 text-[13px]" />
-        Import
+        <Icon name="upload" className="text-[13px] xl:mr-1" />
+        <span className="hidden xl:inline">Import</span>
       </Button>
 
       {retry && (

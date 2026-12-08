@@ -1,0 +1,15 @@
+# w3id.org permanent identifier for the CausalWay vocabulary: https://w3id.org/causalway/
+# Copy of the file submitted to https://github.com/perma-id/w3id.org as causalway/.htaccess.
+# Every IRI under the namespace (vocabulary terms and minted instance IRIs) redirects:
+#   RDF clients (Accept: text/turtle)  -> the vocabulary as Turtle
+#   everything else (browsers)         -> the vocabulary's documentation
+# Change the targets here and in the w3id.org repository together; the IRIs never change.
+
+Options +FollowSymLinks
+RewriteEngine on
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^.*$ https://raw.githubusercontent.com/SDM-TIB/CausalWay/main/causalway/ontology.ttl [R=303,L]
+
+RewriteRule ^.*$ https://github.com/SDM-TIB/CausalWay#rdf-output-and-the-cw-vocabulary [R=303,L,NE]

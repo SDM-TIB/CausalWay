@@ -157,14 +157,14 @@ function Board({
       onNodeDragStop={commit}
       onPaneClick={() => selectNode(null)}
       nodesConnectable={false}
-      fitView
-      fitViewOptions={{ padding: 0.14, maxZoom: 1 }}
+      // No `fitView` prop: its fit would run first and shrink the board past the
+      // legibility floor that FitOnResize enforces (see there).
       minZoom={0.08}
       proOptions={{ hideAttribution: true }}
     >
       <Background variant={BackgroundVariant.Dots} gap={22} size={1} color="var(--ck-grid)" />
       <Controls showInteractive={false} position="bottom-right" />
-      <FitOnResize padding={0.14} />
+      <FitOnResize padding={0.08} maxZoom={1} minZoom={0.8} initial />
     </ReactFlow>
   )
 }

@@ -1,0 +1,7 @@
+# Files left out of `git archive` and therefore out of GitHub's release zip/tarball,
+# which is what Zenodo deposits for every release. A Zenodo deposit is permanent, so
+# real patient records stay out of it until their provenance and terms of use are
+# documented (see NOTICE). They remain in the repository; tests/conftest.py skips the
+# tests that read them when they are absent.
+kgs/ttls/SCLC_patients.ttl  export-ignore
+kgs/csvs/SCLC_patients.csv  export-ignore

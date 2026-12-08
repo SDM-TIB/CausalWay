@@ -1,0 +1,33 @@
+# Allow-list: the build context is ONLY what the image needs. Everything else in the
+# working tree (design notes, paper drafts, experiment caches, keys, decks) never
+# reaches the Docker daemon, so it cannot leak into an image layer.
+*
+!Dockerfile
+!LICENSE
+!NOTICE
+!README.md
+!requirements.txt
+!docker/
+!algs/
+!causalway/
+!runners/
+!service/
+!examples/
+!kgs/ttls/
+!kgs/csvs/metabolic_clinic.csv
+!kgs/csvs/child.csv
+!web/
+
+# ...and within those, never secrets, caches or build output.
+**/.env
+**/.env.*
+!algs/.env.example
+**/*.key
+**/.zhipu_key
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store
+**/.pytest_cache
+web/node_modules
+web/dist
+web/tsconfig.tsbuildinfo

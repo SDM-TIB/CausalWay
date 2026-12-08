@@ -1,0 +1,43 @@
+%% Discussion of the comparison. Every number is quoted from out/numbers.json (report.py),
+%% out/<llm>/summary.csv (plot.py) or experiments/sota/benchmarks.py; none is computed here.
+\section{Discussion}
+
+\paragraph{BEELINE and the recall cap.} The reference networks of GSD and HSC are signed
+regulatory graphs with mutual regulation: GSD has 17 two-cycles among its 75 edges, HSC 5
+among 25. A DAG holds at most one direction of each, so no method here can exceed a recall
+of .773 on GSD and .80 on HSC, and every method is scored against the graph as it stands.
+Under this cap every method's F1 on GSD and HSC lies between .19 and .45 with either LLM,
+and on HSC the per-group test finds three or more methods tied with the best with either LLM. With DeepSeek,
+HyKG-CF is the best method on GSD (.447 against GES-Prior's .389).
+
+\paragraph{The same comparison with a second LLM.} With DeepSeek-V4.1-Flash GES-Prior again
+has the highest pooled F1 (.689), ahead of LLM-greedy (.663; GES-Prior better in 33, equal
+in 24, worse in 23 of 80 paired runs, Holm $p=.028$). The margin is smaller than with GLM
+(.694 vs.\ .648), mostly because LLM-greedy gains with DeepSeek: it is best in 4 groups (GLM:
+3) and best or tied in 5 (GLM: 4); GES-Prior is best in 3 (GLM: 5) and best or tied in 6
+(GLM: 6). The other LLM-based methods move more between LLMs: HyKG-CF drops from .536 to .454 and LLM-CD from .457 to .409, while LLM-BFS
+rises from .304 to .352. With both LLMs, GES-Prior and LLM-greedy are the only
+methods above GES (.614). LLM-greedy scores candidate edges with the LLM's log-probabilities when
+the API returns them (DeepSeek), and by sampling when it does not (GLM); the two numbers
+are therefore not the same algorithm run twice.
+
+\paragraph{What the replays recorded.} Each LLM's replay re-sent, from one laptop in Germany,
+every distinct request of its scored runs (Table~\ref{tab:replay}); \T{replay.jsonl} keeps,
+per request, the send and receive times, the latency, rate-limit refusals and the time
+spent waiting them out, token counts (reasoning tokens separately), the finish reason, the
+model id and system fingerprint the server reported, the fresh answer and whether it equals
+the cached one; per round, its methods, size and wall time at the cap; per replay, host
+platform, library versions, LLM settings and endpoint. Three limits follow. (i)~Fresh
+answers often differ from the cached ones (Table~\ref{tab:replay}), so a replayed request's
+latency is that of \emph{an} answer to it, not of the cached answer; the graphs and F1 use
+the cached answers only. (ii)~Neither API names a snapshot in its replies (GLM reports
+\T{glm-5.3-flash}, DeepSeek the alias \T{deepseek-flash}), so we cannot verify that a replay
+reached the model version that produced the cached answers; for DeepSeek the settings name
+the snapshot (DeepSeek-V4.1-Flash-1017) under which they were produced. (iii)~GLM refused many requests
+for rate limits; the wait is excluded from $L_{seq}$ and $L_{par}$ but included in $L_{cap}$,
+which therefore depends on the account's quota.
+
+\begin{table}[h]\centering\small
+\caption{The latency replays. \T{report.py}, from \T{out/<llm>/replay.jsonl}.}\label{tab:replay}
+\input{../out/tables/replay.tex}
+\end{table}

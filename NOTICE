@@ -1,0 +1,72 @@
+CausalWay
+Copyright 2026 Scientific Data Management Group,
+TIB - Leibniz Information Centre for Science and Technology
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Third-party code included in this repository
+-------------------------------------------------------------------------------
+
+algs/dag_gnn.py
+  Modified from gCastle (huawei-noah/trustworthyAI,
+  gcastle/castle/algorithms/gradient/dag_gnn/torch/dag_gnn.py).
+  Copyright Huawei Technologies Co., Ltd. Licensed under the Apache License 2.0.
+
+algs/baselines/ (LLM-BFS, HyKG-CF, LLM-greedy, LLM-CD)
+  Re-implementations of published methods, written for this repository:
+    LLM-BFS     Jiralerspong et al., "Efficient Causal Graph Discovery Using Large
+                Language Models", 2024.
+    HyKG-CF     Huang and Vidal, "HyKG-CF: A Hybrid Approach for Counterfactual
+                Prediction using Domain Knowledge", WSDM 2025.
+    LLM-greedy  Long et al., "Causal Discovery with Language Models as Imperfect
+                Experts", 2023.
+    LLM-CD      Du et al., "Causal Discovery through Synergizing Large Language
+                Model and Data-Driven Reasoning", KDD 2025.
+  Each module's docstring describes the implementation.
+
+-------------------------------------------------------------------------------
+Third-party data included in this repository
+-------------------------------------------------------------------------------
+
+experiments/sota/data/beeline/ (GSD, HSC; instances 1-10, 2000 cells)
+  Simulated single-cell expression data and reference networks of the curated
+  models from BEELINE: Pratapa et al., "Benchmarking Algorithms for Gene
+  Regulatory Network Inference from Single-Cell Transcriptomic Data",
+  Nature Methods 17, 147-154 (2020), doi:10.1038/s41592-019-0690-6.
+  Redistributed unchanged (gzipped) for reproducibility; the terms of the
+  BEELINE data release apply.
+
+experiments/sota/data/*.json (Wikidata excerpts)
+  Labels and triples from Wikidata (https://www.wikidata.org), CC0 1.0.
+
+The discrete benchmark networks (asia, child, alarm; bnlearn repository,
+Scutari 2010, doi:10.18637/jss.v035.i03) are not included: they are loaded
+through pgmpy at run time.
+
+kgs/ttls/synthetic_clinic.ttl, kgs/ttls/metabolic_clinic.ttl
+  Simulated (causalway/synthetic.py, kgs/simulate_metabolic_clinic.py); they
+  describe no real person.
+
+kgs/csvs/child.csv
+  2,000 samples drawn from the CHILD Bayesian network (bnlearn repository,
+  see above); simulated, describes no real person.
+
+kgs/csvs/VSC.csv
+  2,000 simulated cells of BEELINE's curated ventral spinal cord (VSC) model
+  (Pratapa et al. 2020, see above); the terms of the BEELINE data release apply.
+
+kgs/ttls/SCLC_patients.ttl, kgs/csvs/SCLC_patients.csv
+  Patient records, ten categorical attributes per patient. Not part of the
+  archived releases (GitHub release archives, Zenodo): both files are marked
+  export-ignore in .gitattributes, and the tests that read them are skipped
+  when they are absent.
+
+-------------------------------------------------------------------------------
+Dependencies
+-------------------------------------------------------------------------------
+
+Dependencies are installed from PyPI and npm under their own licences (see
+requirements.txt and web/package.json); none of them is in this repository.
+The Docker image built by Dockerfile contains them, and the built front end
+(web/dist) bundles the npm packages it uses.

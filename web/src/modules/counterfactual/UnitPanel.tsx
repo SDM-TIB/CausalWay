@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useStore } from '../../stores/useStore'
-import { Badge, Button, Empty, Note, Panel, Select } from '../../app/ui'
+import { Badge, Button, Combobox, Empty, Note, Panel, Select } from '../../app/ui'
 import type { ModelInfo } from '../../api/client'
 import { fmtValue, shortIri, shortName } from '../../lib/num'
 
@@ -38,15 +38,11 @@ export function UnitPanel({ step }: { step?: string }) {
     if (model && !canPickFromKg && observed === null) setObserved(defaultUnit(model))
   }, [model, canPickFromKg, observed, setObserved])
 
-  // The class whose entities a counterfactual is usually about is the one with the most
-  // of them — the join's subject, not one of its dimensions.
-  const primary = useMemo(() => {
-    if (!units?.classes.length) return null
-    return [...units.classes].sort((a, b) => b.n_total - a.n_total)[0]
-  }, [units])
-
   const all = useMemo(
-    () => units?.classes.flatMap((c) => c.entities.map((e) => ({ cls: c.var, iri: e }))) ?? [],
+    () =>
+      units?.classes.flatMap((c) =>
+        c.entities.map((e) => ({ value: e, label: shortIri(e), group: c.var })),
+      ) ?? [],
     [units],
   )
 
@@ -99,19 +95,17 @@ export function UnitPanel({ step }: { step?: string }) {
         <Note tone="warn">{capabilities?.entities.reason}</Note>
       )}
 
+      {/* Searchable, naturally sorted, grouped by class. A native select listed four
+          hundred `patient_N` in arrival order (…499, 21, 31…), which is not a way to
+          find patient 13. */}
       {!hypothetical && (
-        <Select
-          value={entity ?? ''}
+        <Combobox
+          value={entity}
+          options={all}
           disabled={!!busy}
-          onChange={(e) => chooseEntity(e.target.value || null)}
-        >
-          <option value="">choose a unit…</option>
-          {all.slice(0, 400).map((e) => (
-            <option key={e.iri} value={e.iri}>
-              {e.cls} · {shortIri(e.iri)}
-            </option>
-          ))}
-        </Select>
+          placeholder="Search units — e.g. patient_13"
+          onChange={(v) => chooseEntity(v)}
+        />
       )}
 
       {hypothetical && (
@@ -126,17 +120,26 @@ export function UnitPanel({ step }: { step?: string }) {
           pool, and "0 units match" beside a form the user is filling in reads
           as a failure rather than as an irrelevance. */}
       {!hypothetical && (
-      <p className="text-[11.5px] text-muted">
+      <p className="text-[12px] text-muted">
         {units === null ? (
           'Loading units…'
         ) : (
+          // Every class's count, not only the largest one's: the sentence used to
+          // read "200+ Therapys match" while a Patient was the chosen unit — the wrong
+          // class, and a plural no one writes.
           <>
-            <span className="font-medium text-ink">
-              {primary?.truncated ? `${primary.entities.length}+` : primary?.n_matching ?? 0}
-            </span>{' '}
-            {primary?.var ?? 'unit'}
-            {(primary?.n_matching ?? 0) === 1 ? '' : 's'} match the constraints below
-            {nFilters === 0 ? ' (all of them — none set yet).' : '.'}
+            {nFilters === 0 ? 'Units available' : 'Matching the constraints below'}:{' '}
+            {[...(units.classes ?? [])]
+              .sort((a, b) => b.n_total - a.n_total)
+              .map((c, i) => (
+                <span key={c.var}>
+                  {i > 0 && ' · '}
+                  {c.var}{' '}
+                  <span className="font-mono font-medium text-ink">
+                    {c.truncated ? `${c.entities.length}+` : c.n_matching}
+                  </span>
+                </span>
+              ))}
           </>
         )}
       </p>
@@ -151,7 +154,7 @@ export function UnitPanel({ step }: { step?: string }) {
       {/* Filters on the left, the chosen unit's own values on the right, on one row per
           variable — so "what I asked for" and "what I got" are read together. */}
       <div className="space-y-1">
-        <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-2 px-[2px] text-[9.5px] uppercase tracking-wide text-faint">
+        <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-2 px-[2px] text-[10px] uppercase tracking-wide text-faint">
           <span>{hypothetical ? 'observed value' : 'constrain'}</span>
           <span className="text-right">factual</span>
         </div>
@@ -162,7 +165,7 @@ export function UnitPanel({ step }: { step?: string }) {
             <div key={col} className="grid grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-2">
               <label className="flex min-w-0 items-center gap-1.5">
                 <span
-                  className="w-[5.2rem] shrink-0 truncate text-[10.5px] text-muted"
+                  className="w-[5.2rem] shrink-0 truncate text-[11px] text-muted"
                   title={col}
                 >
                   {shortName(col)}
@@ -173,18 +176,20 @@ export function UnitPanel({ step }: { step?: string }) {
                   // levels the model was fitted on — a level it has never seen
                   // has no mechanism to evaluate.
                   levels?.length ? (
-                    <select
+                    <Select
+                      compact
+                      aria-label={`Observed ${shortName(col)}`}
                       value={String(observed?.[col] ?? '')}
                       disabled={!!busy}
                       onChange={(e) => setObservedValue(col, e.target.value)}
-                      className="h-7 min-w-0 flex-1 rounded-lg border border-line bg-surface2 px-1.5 text-[10.5px] text-ink focus:border-indigo focus:outline-none"
+                      className="min-w-0 flex-1"
                     >
                       {levels.map((l) => (
                         <option key={l} value={l}>
                           {l}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   ) : (
                     <input
                       type="number"
@@ -199,15 +204,17 @@ export function UnitPanel({ step }: { step?: string }) {
                             )}`
                           : undefined
                       }
-                      className="h-7 min-w-0 flex-1 rounded-lg border border-line bg-surface2 px-1.5 text-[10.5px] text-ink focus:border-indigo focus:outline-none"
+                      className="h-7 min-w-0 flex-1 rounded-lg border border-line bg-surface2 px-1.5 text-[12px] text-ink transition-colors hover:border-faint/60 focus:border-indigo focus:outline-none"
                     />
                   )
                 ) : (
-                  <select
+                  <Select
+                    compact
+                    aria-label={`Constrain ${shortName(col)}`}
                     value={unitFilters[col] ?? ''}
                     disabled={!!busy}
                     onChange={(e) => setUnitFilter(col, e.target.value)}
-                    className="h-7 min-w-0 flex-1 rounded-lg border border-line bg-surface2 px-1.5 text-[10.5px] text-ink focus:border-indigo focus:outline-none"
+                    className="min-w-0 flex-1"
                   >
                     <option value="">any</option>
                     {levels?.length
@@ -221,11 +228,11 @@ export function UnitPanel({ step }: { step?: string }) {
                             {b.label}
                           </option>
                         ))}
-                  </select>
+                  </Select>
                 )}
               </label>
               <span
-                className={`truncate text-right font-mono text-[10.5px] ${
+                className={`truncate text-right font-mono text-[11px] ${
                   hypothetical ? 'text-amber' : 'text-green'
                 }`}
                 title={factual?.[col] === undefined ? undefined : String(factual[col])}

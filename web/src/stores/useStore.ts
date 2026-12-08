@@ -139,7 +139,12 @@ interface State {
    * leaves a gap at the bottom of the window.
    */
   panelHeight: Record<string, number>
-  theme: 'light' | 'dark'
+  /**
+   * The appearance *preference*. 'system' follows the OS and keeps following it
+   * (HIG: an app-only appearance switch should not strand people off the system
+   * setting); 'light' / 'dark' are explicit overrides, stored in `cw-theme`.
+   */
+  theme: 'system' | 'light' | 'dark'
   busy: string | null
   toast: Toast | null
   cycle: string[] | null
@@ -164,6 +169,7 @@ interface State {
   setRailWidth: (side: 'left' | 'right', px: number) => void
   /** `null` hands the panel back to the flex layout, so it fills the window again. */
   setPanelHeight: (id: string, px: number | null) => void
+  /** Cycles system → light → dark → system. */
   toggleTheme: () => void
   setLimit: (n: number | null) => void
   /** W31 — pin the component the join runs over, or `null` to hand it back to auto. */
@@ -427,7 +433,7 @@ export const useStore = create<State>((set, get) => {
     leftOpen: true,
     rightOpen: true,
     ...loadPanes(),
-    theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+    theme: readThemePref(),
     busy: null,
     toast: null,
     cycle: null,
@@ -456,9 +462,14 @@ export const useStore = create<State>((set, get) => {
 
     toggleTheme: () =>
       set((s) => {
-        const theme = s.theme === 'dark' ? 'light' : 'dark'
-        document.documentElement.classList.toggle('dark', theme === 'dark')
-        localStorage.setItem('cw-theme', theme)
+        const theme = ({ system: 'light', light: 'dark', dark: 'system' } as const)[s.theme]
+        try {
+          if (theme === 'system') localStorage.removeItem('cw-theme')
+          else localStorage.setItem('cw-theme', theme)
+        } catch {
+          /* private mode: the preference just doesn't outlive the tab */
+        }
+        applyTheme(theme)
         return { theme }
       }),
     setLimit: (limit) => {
@@ -1184,3 +1195,26 @@ export const useStore = create<State>((set, get) => {
     },
   }
 })
+
+/* ------------------------------------------------------------------ *
+ * Appearance. index.html applies the stored choice before first paint;
+ * these keep it right afterwards, including when the OS flips while the
+ * preference is 'system'.
+ * ------------------------------------------------------------------ */
+function readThemePref(): 'system' | 'light' | 'dark' {
+  try {
+    const v = localStorage.getItem('cw-theme')
+    return v === 'light' || v === 'dark' ? v : 'system'
+  } catch {
+    return 'system'
+  }
+}
+
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
+
+function applyTheme(pref: 'system' | 'light' | 'dark') {
+  const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches)
+  document.documentElement.classList.toggle('dark', dark)
+}
+
+darkQuery.addEventListener('change', () => applyTheme(useStore.getState().theme))

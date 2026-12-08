@@ -121,8 +121,10 @@ export function MethodPanel() {
         </Field>
       </div>
 
+      {/* Bordered, not filled: module 2's one primary action is handing the curated
+          graph to inference. Three filled indigo buttons in one view also spent the
+          colour that means "causal / selected" on chrome. */}
       <Button
-        variant="primary"
         className="w-full"
         disabled={!!busy || info?.disabled}
         onClick={() =>
@@ -149,7 +151,7 @@ export function MethodPanel() {
             ]}
           />
           {ctx.dropped_columns.length > 0 && (
-            <p className="mt-1.5 text-[10.5px] leading-relaxed text-faint">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-faint">
               Constant after materialisation, so dropped before fitting: {ctx.dropped_columns.join(', ')}
             </p>
           )}
@@ -185,30 +187,35 @@ export function AddEdgeBar() {
       }
       bodyClass="space-y-2"
     >
-      <div className="flex items-center gap-1.5">
-        <Select value={src} onChange={(e) => setSrc(e.target.value)} className="min-w-0 flex-1">
-          {cols.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </Select>
-        <span className="shrink-0 text-[13px] text-faint">→</span>
-        <Select value={tgt} onChange={(e) => setTgt(e.target.value)} className="min-w-0 flex-1">
-          {cols.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </Select>
+      {/* Stacked, full width: side by side in a 300px rail each picker showed
+          "Hospital.ai", which is not enough to know which variable you chose. */}
+      <div className="space-y-1.5">
+        <Field label="Cause">
+          <Select value={src} onChange={(e) => setSrc(e.target.value)}>
+            {cols.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Effect">
+          <Select value={tgt} onChange={(e) => setTgt(e.target.value)}>
+            {cols.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </Select>
+        </Field>
         <Button
           size="sm"
-          className="shrink-0"
+          className="w-full"
           disabled={!ok || !!busy}
           onClick={() => addEdge(src, tgt)}
         >
           <Icon name="plus" className="text-[12px]" />
-          Add
+          Add edge
         </Button>
       </div>
       {cols.length === 0 && (
@@ -251,9 +258,17 @@ export function EdgeListPanel() {
       bodyClass="space-y-2"
       note="Adjacency and orientation are counted separately; a reverse count means the methods disagree on direction. A greyed checkbox is an edge that would make the selection cyclic."
     >
-      <div className="flex flex-wrap gap-1">
+      <div className="flex gap-0.5" role="group" aria-label="Show">
         {(['all', 'selected', 'blocked', 'conflict', 'manual'] as const).map((f) => (
-          <Button key={f} size="sm" variant="ghost" active={only === f} onClick={() => setOnly(f)}>
+          <Button
+            key={f}
+            size="sm"
+            variant="ghost"
+            active={only === f}
+            aria-pressed={only === f}
+            onClick={() => setOnly(f)}
+            className="min-w-0 flex-1 !px-1"
+          >
             {f}
           </Button>
         ))}
@@ -264,7 +279,7 @@ export function EdgeListPanel() {
           without spending one of the k slots, so "top 10" delivers 10 whenever 10 exist. */}
       <div className="flex items-end gap-1.5 rounded-lg border border-line bg-surface2 p-2">
         <Field
-          label="Select the top k most frequent"
+          label="Most frequent edges"
           hint="Descending oriented frequency, kept only while the selection stays acyclic."
         >
           <Input
@@ -273,14 +288,14 @@ export function EdgeListPanel() {
             max={Math.max(1, ledger?.edges.length ?? 1)}
             value={k}
             onChange={(e) => setK(Math.max(1, Number(e.target.value) || 1))}
-            className="w-20"
+            className="w-16"
           />
         </Field>
         <Button
           size="sm"
           disabled={!!busy || !ledger?.edges.length}
           onClick={() => selectTopK(k)}
-          className="mb-[1px]"
+          className="mb-[1px] ml-auto whitespace-nowrap"
         >
           <Icon name="check" className="text-[12px]" />
           Select top {k}
@@ -309,11 +324,18 @@ export function EdgeListPanel() {
                     ? `Would close the cycle ${e.blocked_path?.join(' → ')}`
                     : `Include ${e.source} → ${e.target} in the curated graph`
                 }
-                className="mt-[3px] size-3.5 shrink-0 accent-[var(--ck-indigo)] disabled:cursor-not-allowed"
+                className="mt-[3px] size-4 shrink-0 accent-[var(--ck-indigo)] disabled:cursor-not-allowed"
               />
+              {/* Cause and effect on their own lines: on one line the rail truncated the
+                  effect — "Hospital.airPollution → Hospital.reg…" — which is the half of
+                  the edge that tells two rows apart. */}
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-mono text-[11px]" title={`${e.source} → ${e.target}`}>
-                  {e.source} <span className="text-faint">→</span> {e.target}
+                <span className="block font-mono text-[12px] leading-snug" title={`${e.source} → ${e.target}`}>
+                  <span className="block truncate">{e.source}</span>
+                  <span className="block truncate">
+                    <span className="text-faint" aria-label="causes">→ </span>
+                    {e.target}
+                  </span>
                 </span>
                 <span className="flex flex-wrap items-center gap-1.5 text-[10px] text-faint">
                   <span className={`font-mono ${tone}`}>freq {e.frequency}</span>
@@ -351,7 +373,7 @@ export function EdgeListPanel() {
           )
         })}
         {rows.length === 0 && (
-          <li className="px-1.5 py-3 text-center text-[11.5px] text-faint">No edges here yet.</li>
+          <li className="px-1.5 py-3 text-center text-[12px] text-faint">No edges here yet.</li>
         )}
       </ul>
     </Panel>

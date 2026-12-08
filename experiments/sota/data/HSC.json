@@ -1,0 +1,2290 @@
+{
+ "dataset": "HSC",
+ "kg": "wikidata",
+ "domain": "Myeloid Progenitor Differentiation",
+ "qid": {
+  "Cebpa": "Q17861031",
+  "EgrNab": "Q14864821",
+  "Eklf": "Q18035587",
+  "Fli1": "Q17928801",
+  "Fog1": "Q18052510",
+  "Gata1": "Q14916151",
+  "Gata2": "Q18025461",
+  "Gfi1": "Q18025777",
+  "Pu1": "Q18031669",
+  "Scl": "Q14914628",
+  "cJun": "Q14911907"
+ },
+ "var2label": {
+  "EgrNab": "EGR1",
+  "cJun": "JUN",
+  "Scl": "TAL1",
+  "Gata1": "GATA1",
+  "Cebpa": "CEBPA",
+  "Fli1": "FLI1",
+  "Gata2": "GATA2",
+  "Gfi1": "GFI1",
+  "Pu1": "SPI1",
+  "Eklf": "KLF1",
+  "Fog1": "ZFPM1"
+ },
+ "neighbor": {
+  "EGR1": [
+   [
+    "EGR1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "NGFI-A"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "EGR1"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "early growth response 1"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "KROX-24"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "ZIF-268"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "G0S30"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "TIS8"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "AT225"
+   ],
+   [
+    "EGR1",
+    "has alias",
+    "ZNF225"
+   ],
+   [
+    "EGR1",
+    "genomic start",
+    "138465479"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "seminal vesicula"
+   ],
+   [
+    "EGR1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "EGR1",
+    "exact match",
+    "http://identifiers.org/ncbigene/1958"
+   ],
+   [
+    "EGR1",
+    "genomic end",
+    "137805004"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "periodontal fiber"
+   ],
+   [
+    "EGR1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20EGR1%20201693%20s%20at%20fs.png"
+   ],
+   [
+    "EGR1",
+    "encodes",
+    "Early growth response 1"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "vena cava"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "left uterine tube"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "gastric mucosa"
+   ],
+   [
+    "EGR1",
+    "ortholog",
+    "Egr1"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "renal medulla"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "saphenous vein"
+   ],
+   [
+    "EGR1",
+    "chromosome",
+    "human chromosome 5"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "skin of thigh"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "nipple"
+   ],
+   [
+    "EGR1",
+    "ortholog",
+    "egr1"
+   ],
+   [
+    "EGR1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "EGR1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "EGR1",
+    "HomoloGene ID",
+    "56394"
+   ],
+   [
+    "EGR1",
+    "genomic end",
+    "138469303"
+   ],
+   [
+    "EGR1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "EGR1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20EGR1%20201694%20s%20at%20fs.png"
+   ],
+   [
+    "EGR1",
+    "genomic start",
+    "137801179"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "gallbladder"
+   ],
+   [
+    "EGR1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Zinc%20finger%20DNA%20complex.png"
+   ],
+   [
+    "EGR1",
+    "cytogenetic location",
+    "5q31.2"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "pleura"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "synovial membrane"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "Testicle"
+   ],
+   [
+    "EGR1",
+    "expressed in",
+    "ovary"
+   ]
+  ],
+  "JUN": [
+   [
+    "JUN",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "Jun proto-oncogene, AP-1 transcription factor subunit"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "AP1"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "AP-1"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "p39"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "cJUN"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "c-Jun"
+   ],
+   [
+    "JUN",
+    "has alias",
+    "JUN"
+   ],
+   [
+    "JUN",
+    "genomic end",
+    "59249785"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "saphenous vein"
+   ],
+   [
+    "JUN",
+    "cytogenetic location",
+    "1p32.1"
+   ],
+   [
+    "JUN",
+    "genomic start",
+    "58776845"
+   ],
+   [
+    "JUN",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "JUN",
+    "ortholog",
+    "jun"
+   ],
+   [
+    "JUN",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/1a02.png"
+   ],
+   [
+    "JUN",
+    "instance of",
+    "gene"
+   ],
+   [
+    "JUN",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20JUN%20201464%20x%20at%20fs.png"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "parotid gland"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "lactiferous duct"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "cardia"
+   ],
+   [
+    "JUN",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20JUN%20201465%20s%20at%20fs.png"
+   ],
+   [
+    "JUN",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "JUN",
+    "HomoloGene ID",
+    "1679"
+   ],
+   [
+    "JUN",
+    "genomic start",
+    "59246465"
+   ],
+   [
+    "JUN",
+    "genomic end",
+    "58784048"
+   ],
+   [
+    "JUN",
+    "chromosome",
+    "human chromosome 1"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "endothelial cell"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "seminal vesicula"
+   ],
+   [
+    "JUN",
+    "encodes",
+    "Jun proto-oncogene, AP-1 transcription factor subunit"
+   ],
+   [
+    "JUN",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "vena cava"
+   ],
+   [
+    "JUN",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20JUN%20201466%20s%20at%20fs.png"
+   ],
+   [
+    "JUN",
+    "exact match",
+    "http://identifiers.org/ncbigene/3725"
+   ],
+   [
+    "JUN",
+    "ortholog",
+    "Jun"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "pylorus"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "gastric mucosa"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "pericardium"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "thyroid gland"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "trigeminal ganglion"
+   ],
+   [
+    "JUN",
+    "expressed in",
+    "trachea"
+   ]
+  ],
+  "TAL1": [
+   [
+    "TAL1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "T-cell acute lymphocytic leukemia 1"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "tal-1"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "TCL5"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "TAL1"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "TAL bHLH transcription factor 1, erythroid differentiation factor"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "SCL"
+   ],
+   [
+    "TAL1",
+    "has alias",
+    "bHLHa17"
+   ],
+   [
+    "TAL1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20TAL1%20216925%20s%20at%20fs.png"
+   ],
+   [
+    "TAL1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "TAL1",
+    "chromosome",
+    "human chromosome 1"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "endothelial cell"
+   ],
+   [
+    "TAL1",
+    "genomic start",
+    "47216290"
+   ],
+   [
+    "TAL1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "TAL1",
+    "ortholog",
+    "tal1"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "monocyte"
+   ],
+   [
+    "TAL1",
+    "ortholog",
+    "Tal1"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "buccal mucosa cell"
+   ],
+   [
+    "TAL1",
+    "HomoloGene ID",
+    "2400"
+   ],
+   [
+    "TAL1",
+    "genomic end",
+    "47232225"
+   ],
+   [
+    "TAL1",
+    "exact match",
+    "http://identifiers.org/ncbigene/6886"
+   ],
+   [
+    "TAL1",
+    "genomic start",
+    "47681962"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "blood"
+   ],
+   [
+    "TAL1",
+    "genomic end",
+    "47697892"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "trabecular bone"
+   ],
+   [
+    "TAL1",
+    "cytogenetic location",
+    "1p33"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "upper lobe of left lung"
+   ],
+   [
+    "TAL1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "right lung"
+   ],
+   [
+    "TAL1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "TAL1",
+    "encodes",
+    "TAL bHLH transcription factor 1, erythroid differentiation factor"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "bone marrow cell"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "epithelium of colon"
+   ],
+   [
+    "TAL1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20TAL1%20206283%20s%20at%20fs.png"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "bone marrow"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "Liver"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "cancellous bone"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "substantia nigra"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "visceral pleura"
+   ],
+   [
+    "TAL1",
+    "expressed in",
+    "spleen"
+   ]
+  ],
+  "GATA1": [
+   [
+    "GATA1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "NFE1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "GATA binding protein 1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "ERYF1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "GF-1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "XLTT"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "GATA-1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "NF-E1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "XLTDA"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "XLANP"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "GF1"
+   ],
+   [
+    "GATA1",
+    "has alias",
+    "GATA1"
+   ],
+   [
+    "GATA1",
+    "genomic end",
+    "48652716"
+   ],
+   [
+    "GATA1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "upper lobe of left lung"
+   ],
+   [
+    "GATA1",
+    "genomic start",
+    "48644962"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "right lung"
+   ],
+   [
+    "GATA1",
+    "ortholog",
+    "gata1a"
+   ],
+   [
+    "GATA1",
+    "exact match",
+    "http://identifiers.org/ncbigene/2623"
+   ],
+   [
+    "GATA1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20GATA1%20210446%20at%20fs.png"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "bone marrow cell"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "bone marrow"
+   ],
+   [
+    "GATA1",
+    "genetic association",
+    "X-linked dyserythropoetic anemia with abnormal platelets and neutropenia"
+   ],
+   [
+    "GATA1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "GATA1",
+    "genomic start",
+    "48786540"
+   ],
+   [
+    "GATA1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "GATA1",
+    "ortholog",
+    "Gata1"
+   ],
+   [
+    "GATA1",
+    "chromosome",
+    "human X chromosome"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "gallbladder"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "granulocyte"
+   ],
+   [
+    "GATA1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "GATA1",
+    "encodes",
+    "GATA binding protein 1"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "monocyte"
+   ],
+   [
+    "GATA1",
+    "cytogenetic location",
+    "Xp11.23"
+   ],
+   [
+    "GATA1",
+    "genetic association",
+    "Diamond-Blackfan anemia"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "spleen"
+   ],
+   [
+    "GATA1",
+    "HomoloGene ID",
+    "1549"
+   ],
+   [
+    "GATA1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20GATA1%20PDB%201gnf.png"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "blood"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "trabecular bone"
+   ],
+   [
+    "GATA1",
+    "genomic end",
+    "48794311"
+   ],
+   [
+    "GATA1",
+    "genomic start",
+    "48786562"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "Liver"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "cancellous bone"
+   ],
+   [
+    "GATA1",
+    "expressed in",
+    "stomach"
+   ]
+  ],
+  "CEBPA": [
+   [
+    "CEBPA",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "CEBPA",
+    "has alias",
+    "CCAAT enhancer binding protein alpha"
+   ],
+   [
+    "CEBPA",
+    "has alias",
+    "CCAAT/enhancer binding protein alpha"
+   ],
+   [
+    "CEBPA",
+    "has alias",
+    "CEBP"
+   ],
+   [
+    "CEBPA",
+    "has alias",
+    "C/EBP-alpha"
+   ],
+   [
+    "CEBPA",
+    "has alias",
+    "CEBPA"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "skin of thigh"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "nipple"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "subcutaneous adipose tissue"
+   ],
+   [
+    "CEBPA",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "CEBPA",
+    "genomic end",
+    "33793470"
+   ],
+   [
+    "CEBPA",
+    "cytogenetic location",
+    "19q13.11"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "skin of abdomen"
+   ],
+   [
+    "CEBPA",
+    "genetic association",
+    "acute myeloid leukemia"
+   ],
+   [
+    "CEBPA",
+    "instance of",
+    "gene"
+   ],
+   [
+    "CEBPA",
+    "HomoloGene ID",
+    "3211"
+   ],
+   [
+    "CEBPA",
+    "ortholog",
+    "Cebpa"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "adipose tissue"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "right lobe of liver"
+   ],
+   [
+    "CEBPA",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/1nwq.png"
+   ],
+   [
+    "CEBPA",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "CEBPA",
+    "genomic start",
+    "33299934"
+   ],
+   [
+    "CEBPA",
+    "ortholog",
+    "cebpa"
+   ],
+   [
+    "CEBPA",
+    "genomic start",
+    "33790840"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "monocyte"
+   ],
+   [
+    "CEBPA",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "CEBPA",
+    "genomic end",
+    "33302534"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "skin of arm"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "vulva"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "human penis"
+   ],
+   [
+    "CEBPA",
+    "exact match",
+    "http://identifiers.org/ncbigene/1050"
+   ],
+   [
+    "CEBPA",
+    "encodes",
+    "CCAAT enhancer binding protein alpha"
+   ],
+   [
+    "CEBPA",
+    "chromosome",
+    "human chromosome 19"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "abdominal fat"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "Liver"
+   ],
+   [
+    "CEBPA",
+    "expressed in",
+    "zone of skin"
+   ]
+  ],
+  "FLI1": [
+   [
+    "FLI1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "FLI1",
+    "has alias",
+    "FLI-1"
+   ],
+   [
+    "FLI1",
+    "has alias",
+    "FLI1"
+   ],
+   [
+    "FLI1",
+    "has alias",
+    "SIC-1"
+   ],
+   [
+    "FLI1",
+    "has alias",
+    "BDPLT21"
+   ],
+   [
+    "FLI1",
+    "has alias",
+    "EWSR2"
+   ],
+   [
+    "FLI1",
+    "has alias",
+    "Fli-1 proto-oncogene, ETS transcription factor"
+   ],
+   [
+    "FLI1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "FLI1",
+    "exact match",
+    "http://identifiers.org/ncbigene/2313"
+   ],
+   [
+    "FLI1",
+    "genomic start",
+    "128556430"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "bone marrow cell"
+   ],
+   [
+    "FLI1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "FLI1",
+    "ortholog",
+    "fli1a"
+   ],
+   [
+    "FLI1",
+    "cytogenetic location",
+    "11q24.3"
+   ],
+   [
+    "FLI1",
+    "genomic start",
+    "128686535"
+   ],
+   [
+    "FLI1",
+    "Commons category",
+    "Proto-oncogene protein c-fli-1"
+   ],
+   [
+    "FLI1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20FLI1%20PDB%201fli.png"
+   ],
+   [
+    "FLI1",
+    "genomic end",
+    "128683162"
+   ],
+   [
+    "FLI1",
+    "encodes",
+    "Fli-1 proto-oncogene, ETS transcription factor"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "granulocyte"
+   ],
+   [
+    "FLI1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "FLI1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20FLI1%20204236%20at%20fs.png"
+   ],
+   [
+    "FLI1",
+    "encodes",
+    "Friend leukemia virus integration 1, isoform CRA_c"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "monocyte"
+   ],
+   [
+    "FLI1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20FLI1%20210786%20s%20at%20fs.png"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "spleen"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "appendix"
+   ],
+   [
+    "FLI1",
+    "chromosome",
+    "human chromosome 11"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "blood"
+   ],
+   [
+    "FLI1",
+    "HomoloGene ID",
+    "55624"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "trabecular bone"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "upper lobe of left lung"
+   ],
+   [
+    "FLI1",
+    "ortholog",
+    "Fli1"
+   ],
+   [
+    "FLI1",
+    "genomic end",
+    "128813267"
+   ],
+   [
+    "FLI1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "FLI1",
+    "genetic association",
+    "myopia"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "right lung"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "lymph node"
+   ],
+   [
+    "FLI1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20FLI1%20211825%20s%20at%20fs.png"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "bone marrow"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "Lung"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "visceral pleura"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "cancellous bone"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "adrenal gland"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "vermiform appendix"
+   ],
+   [
+    "FLI1",
+    "expressed in",
+    "Thymus"
+   ]
+  ],
+  "GATA2": [
+   [
+    "GATA2",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "GATA2",
+    "has alias",
+    "DCML"
+   ],
+   [
+    "GATA2",
+    "has alias",
+    "NFE1B"
+   ],
+   [
+    "GATA2",
+    "has alias",
+    "GATA2"
+   ],
+   [
+    "GATA2",
+    "has alias",
+    "GATA binding protein 2"
+   ],
+   [
+    "GATA2",
+    "has alias",
+    "IMD21"
+   ],
+   [
+    "GATA2",
+    "has alias",
+    "MONOMAC"
+   ],
+   [
+    "GATA2",
+    "cytogenetic location",
+    "3q21.3"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "urethra"
+   ],
+   [
+    "GATA2",
+    "ortholog",
+    "gata2a"
+   ],
+   [
+    "GATA2",
+    "genetic association",
+    "Emberger syndrome"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "seminal vesicula"
+   ],
+   [
+    "GATA2",
+    "exact match",
+    "http://identifiers.org/ncbigene/2624"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "canal of the cervix"
+   ],
+   [
+    "GATA2",
+    "encodes",
+    "GATA binding protein 2"
+   ],
+   [
+    "GATA2",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "placenta"
+   ],
+   [
+    "GATA2",
+    "genetic association",
+    "MonoMAC"
+   ],
+   [
+    "GATA2",
+    "chromosome",
+    "human chromosome 3"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "prostate"
+   ],
+   [
+    "GATA2",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PDB%201gnf%20EBI.jpg"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "left uterine tube"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "renal medulla"
+   ],
+   [
+    "GATA2",
+    "ortholog",
+    "Gata2"
+   ],
+   [
+    "GATA2",
+    "HomoloGene ID",
+    "32030"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "upper lobe of left lung"
+   ],
+   [
+    "GATA2",
+    "genomic start",
+    "128198270"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "right lung"
+   ],
+   [
+    "GATA2",
+    "genetic association",
+    "acute myeloid leukemia"
+   ],
+   [
+    "GATA2",
+    "genomic end",
+    "128493201"
+   ],
+   [
+    "GATA2",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "GATA2",
+    "genetic association",
+    "myelodysplastic syndrome"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "body of uterus"
+   ],
+   [
+    "GATA2",
+    "instance of",
+    "gene"
+   ],
+   [
+    "GATA2",
+    "genomic start",
+    "128479427"
+   ],
+   [
+    "GATA2",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "GATA2",
+    "genomic end",
+    "128212028"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "endometrium"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "Seminal vesicle"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "Urinary bladder"
+   ],
+   [
+    "GATA2",
+    "expressed in",
+    "cervix"
+   ]
+  ],
+  "GFI1": [
+   [
+    "GFI1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "GFI1",
+    "has alias",
+    "GFI1A"
+   ],
+   [
+    "GFI1",
+    "has alias",
+    "ZNF163"
+   ],
+   [
+    "GFI1",
+    "has alias",
+    "SCN2"
+   ],
+   [
+    "GFI1",
+    "has alias",
+    "GFI-1"
+   ],
+   [
+    "GFI1",
+    "has alias",
+    "growth factor independent 1 transcriptional repressor"
+   ],
+   [
+    "GFI1",
+    "has alias",
+    "GFI1"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "thymus"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "lymph node"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "bone marrow cell"
+   ],
+   [
+    "GFI1",
+    "genomic start",
+    "92473043"
+   ],
+   [
+    "GFI1",
+    "cytogenetic location",
+    "1p22.1"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "bone marrow"
+   ],
+   [
+    "GFI1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "GFI1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "GFI1",
+    "chromosome",
+    "human chromosome 1"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "granulocyte"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "testicle"
+   ],
+   [
+    "GFI1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20GFI1%20206589%20at%20fs.png"
+   ],
+   [
+    "GFI1",
+    "ortholog",
+    "gfi1ab"
+   ],
+   [
+    "GFI1",
+    "encodes",
+    "Growth factor independent 1 transcriptional repressor"
+   ],
+   [
+    "GFI1",
+    "exact match",
+    "http://identifiers.org/ncbigene/2672"
+   ],
+   [
+    "GFI1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "spleen"
+   ],
+   [
+    "GFI1",
+    "genomic end",
+    "92952433"
+   ],
+   [
+    "GFI1",
+    "genomic start",
+    "92940319"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "blood"
+   ],
+   [
+    "GFI1",
+    "ortholog",
+    "Gfi1"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "trabecular bone"
+   ],
+   [
+    "GFI1",
+    "genomic end",
+    "92486925"
+   ],
+   [
+    "GFI1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "GFI1",
+    "HomoloGene ID",
+    "3854"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "body of pancreas"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "cancellous bone"
+   ],
+   [
+    "GFI1",
+    "expressed in",
+    "Pancreas"
+   ]
+  ],
+  "SPI1": [
+   [
+    "SPI1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "OF"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "SFPI1"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "SPI-1"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "Spi-1 proto-oncogene"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "PU.1"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "SPI1"
+   ],
+   [
+    "SPI1",
+    "has alias",
+    "SPI-A"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "lymph node"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "bone marrow cell"
+   ],
+   [
+    "SPI1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "SPI1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20SPI1%20205312%20at%20fs.png"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "granulocyte"
+   ],
+   [
+    "SPI1",
+    "exact match",
+    "http://identifiers.org/ncbigene/6688"
+   ],
+   [
+    "SPI1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20SPI1%20PDB%201pue.png"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "monocyte"
+   ],
+   [
+    "SPI1",
+    "cytogenetic location",
+    "11p11.2"
+   ],
+   [
+    "SPI1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "spleen"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "appendix"
+   ],
+   [
+    "SPI1",
+    "chromosome",
+    "human chromosome 11"
+   ],
+   [
+    "SPI1",
+    "encodes",
+    "Spi-1 proto-oncogene"
+   ],
+   [
+    "SPI1",
+    "ortholog",
+    "spi1b"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "blood"
+   ],
+   [
+    "SPI1",
+    "HomoloGene ID",
+    "2346"
+   ],
+   [
+    "SPI1",
+    "genomic start",
+    "47376411"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "upper lobe of left lung"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "right coronary artery"
+   ],
+   [
+    "SPI1",
+    "ortholog",
+    "Spi1"
+   ],
+   [
+    "SPI1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "right lung"
+   ],
+   [
+    "SPI1",
+    "genomic end",
+    "47400127"
+   ],
+   [
+    "SPI1",
+    "genomic end",
+    "47378547"
+   ],
+   [
+    "SPI1",
+    "genomic start",
+    "47354860"
+   ],
+   [
+    "SPI1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "bone marrow"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "vermiform appendix"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "Lung"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "adrenal gland"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "oesophagus"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "microglia"
+   ],
+   [
+    "SPI1",
+    "expressed in",
+    "perivascular macrophage"
+   ]
+  ],
+  "KLF1": [
+   [
+    "KLF1",
+    "has description",
+    "Wikimedia template"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "EKLF"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "EKLF/KLF1"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "KLF1"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "Kruppel-like factor 1 (erythroid)"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "HBFQTL6"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "Kruppel like factor 1"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "INLU"
+   ],
+   [
+    "KLF1",
+    "has alias",
+    "CDAN4"
+   ],
+   [
+    "KLF1",
+    "encodes",
+    "Kruppel like factor 1"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "tibialis anterior muscle"
+   ],
+   [
+    "KLF1",
+    "chromosome",
+    "human chromosome 19"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "trabecular bone"
+   ],
+   [
+    "KLF1",
+    "strand orientation",
+    "reverse strand"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "ventricular zone"
+   ],
+   [
+    "KLF1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "bone marrow cell"
+   ],
+   [
+    "KLF1",
+    "genomic start",
+    "12995237"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "bone marrow"
+   ],
+   [
+    "KLF1",
+    "genomic start",
+    "12884422"
+   ],
+   [
+    "KLF1",
+    "ortholog",
+    "Klf1"
+   ],
+   [
+    "KLF1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "gonad"
+   ],
+   [
+    "KLF1",
+    "exact match",
+    "http://identifiers.org/ncbigene/10661"
+   ],
+   [
+    "KLF1",
+    "HomoloGene ID",
+    "4785"
+   ],
+   [
+    "KLF1",
+    "genomic end",
+    "12887201"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "granulocyte"
+   ],
+   [
+    "KLF1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "monocyte"
+   ],
+   [
+    "KLF1",
+    "cytogenetic location",
+    "19p13.13"
+   ],
+   [
+    "KLF1",
+    "genomic end",
+    "12997995"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "spleen"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "blood"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "Liver"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "cancellous bone"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "stomach"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "material anatomical entity"
+   ],
+   [
+    "KLF1",
+    "expressed in",
+    "cerebral cortex"
+   ]
+  ],
+  "ZFPM1": [
+   [
+    "ZFPM1",
+    "has description",
+    "protein-coding gene in the species Homo sapiens"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "zinc finger protein, FOG family member 1"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "FOG"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "ZFPM1"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "ZNF89A"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "ZNF408"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "FOG1"
+   ],
+   [
+    "ZFPM1",
+    "has alias",
+    "ZC2HC11A"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "subthalamic nucleus"
+   ],
+   [
+    "ZFPM1",
+    "found in taxon",
+    "Homo sapiens"
+   ],
+   [
+    "ZFPM1",
+    "exact match",
+    "http://identifiers.org/ncbigene/161882"
+   ],
+   [
+    "ZFPM1",
+    "genomic end",
+    "88603424"
+   ],
+   [
+    "ZFPM1",
+    "genomic start",
+    "88519725"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "vena cava"
+   ],
+   [
+    "ZFPM1",
+    "encodes",
+    "Zinc finger protein, FOG family member 1"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "pylorus"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "nasal epithelium"
+   ],
+   [
+    "ZFPM1",
+    "ortholog",
+    "zfpm1"
+   ],
+   [
+    "ZFPM1",
+    "chromosome",
+    "human chromosome 16"
+   ],
+   [
+    "ZFPM1",
+    "ortholog",
+    "Zfpm1"
+   ],
+   [
+    "ZFPM1",
+    "genomic end",
+    "88537031"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "ventral tegmental area"
+   ],
+   [
+    "ZFPM1",
+    "strand orientation",
+    "forward strand"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "external globus pallidus"
+   ],
+   [
+    "ZFPM1",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Protein%20ZFPM1%20PDB%201srk.png"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "pancreatic ductal cell"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "mucosa of ileum"
+   ],
+   [
+    "ZFPM1",
+    "instance of",
+    "gene"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "parotid gland"
+   ],
+   [
+    "ZFPM1",
+    "HomoloGene ID",
+    "7606"
+   ],
+   [
+    "ZFPM1",
+    "genomic start",
+    "88453280"
+   ],
+   [
+    "ZFPM1",
+    "Gene Atlas image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/PBB%20GE%20ZFPM1%20gnf1h09014%20at%20fs.png"
+   ],
+   [
+    "ZFPM1",
+    "subclass of",
+    "protein-coding gene"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "cardia"
+   ],
+   [
+    "ZFPM1",
+    "cytogenetic location",
+    "16q24.2"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "quadriceps femoris muscle"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "Testicle"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "Gastrocnemius muscle"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "Liver"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "stomach"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "salivary gland"
+   ],
+   [
+    "ZFPM1",
+    "expressed in",
+    "bone marrow"
+   ]
+  ]
+ }
+}

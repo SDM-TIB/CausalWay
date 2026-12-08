@@ -5,6 +5,10 @@ export interface MenuItem {
   hint?: string
   tone?: 'green' | 'orange' | 'red'
   disabled?: boolean
+  /** A non-interactive label introducing the items below it. */
+  heading?: boolean
+  /** Marks the value currently in force. */
+  checked?: boolean
   onSelect: () => void
 }
 
@@ -54,33 +58,52 @@ export function BoardContextMenu({
     <div
       ref={ref}
       className="ck-enter fixed z-[100] w-56 overflow-hidden rounded-lg border border-line bg-surface shadow-[var(--ck-shadow)]"
-      style={{ left: Math.min(x, window.innerWidth - 236), top: Math.min(y, window.innerHeight - 200) }}
+      style={{
+        left: Math.min(x, window.innerWidth - 236),
+        top: Math.min(y, window.innerHeight - 40 - items.length * 34),
+      }}
     >
       <div className="truncate border-b border-linesoft px-2.5 py-1.5 font-mono text-[10px] text-faint">
         {title}
       </div>
-      <ul className="p-1">
-        {items.map((it) => (
-          <li key={it.label}>
+      <ul className="p-1" role="menu">
+        {items.map((it) =>
+          it.heading ? (
+            <li
+              key={it.label}
+              role="presentation"
+              className="px-2 pb-0.5 pt-1 text-[11px] font-medium text-muted"
+            >
+              {it.label}
+            </li>
+          ) : (
+          <li key={it.label} role="presentation">
             <button
+              role="menuitem"
               disabled={it.disabled}
               onClick={() => {
                 it.onSelect()
                 onClose()
               }}
-              className={`block w-full rounded-md px-2 py-1 text-left text-[11.5px] transition-colors hover:bg-surface2 disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`block w-full rounded-md px-2 py-1 text-left text-[12px] transition-colors hover:bg-surface2 disabled:cursor-default disabled:opacity-60 disabled:hover:bg-transparent ${
                 it.tone ? TONE[it.tone] : 'text-ink'
               }`}
             >
-              {it.label}
+              <span className="flex items-center gap-1.5">
+                <span className="w-3 shrink-0 text-center" aria-hidden>
+                  {it.checked ? '✓' : ''}
+                </span>
+                {it.label}
+              </span>
               {it.hint && (
-                <span className="mt-[1px] block text-[10px] leading-tight text-faint">
+                <span className="mt-[1px] block pl-[18px] text-[11px] leading-tight text-faint">
                   {it.hint}
                 </span>
               )}
             </button>
           </li>
-        ))}
+          ),
+        )}
       </ul>
     </div>
   )

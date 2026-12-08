@@ -67,20 +67,21 @@ function ModuleNav() {
             key={m.id}
             onClick={() => !locked && setModule(m.id)}
             disabled={locked}
-            title={lockReason ?? m.sub}
+            title={lockReason ?? `${m.label} — ${m.sub}`}
+            aria-label={`Step ${m.n}: ${m.label}${locked ? ` (${lockReason})` : ''}`}
             aria-current={active ? 'page' : undefined}
-            className={`group relative flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-left transition-all duration-150 lg:gap-2 lg:px-2.5 ${
+            className={`group relative flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-left transition-all duration-150 min-[1400px]:gap-2 min-[1400px]:px-2.5 ${
               active
                 ? 'bg-surface text-ink shadow-[var(--ck-shadow)]'
                 : locked
-                  ? 'cursor-not-allowed text-faint/50'
+                  ? 'cursor-not-allowed text-faint/70'
                   : 'text-muted hover:bg-surface/70 hover:text-ink'
             }`}
           >
             <span
               className={`grid size-[18px] shrink-0 place-items-center rounded-md font-mono text-[10px] font-semibold transition-colors ${
                 active
-                  ? 'bg-indigo text-white dark:text-[#0b0e14]'
+                  ? 'bg-indigo text-onaccent'
                   : done
                     ? 'bg-green/15 text-green'
                     : 'bg-surface3 text-faint'
@@ -88,13 +89,21 @@ function ModuleNav() {
             >
               {done && !active ? <Icon name="check" className="text-[11px]" /> : m.n}
             </span>
-            <span className="hidden flex-col leading-tight lg:flex">
-              <span className="text-[12px] font-medium">{m.label}</span>
-              <span className="text-[9.5px] uppercase tracking-wide text-faint">
+            {/* Three widths, one set of functions (HIG layout › Adaptability): the
+                two-line label only where it fits beside everything else; the label
+                alone down to a laptop; the number alone on a narrow window, with the
+                name kept in the accessible label and the tooltip. The nav used to
+                keep the two-line form down to 1024px and scroll its last two steps
+                out of sight behind a hidden scrollbar. */}
+            <span className="hidden flex-col leading-tight min-[1400px]:flex">
+              <span className="text-[13px] font-medium">{m.label}</span>
+              <span className="text-[10px] uppercase tracking-wide text-faint">
                 {m.built ? m.sub : 'planned'}
               </span>
             </span>
-            <span className="text-[12px] font-medium lg:hidden">{m.label}</span>
+            <span className="hidden text-[13px] font-medium md:max-[1399px]:inline">
+              {m.label}
+            </span>
           </button>
         )
       })}
@@ -103,7 +112,7 @@ function ModuleNav() {
 }
 
 export function TopBar() {
-  const { leftOpen, rightOpen, theme, busy, projectId } = useStore()
+  const { leftOpen, rightOpen, theme, busy } = useStore()
   const { toggleLeft, toggleRight, toggleTheme, newProject } = useStore()
 
   return (
@@ -143,7 +152,7 @@ export function TopBar() {
 
       <div className="flex shrink-0 items-center gap-1.5">
         {busy && (
-          <span className="mr-1 hidden items-center gap-1.5 text-[11.5px] text-muted md:flex">
+          <span className="mr-1 hidden items-center gap-1.5 text-[12px] text-muted md:flex">
             <Spinner className="text-indigo" />
             {busy}
           </span>
@@ -151,24 +160,25 @@ export function TopBar() {
         <ExportMenu />
         <ImportButton />
         <IconButton
-          label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          label={
+            {
+              system: 'Appearance: follows the system — click for light',
+              light: 'Appearance: light — click for dark',
+              dark: 'Appearance: dark — click to follow the system',
+            }[theme]
+          }
           variant="ghost"
           size="sm"
           onClick={toggleTheme}
         >
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="text-[15px]" />
+          <Icon
+            name={({ system: 'contrast', light: 'sun', dark: 'moon' } as const)[theme]}
+            className="text-[15px]"
+          />
         </IconButton>
         <Button size="sm" onClick={newProject} title="Discard this session and start over">
           New project
         </Button>
-        {projectId && (
-          <code
-            className="hidden rounded-md border border-line bg-surface2 px-1.5 py-[3px] font-mono text-[10px] text-faint xl:block"
-            title="Session-scoped project id — no account, nothing persisted server-side (Plan 3 W6/W14)"
-          >
-            {projectId}
-          </code>
-        )}
       </div>
     </header>
   )

@@ -1,0 +1,2227 @@
+{
+ "dataset": "alarm",
+ "kg": "wikidata",
+ "domain": "Intensive care unit (ICU) patient monitoring",
+ "qid": {
+  "HISTORY": "Q188952",
+  "CVP": "Q190402",
+  "PCWP": "Q1414127",
+  "HYPOVOLEMIA": "Q1320276",
+  "LVEDVOLUME": "Q3366819",
+  "LVFAILURE": "Q11755424",
+  "STROKEVOLUME": "Q1698533",
+  "EXPCO2": "Q1728669",
+  "ERRLOWOUTPUT": "Q460433",
+  "HRBP": "Q503968",
+  "HREKG": "Q79785",
+  "ERRCAUTER": "Q196372",
+  "ANAPHYLAXIS": "Q168800",
+  "TPR": "Q456026",
+  "KINKEDTUBE": "Q1727193",
+  "MINVOL": "Q754333",
+  "FIO2": "Q5477511",
+  "PVSAT": "Q6294669",
+  "SAO2": "Q3950819",
+  "PAP": "Q7259520",
+  "PULMEMBOLUS": "Q220570",
+  "SHUNT": "Q5038334",
+  "INTUBATION": "Q750195",
+  "PRESS": "Q1024207",
+  "MINVOLSET": "Q3766250",
+  "VENTMACH": "Q813243",
+  "VENTTUBE": "Q1340889",
+  "VENTLUNG": "Q206120",
+  "VENTALV": "Q653305",
+  "ARTCO2": "Q12371749",
+  "CATECHOL": "Q271663",
+  "HR": "Q1073121",
+  "CO": "Q596579",
+  "BP": "Q82642"
+ },
+ "var2label": {
+  "PRESS": "Positive airway pressure",
+  "HR": "heart rate",
+  "ARTCO2": "PaCO2",
+  "PCWP": "pulmonary wedge pressure",
+  "STROKEVOLUME": "stroke volume",
+  "HISTORY": "medical history",
+  "ERRCAUTER": "measurement error",
+  "VENTLUNG": "lung volumes",
+  "PULMEMBOLUS": "pulmonary embolism",
+  "TPR": "vascular resistance",
+  "ERRLOWOUTPUT": "medical error",
+  "SHUNT": "cardiac shunt",
+  "PVSAT": "oxygen saturation",
+  "MINVOL": "respiratory minute volume",
+  "VENTMACH": "ventilator",
+  "BP": "blood pressure",
+  "KINKEDTUBE": "Laryngeal tube",
+  "CVP": "central venous pressure",
+  "HYPOVOLEMIA": "hypovolemia",
+  "LVEDVOLUME": "End-diastolic volume",
+  "LVFAILURE": "left ventricular dysfunction",
+  "EXPCO2": "capnography",
+  "HRBP": "sphygmomanometer",
+  "HREKG": "Electrocardiography",
+  "ANAPHYLAXIS": "anaphylaxis",
+  "FIO2": "fraction of inspired oxygen",
+  "SAO2": "arterial oxygen saturation",
+  "PAP": "pulmonary artery pressure",
+  "INTUBATION": "tracheal intubation",
+  "MINVOLSET": "mechanical ventilation",
+  "VENTTUBE": "tracheal tube",
+  "VENTALV": "spirometry",
+  "CATECHOL": "catecholamine",
+  "CO": "cardiac output"
+ },
+ "neighbor": {
+  "Positive airway pressure": [
+   [
+    "Positive airway pressure",
+    "has description",
+    "mechanical ventilation in which pressure is maintained to increase the volume of gas remaining in the lungs at the end of expiration"
+   ],
+   [
+    "Positive airway pressure",
+    "has alias",
+    "PAP"
+   ],
+   [
+    "Positive airway pressure",
+    "has alias",
+    "positive-pressure respiration"
+   ],
+   [
+    "Positive airway pressure",
+    "has alias",
+    "Positive airway pressure"
+   ],
+   [
+    "positive airway pressure",
+    "subclass of",
+    "mode of mechanical ventilation"
+   ],
+   [
+    "positive airway pressure",
+    "subclass of",
+    "mechanical ventilation"
+   ],
+   [
+    "positive airway pressure",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/CPAP.png"
+   ],
+   [
+    "positive airway pressure",
+    "Commons category",
+    "Positive airway pressure"
+   ]
+  ],
+  "heart rate": [
+   [
+    "heart rate",
+    "has description",
+    "number of contractions (beats) of the heart per minute (bpm)"
+   ],
+   [
+    "heart rate",
+    "has alias",
+    "heart pulse"
+   ],
+   [
+    "heart rate",
+    "has alias",
+    "cardiac rate"
+   ],
+   [
+    "heart rate",
+    "has alias",
+    "heart rate"
+   ],
+   [
+    "heart rate",
+    "has alias",
+    "HR"
+   ],
+   [
+    "heart rate",
+    "facet of",
+    "heart rhythm"
+   ],
+   [
+    "heart rate",
+    "Commons category",
+    "Heart rate"
+   ],
+   [
+    "heart rate",
+    "described by source",
+    "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+   ],
+   [
+    "heart rate",
+    "reference value",
+    "reference range as qualifier"
+   ],
+   [
+    "heart rate",
+    "main Wikidata property",
+    "heart rate"
+   ],
+   [
+    "heart rate",
+    "part of",
+    "cardiology"
+   ],
+   [
+    "heart rate",
+    "NCI Thesaurus ID",
+    "C49677"
+   ],
+   [
+    "heart rate",
+    "recommended unit of measurement",
+    "reciprocal minute"
+   ],
+   [
+    "heart rate",
+    "subclass of",
+    "measurement scale"
+   ],
+   [
+    "heart rate",
+    "used by",
+    "age-predicted maximal heart rate equation"
+   ],
+   [
+    "heart rate",
+    "ISQ dimension",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><msup><mrow data-mjx-texclass=\"ORD\"><mi>𝖳</mi></mrow><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mo stretchy=\"false\">&#x2212;</mo><mn>1</mn></mrow></mrow></msup></mstyle></mrow></math>"
+   ],
+   [
+    "heart rate",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "heart rate",
+    "medical examination",
+    "heart rate determination"
+   ],
+   [
+    "heart rate",
+    "subclass of",
+    "vital signs"
+   ],
+   [
+    "heart rate",
+    "audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/110%20hartslagen%20per%20minuut%20-%20SoundCloud%20-%20Beeld%20en%20Geluid.ogg"
+   ],
+   [
+    "heart rate",
+    "subclass of",
+    "frequency"
+   ],
+   [
+    "heart rate",
+    "facet of",
+    "cardiac rhythm"
+   ],
+   [
+    "heart rate",
+    "medical examinations",
+    "heart rate determination"
+   ],
+   [
+    "heart rate",
+    "recommended unit of measurement",
+    "beats per minute"
+   ]
+  ],
+  "PaCO2": [
+   [
+    "PaCO2",
+    "has description",
+    "partial pressure of carbon dioxide in arterial blood"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "partial arterial pressure of carbon dioxide"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "arterial carbon dioxide partial pressure"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "PaCO₂"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "arterial partial pressure of carbon dioxide"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "PₐCO₂"
+   ],
+   [
+    "PaCO2",
+    "has alias",
+    "PaCO2"
+   ],
+   [
+    "PaCO2",
+    "instance of",
+    "specialized term"
+   ],
+   [
+    "PaCO2",
+    "anatomical location",
+    "arterial blood"
+   ],
+   [
+    "PaCO2",
+    "subclass of",
+    "PCO2"
+   ],
+   [
+    "PaCO2",
+    "part of",
+    "medicine"
+   ],
+   [
+    "PaCO2",
+    "subclass of",
+    "partial pressure"
+   ],
+   [
+    "PaCO2",
+    "part of",
+    "arterial blood gas analysis"
+   ],
+   [
+    "PaCO2",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "PaCO2",
+    "recommended unit of measurement",
+    "millimetre of mercury"
+   ],
+   [
+    "PaCO2",
+    "uses",
+    "arterial blood gas analysis"
+   ],
+   [
+    "PaCO2",
+    "short name",
+    "PaCO₂"
+   ],
+   [
+    "PaCO2",
+    "reference value",
+    "reference range as qualifier"
+   ],
+   [
+    "PaCO2",
+    "instance of",
+    "technical term"
+   ]
+  ],
+  "pulmonary wedge pressure": [
+   [
+    "pulmonary wedge pressure",
+    "has description",
+    "pressure measured by wedging a pulmonary catheter with an inflated balloon into a small pulmonary arterial branch"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "has alias",
+    "PAOP"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "has alias",
+    "pulmonary artery wedge pressure"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "has alias",
+    "PAWP"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "has alias",
+    "pulmonary artery occlusion pressure"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "has alias",
+    "pulmonary wedge pressure"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "subclass of",
+    "blood pressure"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "NCI Thesaurus ID",
+    "C129955"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "anatomical location",
+    "pulmonary artery"
+   ],
+   [
+    "pulmonary wedge pressure",
+    "instance of",
+    "biomedical measurand type"
+   ]
+  ],
+  "stroke volume": [
+   [
+    "stroke volume",
+    "has description",
+    "volume of blood pumped from the left ventricle per beat"
+   ],
+   [
+    "stroke volume",
+    "has alias",
+    "stroke volume"
+   ],
+   [
+    "stroke volume",
+    "has alias",
+    "SV"
+   ],
+   [
+    "stroke volume",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "stroke volume",
+    "subclass of",
+    "cardiac volume"
+   ],
+   [
+    "stroke volume",
+    "ISQ dimension",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><msup><mrow data-mjx-texclass=\"ORD\"><mi>𝖫</mi></mrow><mrow data-mjx-texclass=\"ORD\"><mn>3</mn></mrow></msup></mstyle></mrow></math>"
+   ],
+   [
+    "stroke volume",
+    "Commons category",
+    "Stroke volume"
+   ],
+   [
+    "stroke volume",
+    "subclass of",
+    "volume"
+   ],
+   [
+    "stroke volume",
+    "anatomical location",
+    "heart"
+   ],
+   [
+    "stroke volume",
+    "NCI Thesaurus ID",
+    "C94989"
+   ]
+  ],
+  "Laryngeal tube": [
+   [
+    "Laryngeal tube",
+    "has description",
+    "type of airway management device"
+   ],
+   [
+    "Laryngeal tube",
+    "has alias",
+    "Laryngeal tube"
+   ],
+   [
+    "Laryngeal tube",
+    "Commons category",
+    "Laryngeal tube"
+   ],
+   [
+    "Laryngeal tube",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Laryngeal%20Tube.JPG"
+   ],
+   [
+    "Laryngeal tube",
+    "instance of",
+    "intubation tube"
+   ],
+   [
+    "Laryngeal tube",
+    "has use",
+    "airway management"
+   ],
+   [
+    "Laryngeal tube",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Larynxtubus.jpg"
+   ],
+   [
+    "Laryngeal tube",
+    "instance of",
+    "Q93972455"
+   ],
+   [
+    "Laryngeal tube",
+    "instance of",
+    "medical term"
+   ]
+  ],
+  "medical history": [
+   [
+    "medical history",
+    "has description",
+    "information gained by a physician by asking specific questions, with the aim of obtaining information useful in formulating a diagnosis and providing medical care"
+   ],
+   [
+    "medical history",
+    "has alias",
+    "epicrisis"
+   ],
+   [
+    "medical history",
+    "has alias",
+    "medical history"
+   ],
+   [
+    "medical history",
+    "has alias",
+    "case history"
+   ],
+   [
+    "medical history",
+    "has alias",
+    "anamnesis"
+   ],
+   [
+    "medical history",
+    "Commons category",
+    "Anamnesis"
+   ],
+   [
+    "medical history",
+    "has part(s)",
+    "review of systems"
+   ],
+   [
+    "medical history",
+    "different from",
+    "medical record"
+   ],
+   [
+    "medical history",
+    "subclass of",
+    "personal data"
+   ],
+   [
+    "medical history",
+    "subclass of",
+    "personally identifiable information"
+   ],
+   [
+    "medical history",
+    "has part(s)",
+    "social history"
+   ],
+   [
+    "medical history",
+    "has part(s)",
+    "chief complaint"
+   ],
+   [
+    "medical history",
+    "described by source",
+    "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+   ],
+   [
+    "medical history",
+    "has part(s)",
+    "past medical history"
+   ],
+   [
+    "medical history",
+    "has part(s)",
+    "history of the present illness"
+   ],
+   [
+    "medical history",
+    "subclass of",
+    "event sequence"
+   ],
+   [
+    "medical history",
+    "union of",
+    "list of values as qualifiers"
+   ],
+   [
+    "medical history",
+    "different from",
+    "catamnesis"
+   ],
+   [
+    "medical history",
+    "NCI Thesaurus ID",
+    "C18772"
+   ],
+   [
+    "medical history",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 1"
+   ],
+   [
+    "medical history",
+    "evaluation of",
+    "clinical interview"
+   ],
+   [
+    "medical history",
+    "different from",
+    "past medical history"
+   ],
+   [
+    "medical history",
+    "has part(s)",
+    "family medical history"
+   ],
+   [
+    "medical history",
+    "different from",
+    "history of medicine"
+   ],
+   [
+    "medical history",
+    "union of",
+    "list values as qualifiers"
+   ],
+   [
+    "medical history",
+    "has part or parts",
+    "chief complaint"
+   ],
+   [
+    "medical history",
+    "has part or parts",
+    "history of the present illness"
+   ],
+   [
+    "medical history",
+    "has part or parts",
+    "past medical history"
+   ],
+   [
+    "medical history",
+    "has part or parts",
+    "family history"
+   ],
+   [
+    "medical history",
+    "has part or parts",
+    "social history"
+   ],
+   [
+    "medical history",
+    "has part or parts",
+    "review of systems"
+   ]
+  ],
+  "measurement error": [
+   [
+    "measurement error",
+    "has description",
+    "difference between a measured quantity value and a reference quantity value"
+   ],
+   [
+    "measurement error",
+    "has alias",
+    "error of measurement"
+   ],
+   [
+    "measurement error",
+    "has alias",
+    "measurement error"
+   ],
+   [
+    "measurement error",
+    "has alias",
+    "observational error"
+   ],
+   [
+    "measurement error",
+    "has alias",
+    "error"
+   ],
+   [
+    "measurement error",
+    "topic's main category",
+    "Category:Measurement error"
+   ],
+   [
+    "measurement error",
+    "described by source",
+    "International Vocabulary of Metrology (3rd edition, 2012)"
+   ],
+   [
+    "measurement error",
+    "has part(s)",
+    "random measurement error"
+   ],
+   [
+    "measurement error",
+    "different from",
+    "measurement uncertainty"
+   ],
+   [
+    "measurement error",
+    "has cause",
+    "measuring instrument"
+   ],
+   [
+    "measurement error",
+    "subclass of",
+    "non-sampling error"
+   ],
+   [
+    "measurement error",
+    "has cause",
+    "operator error"
+   ],
+   [
+    "measurement error",
+    "instance of",
+    "type of error"
+   ],
+   [
+    "measurement error",
+    "has part(s)",
+    "systematic error"
+   ],
+   [
+    "measurement error",
+    "instance of",
+    "error of result"
+   ],
+   [
+    "measurement error",
+    "subclass of",
+    "experimental error"
+   ],
+   [
+    "measurement error",
+    "has cause",
+    "measurement method"
+   ],
+   [
+    "measurement error",
+    "instance of",
+    "Property"
+   ],
+   [
+    "measurement error",
+    "has part or parts",
+    "random measurement error"
+   ],
+   [
+    "measurement error",
+    "has part or parts",
+    "systematic measurement error"
+   ]
+  ],
+  "lung volumes": [
+   [
+    "lung volumes",
+    "has description",
+    "volume of air in the lungs"
+   ],
+   [
+    "lung volumes",
+    "has alias",
+    "lung volume"
+   ],
+   [
+    "lung volumes",
+    "has alias",
+    "Lung Volume"
+   ],
+   [
+    "lung volumes",
+    "has alias",
+    "lung volumes"
+   ],
+   [
+    "lung volumes",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Lungvolumes%20Updated.png"
+   ],
+   [
+    "lung volumes",
+    "subclass of",
+    "pulmonary function test"
+   ],
+   [
+    "lung volumes",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "lung volumes",
+    "Commons category",
+    "Lung volumes"
+   ],
+   [
+    "lung volumes",
+    "health specialty",
+    "pulmonology"
+   ]
+  ],
+  "pulmonary embolism": [
+   [
+    "pulmonary embolism",
+    "has description",
+    "blockage of the main artery of the lung or one of its branches by a substance that has travelled from elsewhere in the body"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "PE"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "pulmonary embolus"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "pulmonary thrombosis"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "Embolism, Pulmonary"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "pulmonary artery embolism"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "pulmonary embolism"
+   ],
+   [
+    "pulmonary embolism",
+    "has alias",
+    "Pulmonary thromboembolism; PTE"
+   ],
+   [
+    "pulmonary embolism",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_9477"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "urokinase"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "phenprocoumon"
+   ],
+   [
+    "pulmonary embolism",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "pulmonary embolism",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/SaddlePE.PNG"
+   ],
+   [
+    "pulmonary embolism",
+    "symptoms and signs",
+    "Westermark sign"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "rivaroxaban"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "anisindione"
+   ],
+   [
+    "pulmonary embolism",
+    "symptoms and signs",
+    "Hampton hump"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "rac-warfarin"
+   ],
+   [
+    "pulmonary embolism",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "pulmonary embolism",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "edoxaban"
+   ],
+   [
+    "pulmonary embolism",
+    "health specialty",
+    "hematology"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "Streptokinase"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "anistreplase"
+   ],
+   [
+    "pulmonary embolism",
+    "NCI Thesaurus ID",
+    "C50713"
+   ],
+   [
+    "pulmonary embolism",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0002204"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "fondaparinux sodium"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "dicumarol"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "alteplase"
+   ],
+   [
+    "pulmonary embolism",
+    "exact match",
+    "http://identifiers.org/doid/DOID:9477"
+   ],
+   [
+    "pulmonary embolism",
+    "ICPC 2 ID",
+    "K93"
+   ],
+   [
+    "pulmonary embolism",
+    "health specialty",
+    "pulmonology"
+   ],
+   [
+    "pulmonary embolism",
+    "health specialty",
+    "cardiology"
+   ],
+   [
+    "pulmonary embolism",
+    "subclass of",
+    "pulmonary artery disease"
+   ],
+   [
+    "pulmonary embolism",
+    "ICD-9-CM",
+    "415.19"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "tinzaparin"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "heparin"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "apixaban"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "dabigatran etexilate"
+   ],
+   [
+    "pulmonary embolism",
+    "Commons category",
+    "Pulmonary embolism"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "dalteparin"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "macitentan"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "papaverine"
+   ],
+   [
+    "pulmonary embolism",
+    "Patientplus ID",
+    "pulmonary-embolism"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "warfarin"
+   ],
+   [
+    "pulmonary embolism",
+    "drug or therapy used for treatment",
+    "PLAU"
+   ]
+  ],
+  "vascular resistance": [
+   [
+    "vascular resistance",
+    "has description",
+    "resistance that must be overcome to push blood through the circulatory system and create flow"
+   ],
+   [
+    "vascular resistance",
+    "has alias",
+    "vascular resistance"
+   ],
+   [
+    "vascular resistance",
+    "recommended unit of measurement",
+    "peripheral vascular resistance unit"
+   ],
+   [
+    "vascular resistance",
+    "subclass of",
+    "physical quantity"
+   ],
+   [
+    "vascular resistance",
+    "recommended unit of measurement",
+    "Wood unit"
+   ],
+   [
+    "vascular resistance",
+    "subclass of",
+    "hemodynamics"
+   ],
+   [
+    "vascular resistance",
+    "ISQ dimension",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><msup><mrow data-mjx-texclass=\"ORD\"><mi>𝖫</mi></mrow><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mo stretchy=\"false\">&#x2212;</mo><mn>4</mn></mrow></mrow></msup><mrow data-mjx-texclass=\"ORD\"><mi>𝖬</mi></mrow><msup><mrow data-mjx-texclass=\"ORD\"><mi>𝖳</mi></mrow><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mo stretchy=\"false\">&#x2212;</mo><mn>1</mn></mrow></mrow></msup></mstyle></mrow></math>"
+   ]
+  ],
+  "medical error": [
+   [
+    "medical error",
+    "has description",
+    "preventable adverse effect of medical care, whether evident or harmful to the patient or not"
+   ],
+   [
+    "medical error",
+    "has alias",
+    "medical errors"
+   ],
+   [
+    "medical error",
+    "has alias",
+    "medical error"
+   ],
+   [
+    "medical error",
+    "topic's main category",
+    "Category:Medical error"
+   ],
+   [
+    "medical error",
+    "subclass of",
+    "operational risk"
+   ],
+   [
+    "medical error",
+    "facet of",
+    "health care quality"
+   ],
+   [
+    "medical error",
+    "facet of",
+    "health care"
+   ],
+   [
+    "medical error",
+    "subclass of",
+    "adverse effect"
+   ],
+   [
+    "medical error",
+    "subclass of",
+    "social issue"
+   ],
+   [
+    "medical error",
+    "subclass of",
+    "human error"
+   ],
+   [
+    "medical error",
+    "instance of",
+    "type of error"
+   ],
+   [
+    "medical error",
+    "Commons category",
+    "Medical error"
+   ],
+   [
+    "medical error",
+    "instance of",
+    "failure mode"
+   ],
+   [
+    "medical error",
+    "topic has template",
+    "Template:Medical harm"
+   ],
+   [
+    "medical error",
+    "subclass of",
+    "error"
+   ],
+   [
+    "medical error",
+    "topic's main template",
+    "Template:Medical harm"
+   ]
+  ],
+  "cardiac shunt": [
+   [
+    "cardiac shunt",
+    "has description",
+    "pattern of blood flow in the heart that deviates from the normal circuit of the circulatory system"
+   ],
+   [
+    "cardiac shunt",
+    "has alias",
+    "cardiac shunt"
+   ],
+   [
+    "cardiac shunt",
+    "has alias",
+    "shunt"
+   ],
+   [
+    "cardiac shunt",
+    "subclass of",
+    "shunt"
+   ],
+   [
+    "cardiac shunt",
+    "disjoint union of",
+    "list of values as qualifiers"
+   ],
+   [
+    "cardiac shunt",
+    "anatomical location",
+    "heart"
+   ],
+   [
+    "cardiac shunt",
+    "instance of",
+    "medical finding"
+   ],
+   [
+    "cardiac shunt",
+    "disjoint union of",
+    "list values as qualifiers"
+   ]
+  ],
+  "cardiac output": [
+   [
+    "cardiac output",
+    "has description",
+    "term used in cardiac physiology that describes the volume of blood being pumped by the heart, in particular by the left or right ventricle, per unit time"
+   ],
+   [
+    "cardiac output",
+    "has alias",
+    "cardiac output"
+   ],
+   [
+    "cardiac output",
+    "has alias",
+    "CO"
+   ],
+   [
+    "cardiac output",
+    "anatomical location",
+    "heart"
+   ],
+   [
+    "cardiac output",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "cardiac output",
+    "Commons category",
+    "Cardiac Output"
+   ],
+   [
+    "cardiac output",
+    "NCI Thesaurus ID",
+    "C119246"
+   ],
+   [
+    "cardiac output",
+    "subclass of",
+    "volume flow rate"
+   ]
+  ],
+  "oxygen saturation": [
+   [
+    "oxygen saturation",
+    "has description",
+    "relative measure of the amount of oxygen that is dissolved or carried in a given medium"
+   ],
+   [
+    "oxygen saturation",
+    "has alias",
+    "oxygen saturation"
+   ],
+   [
+    "oxygen saturation",
+    "different from",
+    "saturation (chemistry)"
+   ],
+   [
+    "oxygen saturation",
+    "Commons category",
+    "Dissolved oxygen"
+   ],
+   [
+    "oxygen saturation",
+    "subclass of",
+    "percent"
+   ],
+   [
+    "oxygen saturation",
+    "instance of",
+    "measurand"
+   ],
+   [
+    "oxygen saturation",
+    "different from",
+    "blood oxygen saturation"
+   ],
+   [
+    "oxygen saturation",
+    "subclass of",
+    "percentage"
+   ]
+  ],
+  "respiratory minute volume": [
+   [
+    "respiratory minute volume",
+    "has description",
+    "volume of gas inhaled (inhaled minute volume) or exhaled (exhaled minute volume) from a person's lungs per minute"
+   ],
+   [
+    "respiratory minute volume",
+    "has alias",
+    "Minute Ventilation"
+   ],
+   [
+    "respiratory minute volume",
+    "has alias",
+    "respiratory minute volume"
+   ],
+   [
+    "respiratory minute volume",
+    "has alias",
+    "V̇"
+   ],
+   [
+    "respiratory minute volume",
+    "instance of",
+    "measurand"
+   ],
+   [
+    "respiratory minute volume",
+    "calculated from",
+    "respiratory rate"
+   ],
+   [
+    "respiratory minute volume",
+    "in defining formula",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mover><mi>V</mi><mo>˙</mo></mover></mrow></mrow></mstyle></mrow></math>"
+   ],
+   [
+    "respiratory minute volume",
+    "has use",
+    "pulmonology"
+   ],
+   [
+    "respiratory minute volume",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "respiratory minute volume",
+    "maintained by WikiProject",
+    "WikiProject Mathematics"
+   ],
+   [
+    "respiratory minute volume",
+    "subclass of",
+    "volume"
+   ],
+   [
+    "respiratory minute volume",
+    "calculated from",
+    "tidal volume"
+   ],
+   [
+    "respiratory minute volume",
+    "defining formula",
+    "<math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mover><mi>V</mi><mo>˙</mo></mover></mrow></mrow><mo stretchy=\"false\">=</mo><msub><mi>V</mi><mrow data-mjx-texclass=\"ORD\"><mi>T</mi></mrow></msub><mo stretchy=\"false\">&#x00D7;</mo><mi>f</mi></mstyle></mrow></math>"
+   ]
+  ],
+  "ventilator": [
+   [
+    "ventilator",
+    "has description",
+    "device which provides mechanical ventilation to a patient's lungs"
+   ],
+   [
+    "ventilator",
+    "has alias",
+    "ventilator"
+   ],
+   [
+    "ventilator",
+    "has alias",
+    "mechanical ventilators"
+   ],
+   [
+    "ventilator",
+    "has alias",
+    "mechanical ventilator"
+   ],
+   [
+    "ventilator",
+    "has alias",
+    "Ventilators, Mechanical"
+   ],
+   [
+    "ventilator",
+    "has alias",
+    "respirator"
+   ],
+   [
+    "ventilator",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/VIP%20Bird2.jpg"
+   ],
+   [
+    "ventilator",
+    "subclass of",
+    "medical device"
+   ],
+   [
+    "ventilator",
+    "subclass of",
+    "personal protective equipment"
+   ],
+   [
+    "ventilator",
+    "on focus list of Wikimedia project",
+    "WikiProject COVID-19"
+   ],
+   [
+    "ventilator",
+    "subclass of",
+    "machine"
+   ],
+   [
+    "ventilator",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/De-Beatmungsger%C3%A4t.ogg"
+   ],
+   [
+    "ventilator",
+    "has use",
+    "Mechanical Ventilation to Minimize Progression of Lung Injury in Acute Respiratory Failure."
+   ],
+   [
+    "ventilator",
+    "Commons category",
+    "Ventilators"
+   ],
+   [
+    "ventilator",
+    "subclass of",
+    "medical equipment"
+   ],
+   [
+    "ventilator",
+    "different from",
+    "respirator"
+   ],
+   [
+    "ventilator",
+    "has use",
+    "mechanical ventilation"
+   ],
+   [
+    "ventilator",
+    "time of discovery or invention",
+    "\"1950"
+   ]
+  ],
+  "blood pressure": [
+   [
+    "blood pressure",
+    "has description",
+    "pressure exerted by circulating blood upon the walls of blood vessels"
+   ],
+   [
+    "blood pressure",
+    "has alias",
+    "blood pressure"
+   ],
+   [
+    "blood pressure",
+    "has alias",
+    "BP"
+   ],
+   [
+    "blood pressure",
+    "has alias",
+    "Blood pressure"
+   ],
+   [
+    "blood pressure",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "blood pressure",
+    "subclass of",
+    "pressure"
+   ],
+   [
+    "blood pressure",
+    "NCI Thesaurus ID",
+    "C54706"
+   ],
+   [
+    "blood pressure",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "blood pressure",
+    "Commons category",
+    "Blood pressure"
+   ],
+   [
+    "blood pressure",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/De-Blutdruck.ogg"
+   ],
+   [
+    "blood pressure",
+    "subclass of",
+    "vital signs"
+   ],
+   [
+    "blood pressure",
+    "described by source",
+    "Great Soviet Encyclopedia (1926–1947)"
+   ],
+   [
+    "blood pressure",
+    "discoverer or inventor",
+    "Nikolai Korotkov"
+   ],
+   [
+    "blood pressure",
+    "described at URL",
+    "https://www.menshealth.com/uk/health/a70144951/normal-blood-pressure-by-age"
+   ],
+   [
+    "blood pressure",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 2"
+   ],
+   [
+    "blood pressure",
+    "different from",
+    "arterial blood pressure"
+   ],
+   [
+    "blood pressure",
+    "Commons gallery",
+    "Blood pressure"
+   ],
+   [
+    "blood pressure",
+    "topic's main category",
+    "Category:Blood pressure"
+   ]
+  ],
+  "central venous pressure": [
+   [
+    "central venous pressure",
+    "has description",
+    "blood pressure in the venae cavae, near the right atrium of the heart"
+   ],
+   [
+    "central venous pressure",
+    "has alias",
+    "central venous pressure"
+   ],
+   [
+    "central venous pressure",
+    "has alias",
+    "CVP"
+   ],
+   [
+    "central venous pressure",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "central venous pressure",
+    "subclass of",
+    "venous blood pressure"
+   ],
+   [
+    "central venous pressure",
+    "anatomical location",
+    "vena cava"
+   ],
+   [
+    "central venous pressure",
+    "Commons category",
+    "ECG principle"
+   ]
+  ],
+  "hypovolemia": [
+   [
+    "hypovolemia",
+    "has description",
+    "low blood volume"
+   ],
+   [
+    "hypovolemia",
+    "has alias",
+    "hypovolemia"
+   ],
+   [
+    "hypovolemia",
+    "has alias",
+    "Hypovolemia"
+   ],
+   [
+    "hypovolemia",
+    "instance of",
+    "disease"
+   ],
+   [
+    "hypovolemia",
+    "instance of",
+    "abnormally low value"
+   ],
+   [
+    "hypovolemia",
+    "opposite of",
+    "hypervolemia"
+   ],
+   [
+    "hypovolemia",
+    "health specialty",
+    "emergency medicine"
+   ],
+   [
+    "hypovolemia",
+    "subclass of",
+    "hematopoietic system diseases"
+   ]
+  ],
+  "End-diastolic volume": [
+   [
+    "End-diastolic volume",
+    "has description",
+    "this volume always done in both ventricles"
+   ],
+   [
+    "End-diastolic volume",
+    "has alias",
+    "End-diastolic volume"
+   ],
+   [
+    "End-diastolic volume",
+    "subclass of",
+    "Cardiac Volume"
+   ]
+  ],
+  "left ventricular dysfunction": [
+   [
+    "left ventricular dysfunction",
+    "has description",
+    "condition in which the left ventricle of the heart is functionally impaired"
+   ],
+   [
+    "left ventricular dysfunction",
+    "has alias",
+    "left ventricular dysfunction"
+   ],
+   [
+    "left ventricular dysfunction",
+    "has alias",
+    "Ventricular Dysfunction, Left"
+   ],
+   [
+    "left ventricular dysfunction",
+    "subclass of",
+    "ventricular dysfunction"
+   ],
+   [
+    "left ventricular dysfunction",
+    "health specialty",
+    "cardiology"
+   ]
+  ],
+  "capnography": [
+   [
+    "capnography",
+    "has description",
+    "Monitoring of the concentration of carbon dioxide in respiratory gases"
+   ],
+   [
+    "capnography",
+    "has alias",
+    "capnography"
+   ],
+   [
+    "capnography",
+    "Commons category",
+    "Capnography"
+   ],
+   [
+    "capnography",
+    "subclass of",
+    "breath test"
+   ]
+  ],
+  "sphygmomanometer": [
+   [
+    "sphygmomanometer",
+    "has description",
+    "instrument for measuring blood pressure"
+   ],
+   [
+    "sphygmomanometer",
+    "has alias",
+    "sphygmomanometer"
+   ],
+   [
+    "sphygmomanometer",
+    "Commons category",
+    "Sphygmomanometers"
+   ],
+   [
+    "sphygmomanometer",
+    "instance of",
+    "medical device type"
+   ],
+   [
+    "sphygmomanometer",
+    "has use",
+    "blood pressure measurement"
+   ],
+   [
+    "sphygmomanometer",
+    "subclass of",
+    "Q25379301"
+   ],
+   [
+    "sphygmomanometer",
+    "subclass of",
+    "diagnostic equipment"
+   ],
+   [
+    "sphygmomanometer",
+    "measures",
+    "blood pressure"
+   ]
+  ],
+  "Electrocardiography": [
+   [
+    "Electrocardiography",
+    "has description",
+    "method to record the electrical activity of the heart through passive electrodes placed over the skin."
+   ],
+   [
+    "Electrocardiography",
+    "has alias",
+    "ECG"
+   ],
+   [
+    "Electrocardiography",
+    "has alias",
+    "electrocardiogram"
+   ],
+   [
+    "Electrocardiography",
+    "has alias",
+    "EKG"
+   ],
+   [
+    "Electrocardiography",
+    "has alias",
+    "Electrocardiography"
+   ],
+   [
+    "Electrocardiography",
+    "has alias",
+    "electrocardiography"
+   ],
+   [
+    "Electrocardiography",
+    "Commons category",
+    "ECG"
+   ],
+   [
+    "Electrocardiography",
+    "instance of",
+    "medical test type"
+   ],
+   [
+    "Electrocardiography",
+    "topic's main category",
+    "Category:ECG"
+   ],
+   [
+    "Electrocardiography",
+    "subclass of",
+    "medical test"
+   ],
+   [
+    "Electrocardiography",
+    "subclass of",
+    "recording"
+   ],
+   [
+    "Electrocardiography",
+    "subclass of",
+    "diagnostic test in cardiology"
+   ],
+   [
+    "Electrocardiography",
+    "part of",
+    "electrophysiology"
+   ]
+  ],
+  "anaphylaxis": [
+   [
+    "anaphylaxis",
+    "has description",
+    "severe allergic reaction"
+   ],
+   [
+    "anaphylaxis",
+    "has alias",
+    "anaphylaxis"
+   ],
+   [
+    "anaphylaxis",
+    "has alias",
+    "anaphylactic reaction"
+   ],
+   [
+    "anaphylaxis",
+    "Commons category",
+    "Anaphylaxis"
+   ],
+   [
+    "anaphylaxis",
+    "health specialty",
+    "emergency medicine"
+   ],
+   [
+    "anaphylaxis",
+    "health specialty",
+    "immunology"
+   ],
+   [
+    "anaphylaxis",
+    "drug or therapy used for treatment",
+    "epinephrine"
+   ],
+   [
+    "anaphylaxis",
+    "subclass of",
+    "hypersensitivity"
+   ],
+   [
+    "anaphylaxis",
+    "subclass of",
+    "allergic response"
+   ],
+   [
+    "anaphylaxis",
+    "subclass of",
+    "side effect"
+   ],
+   [
+    "anaphylaxis",
+    "risk factor",
+    "Nucynta"
+   ]
+  ],
+  "fraction of inspired oxygen": [
+   [
+    "fraction of inspired oxygen",
+    "has description",
+    "volumetric proportion of oxygen to other constituents in a breathing gas"
+   ],
+   [
+    "fraction of inspired oxygen",
+    "has alias",
+    "fraction of inspired oxygen"
+   ],
+   [
+    "fraction of inspired oxygen",
+    "has alias",
+    "FiO2"
+   ],
+   [
+    "fraction of inspired oxygen",
+    "instance of",
+    "measurand"
+   ],
+   [
+    "fraction of inspired oxygen",
+    "facet of",
+    "mechanical ventilation"
+   ]
+  ],
+  "arterial oxygen saturation": [
+   [
+    "arterial oxygen saturation",
+    "has description",
+    "None"
+   ],
+   [
+    "arterial oxygen saturation",
+    "has alias",
+    "SaO₂"
+   ],
+   [
+    "arterial oxygen saturation",
+    "has alias",
+    "SₐO₂"
+   ],
+   [
+    "arterial oxygen saturation",
+    "has alias",
+    "arterial oxygen saturation"
+   ],
+   [
+    "arterial oxygen saturation",
+    "has alias",
+    "SaO2"
+   ],
+   [
+    "arterial oxygen saturation",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "arterial oxygen saturation",
+    "subclass of",
+    "blood oxygen saturation"
+   ],
+   [
+    "arterial oxygen saturation",
+    "anatomical location",
+    "arterial blood"
+   ],
+   [
+    "arterial oxygen saturation",
+    "uses",
+    "arterial blood gas analysis"
+   ]
+  ],
+  "pulmonary artery pressure": [
+   [
+    "pulmonary artery pressure",
+    "has description",
+    "measure of the blood pressure found in the main pulmonary artery."
+   ],
+   [
+    "pulmonary artery pressure",
+    "has alias",
+    "PAP"
+   ],
+   [
+    "pulmonary artery pressure",
+    "has alias",
+    "pulmonary artery pressure"
+   ],
+   [
+    "pulmonary artery pressure",
+    "instance of",
+    "biomedical measurand type"
+   ],
+   [
+    "pulmonary artery pressure",
+    "subclass of",
+    "blood pressure"
+   ],
+   [
+    "pulmonary artery pressure",
+    "anatomical location",
+    "pulmonary artery"
+   ],
+   [
+    "pulmonary artery pressure",
+    "NCI Thesaurus ID",
+    "C129958"
+   ]
+  ],
+  "tracheal intubation": [
+   [
+    "tracheal intubation",
+    "has description",
+    "placement of a tube into the trachea through the mouth or nose to provide a patient with oxygen and anesthesia"
+   ],
+   [
+    "tracheal intubation",
+    "has alias",
+    "intratracheal intubation"
+   ],
+   [
+    "tracheal intubation",
+    "has alias",
+    "tracheal intubation"
+   ],
+   [
+    "tracheal intubation",
+    "has alias",
+    "endotracheal intubation"
+   ],
+   [
+    "tracheal intubation",
+    "Commons category",
+    "Tracheal intubation"
+   ],
+   [
+    "tracheal intubation",
+    "instance of",
+    "route of administration"
+   ],
+   [
+    "tracheal intubation",
+    "ICD-9-CM",
+    "96.04"
+   ],
+   [
+    "tracheal intubation",
+    "Patientplus ID",
+    "airways-and-intubation"
+   ],
+   [
+    "tracheal intubation",
+    "subclass of",
+    "intubation"
+   ],
+   [
+    "tracheal intubation",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ]
+  ],
+  "mechanical ventilation": [
+   [
+    "mechanical ventilation",
+    "has description",
+    "method to mechanically assist or replace spontaneous breathing"
+   ],
+   [
+    "mechanical ventilation",
+    "has alias",
+    "assisted ventilation"
+   ],
+   [
+    "mechanical ventilation",
+    "has alias",
+    "mechanical ventilation"
+   ],
+   [
+    "mechanical ventilation",
+    "has alias",
+    "Mechanical ventilation"
+   ],
+   [
+    "mechanical ventilation",
+    "topic's main category",
+    "Category:Mechanical ventilation"
+   ],
+   [
+    "mechanical ventilation",
+    "Commons category",
+    "Mechanical ventilation"
+   ],
+   [
+    "mechanical ventilation",
+    "subclass of",
+    "therapy"
+   ],
+   [
+    "mechanical ventilation",
+    "subclass of",
+    "artificial respiration"
+   ],
+   [
+    "mechanical ventilation",
+    "subclass of",
+    "assistive technology"
+   ],
+   [
+    "mechanical ventilation",
+    "on focus list of Wikimedia project",
+    "WikiProject COVID-19"
+   ],
+   [
+    "mechanical ventilation",
+    "has quality",
+    "Mode of mechanical ventilation"
+   ]
+  ],
+  "tracheal tube": [
+   [
+    "tracheal tube",
+    "has description",
+    "catheter used to deliver air"
+   ],
+   [
+    "tracheal tube",
+    "has alias",
+    "tracheal button"
+   ],
+   [
+    "tracheal tube",
+    "has alias",
+    "tracheostomy tube"
+   ],
+   [
+    "tracheal tube",
+    "has alias",
+    "endotracheal tube"
+   ],
+   [
+    "tracheal tube",
+    "has alias",
+    "tracheal tube"
+   ],
+   [
+    "tracheal tube",
+    "Commons category",
+    "Tracheal tube"
+   ],
+   [
+    "tracheal tube",
+    "has use",
+    "tracheal intubation"
+   ],
+   [
+    "tracheal tube",
+    "subclass of",
+    "Q93972455"
+   ]
+  ],
+  "spirometry": [
+   [
+    "spirometry",
+    "has description",
+    "pulmonary function test"
+   ],
+   [
+    "spirometry",
+    "has alias",
+    "spirometry"
+   ],
+   [
+    "spirometry",
+    "Commons category",
+    "Spirometry"
+   ],
+   [
+    "spirometry",
+    "Patientplus ID",
+    "spirometry-pro"
+   ],
+   [
+    "spirometry",
+    "described by source",
+    "Armenian Soviet Encyclopedia"
+   ],
+   [
+    "spirometry",
+    "subclass of",
+    "pulmonary function test"
+   ]
+  ],
+  "catecholamine": [
+   [
+    "catecholamine",
+    "has description",
+    "4-(2-aminoethyl)pyrocatechol and derivatives formed by substitution"
+   ],
+   [
+    "catecholamine",
+    "has alias",
+    "catecholamines"
+   ],
+   [
+    "catecholamine",
+    "has alias",
+    "catecholamine"
+   ],
+   [
+    "catecholamine",
+    "Commons category",
+    "Catecholamines"
+   ],
+   [
+    "catecholamine",
+    "instance of",
+    "structural class of chemical compounds"
+   ],
+   [
+    "catecholamine",
+    "topic's main category",
+    "Category:Catecholamines"
+   ],
+   [
+    "catecholamine",
+    "subclass of",
+    "phenethylamine"
+   ],
+   [
+    "catecholamine",
+    "subclass of",
+    "neurotransmitter"
+   ],
+   [
+    "catecholamine",
+    "subclass of",
+    "phenols"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine binding"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "response to catecholamine"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "cellular response to catecholamine stimulus"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine secretion"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine transport"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine uptake involved in synaptic transmission"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine uptake"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine metabolic process"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine biosynthetic process"
+   ],
+   [
+    "catecholamine",
+    "part of",
+    "catecholamine catabolic process"
+   ]
+  ]
+ }
+}

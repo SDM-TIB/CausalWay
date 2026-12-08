@@ -3,6 +3,7 @@ import { useStore } from '../../stores/useStore'
 import {
   Badge,
   Button,
+  ConfirmButton,
   Empty,
   Field,
   Icon,
@@ -99,34 +100,43 @@ export function CausalModelPanel({ step }: { step?: string }) {
         </Select>
       </Field>
 
-      <Note tone={kind === 'cbn' && cbnBlocked ? 'warn' : 'muted'}>
-        {kind === 'cbn' ? (
-          cbnBlocked ? (
-            <>
-              <code>{continuous.join(', ')}</code>{' '}
-              {continuous.length === 1 ? 'is' : 'are'} continuous, and there is no
-              conditional probability table over a continuous parent. Raise{' '}
-              <em>max levels</em> in module 1 to read{' '}
-              {continuous.length === 1 ? 'it' : 'them'} as labels, or fit a structural
-              causal model.
-            </>
-          ) : (
-            <>
-              A conditional probability table per node. Every answer is exact variable
-              elimination — no sampling, no effective sample size — and the table itself is
-              readable below. It has no exogenous noise term, so counterfactuals are
-              unavailable: module 4 needs a structural causal model.
-            </>
-          )
-        ) : (
-          <>
-            A fitted function plus a noise distribution per node. Handles continuous
-            variables, and its invertible mechanisms are what module 4 abducts to answer
-            &ldquo;what would have happened to <em>this</em> unit&rdquo;. Interventions are
-            sampled from the mutilated model rather than solved exactly.
-          </>
-        )}
+      {/* One line in the panel, the methodology behind the `?` (HIG layout › progressive
+          disclosure). The paragraph used to take seven lines of the left rail, above the
+          button the panel exists for. The blocked-CBN warning stays in full: it is a
+          reason the next action will fail, not background. */}
+      {kind === 'cbn' && cbnBlocked ? (
+      <Note tone="warn">
+        <code>{continuous.join(', ')}</code> {continuous.length === 1 ? 'is' : 'are'}{' '}
+        continuous, and there is no conditional probability table over a continuous parent.
+        Raise <em>max levels</em> in module 1 to read {continuous.length === 1 ? 'it' : 'them'}{' '}
+        as labels, or fit a structural causal model.
       </Note>
+      ) : (
+        <p className="flex items-start gap-1.5 text-[12px] leading-relaxed text-muted">
+          <span className="min-w-0 flex-1">
+            {kind === 'cbn'
+              ? 'Exact probability tables per node. No counterfactuals.'
+              : 'A function plus noise per node. Supports counterfactuals.'}
+          </span>
+          <Info topic={kind === 'cbn' ? 'Causal Bayesian networks' : 'Structural causal models'}>
+            {kind === 'cbn' ? (
+              <>
+                A conditional probability table per node. Every answer is exact variable
+                elimination — no sampling, no effective sample size — and the table itself is
+                readable below. It has no exogenous noise term, so counterfactuals are
+                unavailable: module 4 needs a structural causal model.
+              </>
+            ) : (
+              <>
+                A fitted function plus a noise distribution per node. Handles continuous
+                variables, and its invertible mechanisms are what module 4 abducts to answer
+                &ldquo;what would have happened to <em>this</em> unit&rdquo;. Interventions
+                are sampled from the mutilated model rather than solved exactly.
+              </>
+            )}
+          </Info>
+        </p>
+      )}
 
       {kind === 'scm' && (
         <>
@@ -156,7 +166,7 @@ export function CausalModelPanel({ step }: { step?: string }) {
                         }
                         className="size-3.5 shrink-0 accent-[var(--ck-indigo)]"
                       />
-                      <span className="min-w-0 flex-1 truncate font-mono text-[11.5px]">{c}</span>
+                      <span className="min-w-0 flex-1 truncate font-mono text-[12px]">{c}</span>
                     </label>
                   </li>
                 ))}
@@ -166,8 +176,11 @@ export function CausalModelPanel({ step }: { step?: string }) {
         </>
       )}
 
+      {/* Primary only until a model exists: after that the module's one primary
+          action is Predict on the board, and a second filled button here competed
+          with it (HIG toolbars › one prominent action). */}
       <Button
-        variant="primary"
+        variant={model ? 'default' : 'primary'}
         className="w-full"
         disabled={!!busy || (kind === 'cbn' && cbnBlocked) || nEdges === 0}
         onClick={() => fitModel({ kind, ordinal: kind === 'scm' ? ordinal : [] })}
@@ -221,9 +234,14 @@ export function CausalModelPanel({ step }: { step?: string }) {
               unit&apos;s noise cannot be abducted for them — module 4 has nothing to hold fixed.
             </Note>
           )}
-          <Button size="sm" variant="danger" className="w-full" onClick={dropModel}>
+          <ConfirmButton
+            className="w-full"
+            confirmLabel="Discard"
+            onConfirm={dropModel}
+            title="The service keeps nothing: export the model first if you may want it back"
+          >
             Discard the trained model
-          </Button>
+          </ConfirmButton>
         </>
       )}
 
@@ -252,7 +270,7 @@ function MechanismView({ node }: { node: string | null }) {
   return (
     <div className="space-y-2">
       <div className="flex items-baseline gap-1.5">
-        <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] font-semibold" title={node}>
+        <span className="min-w-0 flex-1 truncate font-mono text-[12px] font-semibold" title={node}>
           {node}
         </span>
         <Badge tone={mechanism.is_root ? 'teal' : 'muted'}>
@@ -262,7 +280,7 @@ function MechanismView({ node }: { node: string | null }) {
       <StatGrid
         rows={[
           ['Type', mechanism.dtype],
-          ['Mechanism', <span className="text-[10.5px]">{mechanism.mechanism_type}</span>],
+          ['Mechanism', <span className="text-[11px]">{mechanism.mechanism_type}</span>],
           ['Parents', mechanism.parents.join(', ') || '—'],
           ['Children', mechanism.children.join(', ') || '—'],
           [
@@ -287,7 +305,7 @@ function CptTable({ cpt }: { cpt: NonNullable<import('../../api/client').Mechani
   return (
     <div className="space-y-1">
       <div className="max-h-56 overflow-auto rounded-lg border border-line">
-        <table className="w-full border-collapse text-[10.5px]">
+        <table className="w-full border-collapse text-[11px]">
           <thead>
             <tr>
               <th className="sticky left-0 top-0 z-20 whitespace-nowrap border-b border-r border-line bg-surface2 px-1.5 py-1 text-left font-medium text-muted">
@@ -357,14 +375,22 @@ export function EvaluationPanel() {
     <Panel
       title="Evaluation"
       right={
-        evaluation ? (
-          <Badge tone={evaluation.n_failing ? 'red' : 'green'}>
-            {evaluation.summary.nodes_beating_baseline}/{evaluation.summary.nodes_scored} pass
-          </Badge>
-        ) : null
+        <div className="flex items-center gap-1.5">
+          {evaluation && (
+            <Badge tone={evaluation.n_failing ? 'red' : 'green'}>
+              {evaluation.summary.nodes_beating_baseline}/{evaluation.summary.nodes_scored} pass
+            </Badge>
+          )}
+          <Info>
+            Evaluation runs before inference, not after it. A model inherits every error in
+            the graph it was given, so the useful question is not whether it produces numbers
+            — it always will — but whether the graph survives its own independence
+            implications and whether any node predicts better than its own marginal. Roots
+            are not scored: a node with no parents has no mechanism to cross-validate.
+          </Info>
+        </div>
       }
       bodyClass="space-y-2.5"
-      note="Roots are not scored: a node with no parents has no mechanism to cross-validate."
     >
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
@@ -390,7 +416,6 @@ export function EvaluationPanel() {
       </div>
       <Button
         className="w-full"
-        variant="primary"
         disabled={!!busy}
         onClick={() => evaluate({ cv_splits: 5, gcm, falsify })}
       >
@@ -399,12 +424,10 @@ export function EvaluationPanel() {
       </Button>
 
       {!evaluation ? (
-        <Note>
-          Evaluation runs before inference, not after it. A model inherits every error in the
-          graph it was given, so the useful question is not whether it produces numbers — it
-          always will — but whether the graph survives its own independence implications and
-          whether any node predicts better than its own marginal.
-        </Note>
+        <p className="text-[12px] text-muted">
+          Does the graph survive its own independence tests, and does each node beat its
+          marginal?
+        </p>
       ) : (
         <>
           {failing.length > 0 && (
@@ -471,7 +494,7 @@ function NodeScores({
               }}
             />
           </div>
-          <div className="mt-[2px] flex gap-2 font-mono text-[9.5px] text-faint">
+          <div className="mt-[2px] flex gap-2 font-mono text-[10px] text-faint">
             <span>{r.metric}</span>
             <span>model {r.model.toFixed(3)}</span>
             <span>baseline {r.baseline.toFixed(3)}</span>

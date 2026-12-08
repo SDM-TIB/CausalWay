@@ -1,7 +1,58 @@
 import { useMemo, useRef, useState } from 'react'
 import { useStore } from '../../stores/useStore'
-import type { NodeInfo, ObjectRole } from '../../api/client'
+import type { NodeInfo, ObjectRole, TableLift } from '../../api/client'
 import { Badge, Button, Field, Icon, Info, Input, Note, Panel, Select, StatGrid, Switch } from '../../app/ui'
+
+/**
+ * What the CSV lift did, said once, where the file was chosen. The second note is
+ * the one that matters scientifically: with a single class every candidate edge
+ * is intra-class, so the topological constraint has nothing to rule out, and the
+ * constraint panel would otherwise imply it did work it cannot do here.
+ */
+function TableNote({ name, t }: { name: string; t: TableLift }) {
+  const nNum = Object.values(t.kinds).filter((k) => k === 'numeric').length
+  return (
+    <>
+      <Note tone="ok">
+        <strong>{name}</strong> read as a table: {t.rows.toLocaleString()} rows, each a{' '}
+        <strong>{t.class_label}</strong> with {t.columns} properties ({nNum} numeric,{' '}
+        {t.columns - nNum} categorical).{' '}
+        {t.id_column ? (
+          <>
+            Rows are named by <code>{t.id_column}</code>, which is not a variable.
+          </>
+        ) : (
+          'Rows are numbered.'
+        )}
+        {t.not_lifted.length > 0 && (
+          <>
+            {' '}
+            Not used: <code>{t.not_lifted.join(', ')}</code>.
+          </>
+        )}
+        {t.start_excluded.length > 0 && (
+          <>
+            {' '}
+            <code>{t.start_excluded.join(', ')}</code> look like identifiers and start
+            excluded in Curation.
+          </>
+        )}
+      </Note>
+      <Note>
+        One class means every pair of columns is allowed: the topological constraint has
+        nothing to rule out, so discovery on a table is ordinary discovery.
+        {t.rows_with_missing > 0 && (
+          <>
+            {' '}
+            {t.rows_with_missing.toLocaleString()} rows have an empty cell and are dropped
+            when a column they lack is selected.
+          </>
+        )}
+      </Note>
+      {t.warning && <Note tone="warn">{t.warning}</Note>}
+    </>
+  )
+}
 
 export function SourcePanel() {
   const { samples, projectId, schema } = useStore()
@@ -15,7 +66,7 @@ export function SourcePanel() {
 
   return (
     <Panel step="1·1" title="Source" bodyClass="space-y-2.5">
-      <Field label="Sample knowledge graph">
+      <Field label="Sample">
         <Select value={chosen} onChange={(e) => setSample(e.target.value)}>
           {samples.map((s) => (
             <option key={s.sample_id} value={s.sample_id} disabled={!s.exists}>
@@ -42,7 +93,7 @@ export function SourcePanel() {
       <input
         ref={fileRef}
         type="file"
-        accept=".ttl,.nt,.rdf,.xml,.jsonld,.n3,.trig,.nq"
+        accept=".ttl,.nt,.rdf,.xml,.jsonld,.n3,.trig,.nq,.csv,.tsv"
         className="hidden"
         onChange={(e) => {
           const f = e.target.files?.[0]
@@ -52,7 +103,7 @@ export function SourcePanel() {
       />
       <Button className="w-full" onClick={() => fileRef.current?.click()} disabled={!projectId}>
         <Icon name="layers" className="text-[14px]" />
-        Upload RDF file
+        Upload RDF or CSV file
       </Button>
 
       <Field label="SPARQL endpoint">
@@ -71,11 +122,12 @@ export function SourcePanel() {
         Resolve endpoint
       </Button>
 
-      {schema?.source && (
+      {schema?.source && !schema.source.table && (
         <Note tone="ok">
           <strong>{schema.source.name}</strong> parsed — {schema.n_nodes} candidate nodes.
         </Note>
       )}
+      {schema?.source?.table && <TableNote name={schema.source.name} t={schema.source.table} />}
     </Panel>
   )
 }
@@ -159,7 +211,8 @@ export function ComponentPanel() {
   // offering a choice of one is noise. Report it and stop.
   if (components.length === 1) {
     return (
-      <Panel step="1·3" title="Join scope">
+      // Unnumbered: with one component this is a report, not a step (ui.tsx › Panel).
+      <Panel title="Join scope">
         <Note tone="ok">
           The class graph is connected — one component, {components[0].n_nodes} candidate
           nodes — so there is only one join to make and nothing to choose.
@@ -169,8 +222,11 @@ export function ComponentPanel() {
   }
 
   return (
+    // Unnumbered even when it is a choice: it refines the source directly above it,
+    // and numbering it shifted every later step depending on the data loaded.
+    // The numbers read in Z order — source (left), ontology (centre), curation
+    // (right), materialise (centre, below) — which is also the order of work.
     <Panel
-      step="1·3"
       title="Join scope — connected component"
       right={
         <div className="flex items-center gap-1.5">
@@ -392,7 +448,7 @@ export function NodeCurationPanel() {
 
   return (
     <Panel
-      step="1·4"
+      step="1·3"
       title="Candidate nodes & curation"
       right={
         <div className="flex items-center gap-1.5">
@@ -522,7 +578,7 @@ export function NodeCurationPanel() {
                 }}
               />
               <span
-                className={`min-w-0 flex-1 truncate font-mono text-[11.5px] ${
+                className={`min-w-0 flex-1 truncate font-mono text-[12px] ${
                   isInactive(n) ? 'line-through' : ''
                 }`}
                 title={`${n.name} — ${n.range}`}
@@ -540,7 +596,7 @@ export function NodeCurationPanel() {
                   same value and the column is pure noise (W31). */}
               {multi && !scoped && n.component !== null && (
                 <span
-                  className={`shrink-0 rounded px-1 py-0.5 font-mono text-[9px] ${
+                  className={`shrink-0 rounded px-1 py-0.5 font-mono text-[10px] ${
                     n.component === effective ? 'bg-teal/15 text-teal' : 'text-faint'
                   }`}
                   title={
@@ -554,7 +610,7 @@ export function NodeCurationPanel() {
               )}
               {n.auto_variable && (
                 <span
-                  className="shrink-0 rounded bg-green/15 px-1 py-0.5 font-mono text-[9px] uppercase text-green"
+                  className="shrink-0 rounded bg-green/15 px-1 py-0.5 font-mono text-[10px] uppercase text-green"
                   title={`${n.range} declares no data properties — it is an attribute modelled as a class, so joining it contributes no columns. Started as a causal variable for that reason (W30); the role selector overrides it.`}
                 >
                   cat
@@ -585,7 +641,7 @@ export function NodeCurationPanel() {
           </li>
         ))}
         {shown.length === 0 && (
-          <li className="px-1.5 py-3 text-center text-[11.5px] text-faint">No nodes match.</li>
+          <li className="px-1.5 py-3 text-center text-[12px] text-faint">No nodes match.</li>
         )}
       </ul>
     </Panel>
@@ -760,7 +816,7 @@ function RoleToggle({
             disabled={blocked && !active}
             onClick={() => !active && onPick(node.name, role)}
             title={blocked ? opts.reason ?? ROLE_TITLE[role] : ROLE_TITLE[role]}
-            className={`rounded px-1 py-0.5 font-mono text-[9.5px] uppercase transition-colors ${
+            className={`rounded px-1 py-0.5 font-mono text-[10px] uppercase transition-colors ${
               active
                 ? 'bg-indigo/15 text-indigo'
                 : blocked

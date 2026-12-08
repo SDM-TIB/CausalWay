@@ -74,15 +74,29 @@ export function ExportMenu() {
 
   return (
     <div ref={ref} className="relative">
-      <Button size="sm" active={open} onClick={() => setOpen((o) => !o)}>
+      <Button
+        size="sm"
+        active={open}
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Export"
+        title="Export"
+      >
         <Icon name="download" className="text-[14px]" />
-        Export
+        <span className="hidden xl:inline">Export</span>
       </Button>
       {open && (
         <div className="ck-enter absolute right-0 top-9 z-50 w-80 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--ck-shadow)]">
           <p className="border-b border-linesoft px-3 py-2 text-[11px] leading-relaxed text-faint">
             This service is sign-in free and stores nothing about you. Your session lives in server
             memory only — <strong className="text-muted">an export is the only durable copy.</strong>
+            {/* The id was a chip in the top bar, where it was the one thing on screen
+                nobody acts on. Here it sits beside the only reason to need it. */}
+            <span className="mt-1 block">
+              Session{' '}
+              <code className="rounded border border-line bg-surface2 px-1 font-mono text-[11px] text-muted">
+                {projectId}
+              </code>
+            </span>
           </p>
           <div className="max-h-[60vh] overflow-y-auto p-1">
             {(manifest?.groups ?? []).map((group) => (
@@ -101,7 +115,7 @@ export function ExportMenu() {
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-[12px] text-ink">{it.label}</span>
                             {!it.available && (
-                              <span className="block truncate text-[10.5px] text-faint">
+                              <span className="block truncate text-[11px] text-faint">
                                 {it.reason}
                               </span>
                             )}

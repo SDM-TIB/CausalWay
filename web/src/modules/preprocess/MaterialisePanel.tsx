@@ -24,6 +24,7 @@ import { Badge, Button, Field, Icon, Info, Input, Note, Panel, StatGrid, Tabs } 
 export function MaterialisePanel() {
   const { components, component, autoComponent, limit, mat, matJob, dtypes } = useStore()
   const { graphPattern, graphPatternError } = useStore()
+  const table = useStore((s) => s.schema?.source?.table)
   const { setLimit, materialise, cancelMaterialise } = useStore()
   const [tab, setTab] = useState<'rows' | 'sparql' | 'types' | 'stats'>('rows')
   const [draftLimit, setDraftLimit] = useState('')
@@ -38,7 +39,7 @@ export function MaterialisePanel() {
 
   return (
     <Panel
-      step="1·5"
+      step="1·4"
       title="Materialisation"
       right={
         <Info>
@@ -146,6 +147,13 @@ export function MaterialisePanel() {
             )}
           </div>
 
+          {table && !mat.truncated && mat.row_count < table.rows && (
+            <Note tone="warn">
+              {(table.rows - mat.row_count).toLocaleString()} of {table.rows.toLocaleString()}{' '}
+              table rows dropped: each has an empty cell in a selected column. Exclude that
+              column in Curation to keep them.
+            </Note>
+          )}
           {mat.truncated && (
             <Note tone="warn">
               The join returned at least the {mat.limit}-row limit, so this frame is the{' '}
@@ -381,7 +389,7 @@ function Progress({ job, onLimit }: { job: { elapsed: number; slow?: boolean; sl
   const pct = Math.min(100, (job.elapsed / slowAfter) * 100)
   return (
     <div className="space-y-1.5 rounded-lg border border-indigo/30 bg-indigo/8 p-2.5">
-      <div className="flex items-baseline gap-2 text-[11.5px]">
+      <div className="flex items-baseline gap-2 text-[12px]">
         <span className="font-medium text-indigo">Running the join…</span>
         <span className="flex-1" />
         <span className="font-mono tabular-nums text-muted">{job.elapsed.toFixed(1)}s</span>

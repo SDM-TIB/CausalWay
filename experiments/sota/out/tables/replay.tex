@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & glm-5.3-flash & deepseek-v4.1-flash \\
+\midrule
+requests answered & 7{,}640 & 4{,}318 \\
+requests failed & 0 & 0 \\
+rounds & 517 & 605 \\
+rate-limit refusals (HTTP 429) & 2{,}070 & 0 \\
+time waiting them out (s) & 8{,}469 & 0.00 \\
+latency per request, median (s) & 1.39 & 0.56 \\
+latency per request, 95th percentile (s) & 6.17 & 2.53 \\
+fresh answer equal to the cached one & 32\% & 44\% \\
+model id reported by the API & glm-5.3-flash & deepseek-flash \\
+sent (Europe/Berlin) & 2026-12-06 16:20--17:48 & 2026-12-06 20:28--20:53 \\
+concurrent requests ($L_{cap}$) & 8 & 8 \\
+\bottomrule
+\end{tabular}

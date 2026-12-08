@@ -1,5 +1,6 @@
 import { useStore } from '../../stores/useStore'
-import { Badge, Button, Icon, Note, Panel } from '../../app/ui'
+import { Badge, Button, Icon, Info, Note, Panel } from '../../app/ui'
+import { shortIri } from '../../lib/num'
 import { api } from '../../api/client'
 import type { AnswerKind } from '../../api/client'
 
@@ -58,7 +59,7 @@ export function BackendNote({
           )}
           {coupling && <Badge tone="orange">{coupling}</Badge>}
         </div>
-        <p className="text-[10.5px] leading-relaxed text-faint">
+        <p className="text-[11px] leading-relaxed text-faint">
           {BACKEND_NOTE[backend] ?? 'Backend reported as returned by the engine.'}
         </p>
       </div>
@@ -79,6 +80,15 @@ export function BackendNote({
       )}
     </div>
   )
+}
+
+/**
+ * The estimand as the log shows it: entity IRIs shortened to the name the board and
+ * the unit picker use (`patient_13`), so the same unit is not called two things on
+ * one screen. The full string stays in the tooltip and in every export.
+ */
+function displayEstimand(s: string): string {
+  return s.replace(/<?https?:\/\/[^\s|,)>}]+>?/g, (m) => shortIri(m.replace(/[<>]/g, '')))
 }
 
 /**
@@ -115,11 +125,11 @@ export function AnswerLogPanel({ kinds }: { kinds?: AnswerKind[] }) {
             <a
               href={`/api/projects/${projectId}/export?what=answers&format=csv`}
               download
-              title="Export every answer with its estimand and backend"
+              aria-label="Download the query log as CSV"
+              title="Export every answer with its estimand and backend (CSV)"
+              className="grid size-7 place-items-center rounded-lg text-muted transition-colors hover:bg-surface2 hover:text-ink"
             >
-              <Button size="sm" variant="ghost">
-                <Icon name="download" className="text-[13px]" />
-              </Button>
+              <Icon name="download" className="text-[13px]" />
             </a>
           )}
           {answers.length > 0 && (
@@ -127,34 +137,39 @@ export function AnswerLogPanel({ kinds }: { kinds?: AnswerKind[] }) {
               Clear
             </Button>
           )}
+          <Info>
+            Every executed query, newest first — capped at the last 50 and never persisted.
+            Export it or lose it when the session ends.
+          </Info>
         </div>
       }
       bodyClass="space-y-1"
-      note="Every executed query, newest first — capped at the last 50 and never persisted. Export it or lose it when the session ends."
     >
       {mine.length === 0 && (
-        <p className="py-2 text-center text-[11.5px] text-faint">No questions asked yet.</p>
+        <p className="py-2 text-center text-[12px] text-faint">No questions asked yet.</p>
       )}
       <ul className="-mx-1 max-h-[34vh] overflow-y-auto">
         {[...mine].reverse().map((a) => (
           <li key={a.answer_id} className="group rounded-lg px-1.5 py-1 hover:bg-surface2">
             <div className="flex items-baseline gap-1.5">
               <span className="font-mono text-[10px] text-faint">#{a.answer_id}</span>
-              <span className="min-w-0 flex-1 truncate text-[11px]" title={a.estimand}>
-                {a.estimand}
+              {/* Wrapped, not truncated: an estimand cut off mid-condition is not a
+                  statement of what was asked (web/README). */}
+              <span className="min-w-0 flex-1 break-words font-mono text-[11px]" title={a.estimand}>
+                {displayEstimand(a.estimand)}
               </span>
               {canRdf && projectId && (
                 <a
                   href={api.answerExportUrl(projectId, a.answer_id, 'ttl')}
                   download
                   title="This one query and its estimate, as cw: RDF"
-                  className="shrink-0 font-mono text-[9.5px] uppercase text-faint opacity-0 transition-opacity hover:text-indigo group-hover:opacity-100"
+                  className="shrink-0 font-mono text-[10px] uppercase text-faint opacity-0 transition-opacity hover:text-indigo group-hover:opacity-100"
                 >
                   ttl
                 </a>
               )}
             </div>
-            <div className="flex flex-wrap gap-1.5 text-[9.5px] text-faint">
+            <div className="flex flex-wrap gap-1.5 text-[10px] text-faint">
               <span
                 className={
                   a.kind === 'conditional'
