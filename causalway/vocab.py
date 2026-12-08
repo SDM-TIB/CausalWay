@@ -1,4 +1,4 @@
-"""The ``cw:`` vocabulary (``http://sdm-causalway.org/``): causal graph, model, queries, answers.
+"""The ``cw:`` vocabulary (``https://w3id.org/causalway/``): causal graph, model, queries, answers.
 
 This module is the single source of truth for every term the project writes.
 The model has four groups, and each group maps onto exactly one RML mapping:
@@ -32,11 +32,13 @@ Design rules, each of which removed terms an earlier version had:
   bought a citation, not a capability anyone used, and every alignment is a
   claim that has to stay true.
 
-**The namespace does not dereference.**  ``http://sdm-causalway.org/`` is not a
-domain this project controls, so two artefacts stand in for "resolve the term,
-get its definition", both generated from the dictionaries below so neither can
-drift: ``causalway/ontology.ttl`` (``python -m causalway.vocab``) and the
-service's ``GET /api/vocab``.  The *shape* of valid data — cardinalities,
+**The namespace is a w3id.org permanent identifier.**  ``https://w3id.org/causalway/``
+redirects (``docs/w3id/.htaccess``, registered with w3id.org) to the published copy of
+``causalway/ontology.ttl`` for RDF clients and to the documentation for browsers, so the
+redirect target can move without changing a single IRI.  Two artefacts define the terms,
+both generated from the dictionaries below so neither can drift: ``causalway/ontology.ttl``
+(``python -m causalway.vocab``) and the service's ``GET /api/vocab``.  Instance IRIs
+(``graph/...``, ``query/...``) share the namespace but do not dereference to their data.  The *shape* of valid data — cardinalities,
 disjointness, acyclicity — is not here but in ``causalway/shapes.ttl``, which
 ``tests/test_shapes.py`` runs against real exports.
 """
@@ -49,7 +51,7 @@ from typing import Optional
 
 from rdflib import Namespace, RDF, RDFS, Literal, Graph
 
-CW = Namespace("http://sdm-causalway.org/")
+CW = Namespace("https://w3id.org/causalway/")
 XSD = Namespace("http://www.w3.org/2001/XMLSchema#")
 
 __all__ = [
@@ -74,14 +76,14 @@ __all__ = [
 #   query/{queryKey}, intervention/{hash}, condition/{hash}
 #   answer/{queryKey}/{modelId}/{nodeKey}
 # ---------------------------------------------------------------------- #
-GRAPH_STEM = "http://sdm-causalway.org/graph/"
-RUN_STEM = "http://sdm-causalway.org/run/"
-MODEL_STEM = "http://sdm-causalway.org/model/"
-MODEL_RUN_STEM = "http://sdm-causalway.org/modelrun/"
-QUERY_STEM = "http://sdm-causalway.org/query/"
-ANSWER_STEM = "http://sdm-causalway.org/answer/"
-INTERVENTION_STEM = "http://sdm-causalway.org/intervention/"
-CONDITION_STEM = "http://sdm-causalway.org/condition/"
+GRAPH_STEM = "https://w3id.org/causalway/graph/"
+RUN_STEM = "https://w3id.org/causalway/run/"
+MODEL_STEM = "https://w3id.org/causalway/model/"
+MODEL_RUN_STEM = "https://w3id.org/causalway/modelrun/"
+QUERY_STEM = "https://w3id.org/causalway/query/"
+ANSWER_STEM = "https://w3id.org/causalway/answer/"
+INTERVENTION_STEM = "https://w3id.org/causalway/intervention/"
+CONDITION_STEM = "https://w3id.org/causalway/condition/"
 
 # ---------------------------------------------------------------------- #
 # Causal graph

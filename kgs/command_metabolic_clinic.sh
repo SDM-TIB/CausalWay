@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-PY=/Users/jason/miniconda3/envs/rdfenv/bin/python
+PY="${PYTHON:-python}"   # the Python with requirements.txt installed
 
 "$PY" -m rdfizer -c kgs/config_metabolic_clinic.ini
 

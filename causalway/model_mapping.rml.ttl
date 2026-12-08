@@ -30,7 +30,7 @@
 @prefix ql:   <http://semweb.mmlab.be/ns/ql#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix cw:   <http://sdm-causalway.org/> .
+@prefix cw:   <https://w3id.org/causalway/> .
 
 # --------------------------------------------------------------------------- #
 # The model and the run that fitted it
@@ -43,7 +43,7 @@
         rml:iterator "$.models[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/model/{model_key}" ;
+        rr:template "https://w3id.org/causalway/model/{model_key}" ;
         rr:class cw:CausalModel
     ] ;
     rr:predicateObjectMap [
@@ -67,7 +67,7 @@
         rml:iterator "$.runs[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/modelrun/{run_key}" ;
+        rr:template "https://w3id.org/causalway/modelrun/{run_key}" ;
         rr:class cw:ModelFittingRun
     ] ;
     rr:predicateObjectMap [
@@ -94,7 +94,7 @@
         rml:iterator "$.parameters[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/modelrun/{run_key}/parameter/{param_key}" ;
+        rr:template "https://w3id.org/causalway/modelrun/{run_key}/parameter/{param_key}" ;
         rr:class cw:Parameter
     ] ;
     rr:predicateObjectMap [
@@ -118,7 +118,7 @@
         rml:iterator "$.parameters_typed[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/modelrun/{run_key}/parameter/{param_key}" ;
+        rr:template "https://w3id.org/causalway/modelrun/{run_key}/parameter/{param_key}" ;
         rr:class cw:Parameter
     ] ;
     rr:predicateObjectMap [
@@ -141,7 +141,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.run_parameters[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/modelrun/{run_key}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/modelrun/{run_key}" ] ;
     rr:predicateObjectMap [
         rr:predicate cw:hasParameter ;
         rr:objectMap [ rr:template "{parameter_iri}" ; rr:termType rr:IRI ]
@@ -160,7 +160,7 @@
         rml:iterator "$.mechanisms[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/model/{model_key}/mechanism/{node_key}" ;
+        rr:template "https://w3id.org/causalway/model/{model_key}/mechanism/{node_key}" ;
         rr:class cw:CausalMechanism
     ] ;
     rr:predicateObjectMap [
@@ -183,7 +183,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.mechanisms[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/model/{model_key}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/model/{model_key}" ] ;
     rr:predicateObjectMap [
         rr:predicate cw:hasMechanism ;
         rr:objectMap [ rr:template "{mechanism_iri}" ; rr:termType rr:IRI ]

@@ -1,4 +1,4 @@
-@prefix cw: <http://sdm-causalway.org/> .
+@prefix cw: <https://w3id.org/causalway/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -127,73 +127,73 @@ cw:forQuery a rdf:Property ;
     rdfs:label "forQuery" ;
     rdfs:comment "The query this answer answers." .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
@@ -285,23 +285,23 @@ cw:weight a rdf:Property ;
     rdfs:label "weight" ;
     rdfs:comment "Method-assigned strength of the edge (a coefficient or a score). In a curated graph, the fraction of discovery runs that proposed the edge. Absent on an edge an expert added by hand." .
 
-<http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7> a cw:CausalDiscoveryRun ;
     cw:byMethod "NOTEARS" ;
     cw:discoveredTime "2026-09-23T07:50:50+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop>,
-        <http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop>,
+        <https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7> .
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7> .
 

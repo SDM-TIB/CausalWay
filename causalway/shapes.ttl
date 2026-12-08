@@ -23,15 +23,15 @@
 #   * that cw:probability belongs to the arg-max level — the distribution is not
 #     exported, by design.
 
-@prefix cw:   <http://sdm-causalway.org/> .
-@prefix cwsh: <http://sdm-causalway.org/shapes/> .
+@prefix cw:   <https://w3id.org/causalway/> .
+@prefix cwsh: <https://w3id.org/causalway/shapes/> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 cwsh:prefixes
-    sh:declare [ sh:prefix "cw" ;   sh:namespace "http://sdm-causalway.org/"^^xsd:anyURI ] ,
+    sh:declare [ sh:prefix "cw" ;   sh:namespace "https://w3id.org/causalway/"^^xsd:anyURI ] ,
                [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
                [ sh:prefix "rdf" ;  sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] .
 

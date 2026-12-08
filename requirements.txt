@@ -13,6 +13,7 @@
 rdflib>=7.0                 # TTL/NT parsing, in-memory SPARQL over the KG
 SPARQLWrapper>=2.0          # remote SPARQL endpoints as a source
 rdfizer>=4.7                # SDM-RDFizer; run as a subprocess for RML export
+pyshacl>=0.25               # validates exports against causalway/shapes.ttl (quickstart, tests)
 numpy>=1.26
 pandas>=2.2                 # 3.x is fine: no is_categorical_dtype anywhere
 scipy>=1.11

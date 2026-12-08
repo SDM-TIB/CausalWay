@@ -52,7 +52,7 @@
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix cw:   <http://sdm-causalway.org/> .
+@prefix cw:   <https://w3id.org/causalway/> .
 
 # --------------------------------------------------------------------------- #
 # The query
@@ -64,7 +64,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.queries[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/query/{query_key}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/query/{query_key}" ] ;
     rr:predicateObjectMap [
         rr:predicate rdf:type ;
         rr:objectMap [ rr:template "{class_iri}" ; rr:termType rr:IRI ]
@@ -89,7 +89,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.query_interventions[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/query/{query_key}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/query/{query_key}" ] ;
     rr:predicateObjectMap [
         rr:predicate cw:hasIntervention ;
         rr:objectMap [ rr:template "{intervention_iri}" ; rr:termType rr:IRI ]
@@ -102,7 +102,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.query_conditions[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/query/{query_key}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/query/{query_key}" ] ;
     rr:predicateObjectMap [
         rr:predicate cw:hasCondition ;
         rr:objectMap [ rr:template "{condition_iri}" ; rr:termType rr:IRI ]
@@ -120,7 +120,7 @@
         rml:iterator "$.interventions[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/intervention/{intervention_key}" ;
+        rr:template "https://w3id.org/causalway/intervention/{intervention_key}" ;
         rr:class cw:Intervention
     ] ;
     rr:predicateObjectMap [
@@ -144,7 +144,7 @@
         rml:iterator "$.interventions_typed[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/intervention/{intervention_key}" ;
+        rr:template "https://w3id.org/causalway/intervention/{intervention_key}" ;
         rr:class cw:Intervention
     ] ;
     rr:predicateObjectMap [
@@ -168,7 +168,7 @@
         rml:iterator "$.interventions_object[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/intervention/{intervention_key}" ;
+        rr:template "https://w3id.org/causalway/intervention/{intervention_key}" ;
         rr:class cw:Intervention
     ] ;
     rr:predicateObjectMap [
@@ -195,7 +195,7 @@
         rml:iterator "$.conditions[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/condition/{condition_key}" ;
+        rr:template "https://w3id.org/causalway/condition/{condition_key}" ;
         rr:class cw:Condition
     ] ;
     rr:predicateObjectMap [
@@ -219,7 +219,7 @@
         rml:iterator "$.conditions_typed[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/condition/{condition_key}" ;
+        rr:template "https://w3id.org/causalway/condition/{condition_key}" ;
         rr:class cw:Condition
     ] ;
     rr:predicateObjectMap [
@@ -243,7 +243,7 @@
         rml:iterator "$.conditions_object[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/condition/{condition_key}" ;
+        rr:template "https://w3id.org/causalway/condition/{condition_key}" ;
         rr:class cw:Condition
     ] ;
     rr:predicateObjectMap [
@@ -272,7 +272,7 @@
         rml:iterator "$.answers[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/answer/{query_key}/{model_key}/{node_key}"
+        rr:template "https://w3id.org/causalway/answer/{query_key}/{model_key}/{node_key}"
     ] ;
     rr:predicateObjectMap [
         rr:predicate rdf:type ;
@@ -325,7 +325,7 @@
         rml:iterator "$.answers_typed[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/answer/{query_key}/{model_key}/{node_key}"
+        rr:template "https://w3id.org/causalway/answer/{query_key}/{model_key}/{node_key}"
     ] ;
     rr:predicateObjectMap [
         rr:predicate rdf:type ;
@@ -378,7 +378,7 @@
         rml:iterator "$.answers_object[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/answer/{query_key}/{model_key}/{node_key}"
+        rr:template "https://w3id.org/causalway/answer/{query_key}/{model_key}/{node_key}"
     ] ;
     rr:predicateObjectMap [
         rr:predicate rdf:type ;

@@ -19,7 +19,7 @@ from ._util import local_name
 from .nodes import PropertyNode
 from .ontology import OntologySchema
 
-EPSILON = URIRef("http://sdm-causalway.org/epsilon")
+EPSILON = URIRef("https://w3id.org/causalway/epsilon")
 
 
 def _relations_between(schema: OntologySchema, from_cls, to_cls,

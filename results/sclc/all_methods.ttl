@@ -1,4 +1,4 @@
-@prefix cw: <http://sdm-causalway.org/> .
+@prefix cw: <https://w3id.org/causalway/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -127,602 +127,602 @@ cw:forQuery a rdf:Property ;
     rdfs:label "forQuery" ;
     rdfs:comment "The query this answer answers." .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.relapseStatus --[ε]--> SCLCPatient.stage" ;
-    cw:cause <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:cause <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.relapseStatus-9c778739> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.stage-edc9f824> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:effect <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.stage-edc9f824> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:weight -7.591011e-01 .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.ageGroup --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.biomarker --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.biomarker --[ε]--> SCLCPatient.episodeType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.episodeType --[ε]--> SCLCPatient.stage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.familyCancer-6e85bf0b> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.familyCancer-6e85bf0b> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.familyGender --[ε]--> SCLCPatient.familyCancer" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyCancer-6e85bf0b> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyCancer-6e85bf0b> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.locatedIn --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.locatedIn-8f01bdc5> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.locatedIn-8f01bdc5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.relapseStatus --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.relapseStatus-9c778739> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.episodeType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.stage-edc9f824__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.stage-edc9f824__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/edge/SCLCPatient.stage-edc9f824__SCLCPatient.relapseStatus-9c778739> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/edge/SCLCPatient.stage-edc9f824__SCLCPatient.relapseStatus-9c778739> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.relapseStatus" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.relapseStatus-9c778739> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.ageGroup --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.biomarker --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.biomarker --[ε]--> SCLCPatient.episodeType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.episodeType --[ε]--> SCLCPatient.stage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.familyCancer-6e85bf0b> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.familyCancer-6e85bf0b> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.familyGender --[ε]--> SCLCPatient.familyCancer" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyCancer-6e85bf0b> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyCancer-6e85bf0b> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.locatedIn --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.locatedIn-8f01bdc5> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.locatedIn-8f01bdc5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.relapseStatus --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.relapseStatus-9c778739> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.episodeType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.stage-edc9f824__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.stage-edc9f824__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.stage-edc9f824__SCLCPatient.relapseStatus-9c778739> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/edge/SCLCPatient.stage-edc9f824__SCLCPatient.relapseStatus-9c778739> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.relapseStatus" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.relapseStatus-9c778739> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.ageGroup --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.biomarker --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.biomarker-97c6c409__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.biomarker --[ε]--> SCLCPatient.episodeType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.episodeType --[ε]--> SCLCPatient.stage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.familyCancer-6e85bf0b> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.familyCancer-6e85bf0b> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.familyGender --[ε]--> SCLCPatient.familyCancer" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyCancer-6e85bf0b> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyCancer-6e85bf0b> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.gender-f7a4b0f1__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.gender --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.locatedIn --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.locatedIn-8f01bdc5> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.locatedIn-8f01bdc5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.relapseStatus --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.relapseStatus-9c778739> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.episodeType-45d49e73> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.episodeType" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.stage-edc9f824__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.stage-edc9f824__SCLCPatient.ageGroup-02429de7> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.ageGroup" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.stage-edc9f824__SCLCPatient.relapseStatus-9c778739> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/edge/SCLCPatient.stage-edc9f824__SCLCPatient.relapseStatus-9c778739> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.relapseStatus" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.relapseStatus-9c778739> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> ;
+    cw:inGraph <https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.ageGroup --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.ageGroup-02429de7> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.gender-f7a4b0f1> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.ageGroup-02429de7__SCLCPatient.gender-f7a4b0f1> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.ageGroup --[ε]--> SCLCPatient.gender" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.ageGroup-02429de7> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.ageGroup-02429de7> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.episodeType --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.episodeType-45d49e73> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.episodeType-45d49e73__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.episodeType --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.episodeType-45d49e73> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.episodeType-45d49e73> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.familyCancer-6e85bf0b__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.familyCancer-6e85bf0b__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.familyCancer --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.familyCancer-6e85bf0b> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.familyCancer-6e85bf0b> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.gender-f7a4b0f1> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.familyGender-002d321e__SCLCPatient.gender-f7a4b0f1> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.familyGender --[ε]--> SCLCPatient.gender" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.familyGender-002d321e> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.locatedIn --[ε]--> SCLCPatient.familyGender" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.smokerType-80f6dde3> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.locatedIn --[ε]--> SCLCPatient.smokerType" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.locatedIn-8f01bdc5__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.locatedIn --[ε]--> SCLCPatient.stage" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.relapseStatus-9c778739__SCLCPatient.stage-edc9f824> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.relapseStatus --[ε]--> SCLCPatient.stage" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.relapseStatus-9c778739> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.relapseStatus-9c778739> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.gender-f7a4b0f1> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.smokerType-80f6dde3__SCLCPatient.gender-f7a4b0f1> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.smokerType --[ε]--> SCLCPatient.gender" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/edge/SCLCPatient.stage-edc9f824__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/edge/SCLCPatient.stage-edc9f824__SCLCPatient.biomarker-97c6c409> a cw:CausalEdge ;
     rdfs:label "SCLCPatient.stage --[ε]--> SCLCPatient.biomarker" ;
-    cw:cause <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> ;
+    cw:cause <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:effect <https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:weight 1e+00 .
 
 cw:hasCondition a rdf:Property ;
@@ -813,417 +813,417 @@ cw:weight a rdf:Property ;
     rdfs:label "weight" ;
     rdfs:comment "Method-assigned strength of the edge (a coefficient or a score). In a curated graph, the fraction of discovery runs that proposed the edge. Absent on an edge an expert added by hand." .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> ;
+    cw:inGraph <https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.familyCancer-6e85bf0b> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyCancer" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/familyCancer> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/run/DAGMA-d1ad8a8be890> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/DAGMA-d1ad8a8be890> a cw:CausalDiscoveryRun ;
     cw:byMethod "DAGMA" ;
     cw:discoveredTime "2026-09-23T07:50:54+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/DAGMA-d1ad8a8be890/parameter/maxhop>,
-        <http://sdm-causalway.org/run/DAGMA-d1ad8a8be890/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/DAGMA-d1ad8a8be890/parameter/maxhop>,
+        <https://w3id.org/causalway/run/DAGMA-d1ad8a8be890/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/DAGMA-d1ad8a8be890/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/DAGMA-d1ad8a8be890/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/DAGMA-d1ad8a8be890/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/DAGMA-d1ad8a8be890/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/run/GES-8e3f4e312e14> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/GES-8e3f4e312e14> a cw:CausalDiscoveryRun ;
     cw:byMethod "GES" ;
     cw:discoveredTime "2026-09-23T07:50:35+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/GES-8e3f4e312e14/parameter/maxhop>,
-        <http://sdm-causalway.org/run/GES-8e3f4e312e14/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/GES-8e3f4e312e14/parameter/maxhop>,
+        <https://w3id.org/causalway/run/GES-8e3f4e312e14/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/GES-8e3f4e312e14/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-8e3f4e312e14/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/GES-8e3f4e312e14/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-8e3f4e312e14/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/run/GES-M-B-HL-2ca80308aeb9> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/GES-M-B-HL-2ca80308aeb9> a cw:CausalDiscoveryRun ;
     cw:byMethod "GES-M-B-HL" ;
     cw:discoveredTime "2026-09-23T07:50:39+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/GES-M-B-HL-2ca80308aeb9/parameter/maxhop>,
-        <http://sdm-causalway.org/run/GES-M-B-HL-2ca80308aeb9/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/GES-M-B-HL-2ca80308aeb9/parameter/maxhop>,
+        <https://w3id.org/causalway/run/GES-M-B-HL-2ca80308aeb9/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/GES-M-B-HL-2ca80308aeb9/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-M-B-HL-2ca80308aeb9/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/GES-M-B-HL-2ca80308aeb9/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-M-B-HL-2ca80308aeb9/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/run/GES-M-B-ed88bda2ce85> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/GES-M-B-ed88bda2ce85> a cw:CausalDiscoveryRun ;
     cw:byMethod "GES-M-B" ;
     cw:discoveredTime "2026-09-23T07:50:43+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/GES-M-B-ed88bda2ce85/parameter/maxhop>,
-        <http://sdm-causalway.org/run/GES-M-B-ed88bda2ce85/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/GES-M-B-ed88bda2ce85/parameter/maxhop>,
+        <https://w3id.org/causalway/run/GES-M-B-ed88bda2ce85/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/GES-M-B-ed88bda2ce85/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-M-B-ed88bda2ce85/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/GES-M-B-ed88bda2ce85/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-M-B-ed88bda2ce85/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7> a cw:CausalDiscoveryRun ;
     cw:byMethod "NOTEARS" ;
     cw:discoveredTime "2026-09-23T07:50:50+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop>,
-        <http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop>,
+        <https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/run/PC-454b442f3fa6> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/PC-454b442f3fa6> a cw:CausalDiscoveryRun ;
     cw:byMethod "PC" ;
     cw:discoveredTime "2026-09-23T07:50:46+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/PC-454b442f3fa6/parameter/maxhop>,
-        <http://sdm-causalway.org/run/PC-454b442f3fa6/parameter/topologicalConstraint> ;
-    cw:sourceKG "/Users/jason/Documents/Coding Projects.nosync/2026_Claude/CausalKG_api/kgs/ttls/SCLC_patients.ttl" .
+    cw:hasParameter <https://w3id.org/causalway/run/PC-454b442f3fa6/parameter/maxhop>,
+        <https://w3id.org/causalway/run/PC-454b442f3fa6/parameter/topologicalConstraint> ;
+    cw:sourceKG "kgs/ttls/SCLC_patients.ttl" .
 
-<http://sdm-causalway.org/run/PC-454b442f3fa6/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/PC-454b442f3fa6/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/PC-454b442f3fa6/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/PC-454b442f3fa6/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue true ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.relapseStatus-9c778739> a cw:CausalNode ;
     rdfs:label "SCLCPatient.relapseStatus" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/relapseStatus> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.episodeType-45d49e73> a cw:CausalNode ;
     rdfs:label "SCLCPatient.episodeType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/episodeType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.locatedIn-8f01bdc5> a cw:CausalNode ;
     rdfs:label "SCLCPatient.locatedIn" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/locatedIn> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.stage-edc9f824> a cw:CausalNode ;
     rdfs:label "SCLCPatient.stage" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/stage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-8e3f4e312e14> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-8e3f4e312e14> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.ageGroup-02429de7> a cw:CausalNode ;
     rdfs:label "SCLCPatient.ageGroup" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/ageGroup> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.familyGender-002d321e> a cw:CausalNode ;
     rdfs:label "SCLCPatient.familyGender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/familyGender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.gender-f7a4b0f1> a cw:CausalNode ;
     rdfs:label "SCLCPatient.gender" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/gender> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.biomarker-97c6c409> a cw:CausalNode ;
     rdfs:label "SCLCPatient.biomarker" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/biomarker> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/PC-454b442f3fa6/node/SCLCPatient.smokerType-80f6dde3> a cw:CausalNode ;
     rdfs:label "SCLCPatient.smokerType" ;
     cw:domain <http://causalkg.example.org/sclc/SCLCPatient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/PC-454b442f3fa6> ;
+    cw:inGraph <https://w3id.org/causalway/graph/PC-454b442f3fa6> ;
     cw:property <http://causalkg.example.org/sclc/smokerType> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/NOTEARS-0e3d9c7aefa7> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/NOTEARS-0e3d9c7aefa7> .
+<https://w3id.org/causalway/graph/NOTEARS-0e3d9c7aefa7> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/NOTEARS-0e3d9c7aefa7> .
 
-<http://sdm-causalway.org/graph/DAGMA-d1ad8a8be890> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/DAGMA-d1ad8a8be890> .
+<https://w3id.org/causalway/graph/DAGMA-d1ad8a8be890> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/DAGMA-d1ad8a8be890> .
 
-<http://sdm-causalway.org/graph/PC-454b442f3fa6> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/PC-454b442f3fa6> .
+<https://w3id.org/causalway/graph/PC-454b442f3fa6> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/PC-454b442f3fa6> .
 
-<http://sdm-causalway.org/graph/GES-8e3f4e312e14> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/GES-8e3f4e312e14> .
+<https://w3id.org/causalway/graph/GES-8e3f4e312e14> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/GES-8e3f4e312e14> .
 
-<http://sdm-causalway.org/graph/GES-M-B-HL-2ca80308aeb9> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/GES-M-B-HL-2ca80308aeb9> .
+<https://w3id.org/causalway/graph/GES-M-B-HL-2ca80308aeb9> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/GES-M-B-HL-2ca80308aeb9> .
 
-<http://sdm-causalway.org/graph/GES-M-B-ed88bda2ce85> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/GES-M-B-ed88bda2ce85> .
+<https://w3id.org/causalway/graph/GES-M-B-ed88bda2ce85> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/GES-M-B-ed88bda2ce85> .
 

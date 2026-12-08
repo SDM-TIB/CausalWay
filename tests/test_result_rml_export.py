@@ -286,7 +286,7 @@ def test_write_bundle_compares_methods_on_node_identity_not_iri(tmp_path):
     b.graph_id, b.method = "other-ocg", "PC"
     g = write_bundle([a, b], str(tmp_path / "bundle.ttl"))
     rows = g.query("""
-        PREFIX cw: <http://sdm-causalway.org/>
+        PREFIX cw: <https://w3id.org/causalway/>
         SELECT (COUNT(*) AS ?n) WHERE {
             ?x cw:inGraph ?g1 ; cw:domain ?d ; cw:property ?p ; cw:range ?r .
             ?y cw:inGraph ?g2 ; cw:domain ?d ; cw:property ?p ; cw:range ?r .

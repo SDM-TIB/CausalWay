@@ -116,7 +116,7 @@ def test_every_result_graph_conforms(path):
 # ---------------------------------------------------------------------- #
 # Each constraint, violated on its own
 # ---------------------------------------------------------------------- #
-G = "http://sdm-causalway.org/graph/clinic-test"
+G = "https://w3id.org/causalway/graph/clinic-test"
 
 
 def _node(g: Graph, label: str, graph: str = G) -> URIRef:
@@ -248,7 +248,7 @@ def _factual_on_an_interventional_answer(g):
 
 def _model_on_another_graph(g):
     m = next(g.subjects(URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"), CW.CausalModel))
-    g.set((m, CW.onGraph, URIRef("http://sdm-causalway.org/graph/clinic-curated")))
+    g.set((m, CW.onGraph, URIRef("https://w3id.org/causalway/graph/clinic-curated")))
 
 
 def _duplicate_answer(g):

@@ -1,4 +1,4 @@
-@prefix cw: <http://sdm-causalway.org/> .
+@prefix cw: <https://w3id.org/causalway/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -127,111 +127,111 @@ cw:forQuery a rdf:Property ;
     rdfs:label "forQuery" ;
     rdfs:comment "The query this answer answers." .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Hospital.airPollution-09cc1900__Hospital.careQuality-8f1268f5> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Hospital.airPollution-09cc1900__Hospital.careQuality-8f1268f5> a cw:CausalEdge ;
     rdfs:label "Hospital.airPollution --[ε]--> Hospital.careQuality" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Hospital.airPollution-09cc1900__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Hospital.airPollution-09cc1900__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
     rdfs:label "Hospital.airPollution --[treatedAt (inverse)]--> Patient.tumorStage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:viaRelationalPath "^<http://causalkg.example.org/synthetic/treatedAt>" ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Hospital.careQuality-8f1268f5__Patient.survival-34e72eae> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Hospital.careQuality-8f1268f5__Patient.survival-34e72eae> a cw:CausalEdge ;
     rdfs:label "Hospital.careQuality --[treatedAt (inverse)]--> Patient.survival" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:viaRelationalPath "^<http://causalkg.example.org/synthetic/treatedAt>" ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Hospital.region-ef08c4e5__Hospital.airPollution-09cc1900> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Hospital.region-ef08c4e5__Hospital.airPollution-09cc1900> a cw:CausalEdge ;
     rdfs:label "Hospital.region --[ε]--> Hospital.airPollution" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.region-ef08c4e5> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.region-ef08c4e5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Hospital.region-ef08c4e5__Hospital.careQuality-8f1268f5> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Hospital.region-ef08c4e5__Hospital.careQuality-8f1268f5> a cw:CausalEdge ;
     rdfs:label "Hospital.region --[ε]--> Hospital.careQuality" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.region-ef08c4e5> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.region-ef08c4e5> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Patient.age-4dbfd8ef__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Patient.age-4dbfd8ef__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
     rdfs:label "Patient.age --[ε]--> Patient.tumorStage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.age-4dbfd8ef> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.age-4dbfd8ef> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Patient.geneticRisk-f8c8424f__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Patient.geneticRisk-f8c8424f__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
     rdfs:label "Patient.geneticRisk --[ε]--> Patient.tumorStage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.geneticRisk-f8c8424f> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.geneticRisk-f8c8424f> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Patient.smoking-fccb5af1__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Patient.smoking-fccb5af1__Patient.tumorStage-5b1f8307> a cw:CausalEdge ;
     rdfs:label "Patient.smoking --[ε]--> Patient.tumorStage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.smoking-fccb5af1> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.smoking-fccb5af1> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Patient.tumorStage-5b1f8307__Patient.survival-34e72eae> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Patient.tumorStage-5b1f8307__Patient.survival-34e72eae> a cw:CausalEdge ;
     rdfs:label "Patient.tumorStage --[ε]--> Patient.survival" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Patient.tumorStage-5b1f8307__Therapy.dosage-eecb994a> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Patient.tumorStage-5b1f8307__Therapy.dosage-eecb994a> a cw:CausalEdge ;
     rdfs:label "Patient.tumorStage --[receives (forward)]--> Therapy.dosage" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.dosage-eecb994a> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.dosage-eecb994a> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:viaRelationalPath "<http://causalkg.example.org/synthetic/receives>" ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Therapy.dosage-eecb994a__Therapy.toxicity-24758fb0> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Therapy.dosage-eecb994a__Therapy.toxicity-24758fb0> a cw:CausalEdge ;
     rdfs:label "Therapy.dosage --[ε]--> Therapy.toxicity" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.dosage-eecb994a> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.dosage-eecb994a> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Therapy.drugClass-f347a825__Therapy.toxicity-24758fb0> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Therapy.drugClass-f347a825__Therapy.toxicity-24758fb0> a cw:CausalEdge ;
     rdfs:label "Therapy.drugClass --[ε]--> Therapy.toxicity" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.drugClass-f347a825> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.drugClass-f347a825> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:weight 1e+00 .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/edge/Therapy.toxicity-24758fb0__Patient.survival-34e72eae> a cw:CausalEdge ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/edge/Therapy.toxicity-24758fb0__Patient.survival-34e72eae> a cw:CausalEdge ;
     rdfs:label "Therapy.toxicity --[receives (inverse)]--> Patient.survival" ;
-    cw:cause <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> ;
+    cw:cause <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> ;
     cw:curated false ;
-    cw:effect <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:effect <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:viaRelationalPath "^<http://causalkg.example.org/synthetic/receives>" ;
     cw:weight 1e+00 .
 
@@ -323,105 +323,105 @@ cw:weight a rdf:Property ;
     rdfs:label "weight" ;
     rdfs:comment "Method-assigned strength of the edge (a coefficient or a score). In a curated graph, the fraction of discovery runs that proposed the edge. Absent on an edge an expert added by hand." .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.age-4dbfd8ef> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.age-4dbfd8ef> a cw:CausalNode ;
     rdfs:label "Patient.age" ;
     cw:domain <http://causalkg.example.org/synthetic/Patient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/age> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.geneticRisk-f8c8424f> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.geneticRisk-f8c8424f> a cw:CausalNode ;
     rdfs:label "Patient.geneticRisk" ;
     cw:domain <http://causalkg.example.org/synthetic/Patient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/geneticRisk> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.smoking-fccb5af1> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.smoking-fccb5af1> a cw:CausalNode ;
     rdfs:label "Patient.smoking" ;
     cw:domain <http://causalkg.example.org/synthetic/Patient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/smoking> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.drugClass-f347a825> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.drugClass-f347a825> a cw:CausalNode ;
     rdfs:label "Therapy.drugClass" ;
     cw:domain <http://causalkg.example.org/synthetic/Therapy> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/drugClass> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9> a cw:CausalDiscoveryRun ;
+<https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9> a cw:CausalDiscoveryRun ;
     cw:byMethod "GES-Prior" ;
     cw:discoveredTime "2026-09-23T08:49:38+00:00"^^xsd:dateTime ;
-    cw:hasParameter <http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9/parameter/constrained>,
-        <http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9/parameter/maxhop>,
-        <http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9/parameter/topologicalConstraint> ;
+    cw:hasParameter <https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9/parameter/constrained>,
+        <https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9/parameter/maxhop>,
+        <https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9/parameter/topologicalConstraint> ;
     cw:sourceKG "http://localhost:7200/repositories/syn_clinic" .
 
-<http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9/parameter/constrained> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9/parameter/constrained> a cw:Parameter ;
     cw:parameterName "constrained" ;
     cw:parameterValue false .
 
-<http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9/parameter/maxhop> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9/parameter/maxhop> a cw:Parameter ;
     cw:parameterName "maxhop" ;
     cw:parameterValue 1 ;
     rdfs:comment "Maximum number of object-property hops a relational path may take for an effect to pass between two classes." .
 
-<http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9/parameter/topologicalConstraint> a cw:Parameter ;
+<https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9/parameter/topologicalConstraint> a cw:Parameter ;
     cw:parameterName "topologicalConstraint" ;
     cw:parameterValue false ;
     rdfs:comment "Whether Assumption 1 was enforced: an edge is allowed only between nodes linked by a relational path of at most maxhop hops." .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.region-ef08c4e5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.region-ef08c4e5> a cw:CausalNode ;
     rdfs:label "Hospital.region" ;
     cw:domain <http://causalkg.example.org/synthetic/Hospital> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/region> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.dosage-eecb994a> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.dosage-eecb994a> a cw:CausalNode ;
     rdfs:label "Therapy.dosage" ;
     cw:domain <http://causalkg.example.org/synthetic/Therapy> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/dosage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.airPollution-09cc1900> a cw:CausalNode ;
     rdfs:label "Hospital.airPollution" ;
     cw:domain <http://causalkg.example.org/synthetic/Hospital> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/airPollution> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Hospital.careQuality-8f1268f5> a cw:CausalNode ;
     rdfs:label "Hospital.careQuality" ;
     cw:domain <http://causalkg.example.org/synthetic/Hospital> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/careQuality> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.survival-34e72eae> a cw:CausalNode ;
     rdfs:label "Patient.survival" ;
     cw:domain <http://causalkg.example.org/synthetic/Patient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/survival> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Therapy.toxicity-24758fb0> a cw:CausalNode ;
     rdfs:label "Therapy.toxicity" ;
     cw:domain <http://causalkg.example.org/synthetic/Therapy> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/toxicity> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> a cw:CausalNode ;
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9/node/Patient.tumorStage-5b1f8307> a cw:CausalNode ;
     rdfs:label "Patient.tumorStage" ;
     cw:domain <http://causalkg.example.org/synthetic/Patient> ;
-    cw:inGraph <http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> ;
+    cw:inGraph <https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> ;
     cw:property <http://causalkg.example.org/synthetic/tumorStage> ;
     cw:range xsd:string .
 
-<http://sdm-causalway.org/graph/GES-Prior-f8f537ce75f9> a cw:OntologicalCausalGraph ;
-    cw:discoveredBy <http://sdm-causalway.org/run/GES-Prior-f8f537ce75f9> .
+<https://w3id.org/causalway/graph/GES-Prior-f8f537ce75f9> a cw:OntologicalCausalGraph ;
+    cw:discoveredBy <https://w3id.org/causalway/run/GES-Prior-f8f537ce75f9> .
 

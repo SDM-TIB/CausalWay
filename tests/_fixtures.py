@@ -76,7 +76,7 @@ class FakeModel:
 
     @property
     def iri(self):
-        return URIRef(f"http://sdm-causalway.org/model/{self.model_id}")
+        return URIRef(f"https://w3id.org/causalway/model/{self.model_id}")
 
     def mechanism_table(self):
         return pd.DataFrame([{"node": n.name, "mechanism_type": "InvertibleClassifierFCM",

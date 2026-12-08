@@ -67,7 +67,7 @@
 @prefix ql:   <http://semweb.mmlab.be/ns/ql#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix cw:   <http://sdm-causalway.org/> .
+@prefix cw:   <https://w3id.org/causalway/> .
 
 
 # ------------------------------------------------------------------ #
@@ -81,7 +81,7 @@
         rml:iterator "$.graph[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/graph/{gid}" ;
+        rr:template "https://w3id.org/causalway/graph/{gid}" ;
         rr:class cw:OntologicalCausalGraph
     ] ;
     rr:predicateObjectMap [
@@ -97,7 +97,7 @@
         rml:iterator "$.run[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/run/{gid}" ;
+        rr:template "https://w3id.org/causalway/run/{gid}" ;
         rr:class cw:CausalDiscoveryRun
     ] ;
     rr:predicateObjectMap [
@@ -128,7 +128,7 @@
         rml:iterator "$.parameters[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/run/{gid}/parameter/{param_key}" ;
+        rr:template "https://w3id.org/causalway/run/{gid}/parameter/{param_key}" ;
         rr:class cw:Parameter
     ] ;
     rr:predicateObjectMap [
@@ -152,7 +152,7 @@
         rml:iterator "$.parameters_typed[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/run/{gid}/parameter/{param_key}" ;
+        rr:template "https://w3id.org/causalway/run/{gid}/parameter/{param_key}" ;
         rr:class cw:Parameter
     ] ;
     rr:predicateObjectMap [
@@ -175,7 +175,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.run_parameters[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/run/{gid}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/run/{gid}" ] ;
     rr:predicateObjectMap [
         rr:predicate cw:hasParameter ;
         rr:objectMap [ rr:template "{parameter_iri}" ; rr:termType rr:IRI ]
@@ -197,7 +197,7 @@
         rml:iterator "$.nodes[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/graph/{gid}/node/{node_key}" ;
+        rr:template "https://w3id.org/causalway/graph/{gid}/node/{node_key}" ;
         rr:class cw:CausalNode
     ] ;
     rr:predicateObjectMap [
@@ -236,7 +236,7 @@
         rml:iterator "$.edges[*]"
     ] ;
     rr:subjectMap [
-        rr:template "http://sdm-causalway.org/graph/{gid}/edge/{edge_key}" ;
+        rr:template "https://w3id.org/causalway/graph/{gid}/edge/{edge_key}" ;
         rr:class cw:CausalEdge
     ] ;
     rr:predicateObjectMap [
@@ -276,7 +276,7 @@
         rml:referenceFormulation ql:JSONPath ;
         rml:iterator "$.edge_paths[*]"
     ] ;
-    rr:subjectMap [ rr:template "http://sdm-causalway.org/graph/{gid}/edge/{edge_key}" ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/causalway/graph/{gid}/edge/{edge_key}" ] ;
     rr:predicateObjectMap [
         rr:predicate cw:viaRelationalPath ;
         rr:objectMap [ rml:reference "path" ]
