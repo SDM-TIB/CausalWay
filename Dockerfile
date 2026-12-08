@@ -72,7 +72,10 @@ COPY --from=web /src/web/dist web/dist
 # The code files stay root-owned, so the service user cannot modify them. It writes to
 # /tmp (uploads, RML runs, export bundles) and may create new files in /app itself,
 # which is where examples/quickstart.py writes quickstart_causal_layer.ttl.
+# chmod: COPY keeps the build machine's file modes, and an owner-only file in a checkout
+# (git does not record read bits) would be unreadable for the service user.
 RUN useradd --create-home --uid 10001 causalway \
+ && chmod -R a+rX /app \
  && chown causalway:causalway /app
 USER causalway
 ENV PYTHONPATH=/app
