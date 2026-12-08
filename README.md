@@ -1,5 +1,6 @@
 # CausalWay
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24980802.svg)](https://doi.org/10.5281/zenodo.24980802)
 [![CI](https://github.com/SDM-TIB/CausalWay/actions/workflows/ci.yml/badge.svg)](https://github.com/SDM-TIB/CausalWay/actions/workflows/ci.yml)
 [![Docker image](https://img.shields.io/badge/docker-ghcr.io%2Fsdm--tib%2Fcausalway-blue?logo=docker)](https://github.com/SDM-TIB/CausalWay/pkgs/container/causalway)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
@@ -375,7 +376,8 @@ make the source look tidy.
 ## Citing
 
 GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff). Every release is
-archived on Zenodo with a DOI.
+archived on Zenodo: [10.5281/zenodo.24980802](https://doi.org/10.5281/zenodo.24980802) always
+resolves to the latest version.
 
 ## Acknowledgements
 
