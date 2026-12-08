@@ -310,8 +310,8 @@ truth = mech.sample(200_000, seed=1, do={(1, 0): 0}).flat()   # P(. | do(C1.a1_0
 A separate comparison runs GES-Prior against four LLM-assisted structure learners (LLM-BFS,
 HyKG-CF, LLM-greedy, LLM-CD, re-implemented in `algs/baselines/`) and three data-driven ones on
 discrete and gene-regulatory benchmarks, with two LLMs. It replays cached LLM answers offline;
-the cache (`causalway-llm-cache.tar.gz`, 39 MB) is attached to the
-[GitHub release](https://github.com/SDM-TIB/CausalWay/releases). Setup, the time model and every
+the cache (`causalway-llm-cache.tar.gz`, 39 MB) is archived on Zenodo,
+[10.5281/zenodo.24981261](https://doi.org/10.5281/zenodo.24981261). Setup, the time model and every
 output file: [experiments/sota/README.md](experiments/sota/README.md).
 
 ### The learner (`algs/ges_prior`)
