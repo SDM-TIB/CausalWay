@@ -338,3 +338,29 @@ def test_entity_check_is_a_no_op_on_a_single_class():
     owner = {c: "E" for c in df.columns}
     assert np.array_equal(discover_structure(df, algorithm="GES"),
                           discover_structure(df, algorithm="GES", entity_ids=ids, owner_of=owner))
+
+
+def test_gaussian_score_gets_numbers_not_strings():
+    """``base_score="bic-g"`` must see numeric columns: cast to str, pgmpy's formula fit raises
+    ("endog ... non-numeric") and GES-Prior could not run on any continuous data."""
+    import numpy as np
+    import pandas as pd
+    from algs.ges_prior.learn_bn import discover_structure
+
+    rng = np.random.default_rng(0)
+    a = rng.normal(size=600)
+    b = 2.0 * a + rng.normal(scale=0.5, size=600)
+    c = -1.5 * b + rng.normal(scale=0.5, size=600)
+    df = pd.DataFrame({"A": a, "B": b, "C": c})
+    adj = discover_structure(df, algorithm="GES", base_score="bic-g")
+    skeleton = (np.asarray(adj) + np.asarray(adj).T) > 0
+    assert skeleton[0, 1] and skeleton[1, 2] and not skeleton[0, 2]      # the chain A - B - C
+
+
+def test_hill_climbing_start_is_not_configurable():
+    """GES-Prior's hill climbing always starts from a consistent extension of the CPDAG; there is
+    no switch, so Studio, the runners and the experiments all run the same method."""
+    import inspect
+    from algs.ges_prior.ges_prior import run_ges_prior
+    for fn in (discover_structure, run_ges_prior):
+        assert "hc_start" not in inspect.signature(fn).parameters

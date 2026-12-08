@@ -51,15 +51,13 @@ def run_ges_prior(data: pd.DataFrame, use_cache: bool = True,
     expert_knowledge=None,
     B: Optional[np.ndarray] = None,
     legacy_ges: bool = False,
-    hc_start: str = "prior",
 ):
     """Run GES (Phase I) and turn its CPDAG into the result ``orient_strategy`` asks for.
 
     ``B`` is the direction prior ``P(i -> j)`` read by strategies 1 and 3; when
     omitted it is taken from ``scoring_method_ii.B`` if that exists and is
     neutral (0.5) otherwise. ``legacy_ges`` reproduces the pre-fix search and is
-    for the correctness experiment only. ``hc_start`` chooses the DAG strategy 2
-    starts hill climbing from (see the comment there).
+    for the correctness experiment only.
     """
     if orient_strategy == -1:
         varnames = data.columns.tolist()
@@ -97,27 +95,16 @@ def run_ges_prior(data: pd.DataFrame, use_cache: bool = True,
     elif orient_strategy == 2:  # hill climbing under score II from an extension
         varnames = data.columns.tolist()
 
-        # Where hill climbing starts decides where it ends: it is greedy, and a
-        # move that leaves the equivalence class costs BIC that a bounded prior
-        # term often cannot pay back. Two starts:
+        # Hill climbing starts from a consistent extension of the CPDAG (Dor &
+        # Tarsi), the textbook choice: every member of the class has the same
+        # BIC, so the start carries no preference of its own and the direction
+        # prior acts only through score II.
         #
-        #   "prior"      the member of the class the direction prior prefers
-        #                (``orient_by_B``). Inside a class every member has the
-        #                same BIC, so this is the best-scoring member under
-        #                BIC+M+B that greedy orientation finds, and hill
-        #                climbing only has to decide what lies outside the class.
-        #   "extension"  an arbitrary consistent extension (Dor & Tarsi). Kept
-        #                because it is the textbook choice and the experiment
-        #                compares the two.
-        #
-        # Either way the start must be a DAG the search is allowed to be in:
-        # hill climbing refuses to *add* a forbidden edge but would keep one it
-        # was handed, so with a constraint the constraint orients first.
-        if hc_start not in ("prior", "extension"):
-            raise ValueError(f"hc_start must be 'prior' or 'extension', got {hc_start!r}")
-        if hc_start == "prior":
-            start = orient_by_B(cpdag, B, allowed=allowed)
-        elif allowed is None:
+        # The start must be a DAG the search is allowed to be in: hill climbing
+        # refuses to *add* a forbidden edge but would keep one it was handed, so
+        # with a constraint the constraint orients first (a neutral B of 0.5
+        # leaves every other choice to the tie rule).
+        if allowed is None:
             start = _to_dag(cpdag)
         else:
             start = orient_by_B(cpdag, np.full(cpdag.shape, 0.5), allowed=allowed)

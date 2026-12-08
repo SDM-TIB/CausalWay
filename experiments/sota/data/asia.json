@@ -1,0 +1,2668 @@
+{
+ "dataset": "asia",
+ "kg": "wikidata",
+ "domain": "Differential diagnosis of respiratory diseases",
+ "qid": {
+  "asia": "Q48",
+  "tub": "Q12204",
+  "smoke": "Q7212330",
+  "lung": "Q47912",
+  "bronc": "Q173022",
+  "either": "Q13046587",
+  "xray": "Q1283318",
+  "dysp": "Q188008"
+ },
+ "var2label": {
+  "tub": "Tuberculosis",
+  "xray": "chest radiograph",
+  "either": "pulmonary tuberculosis",
+  "bronc": "bronchitis",
+  "dysp": "dyspnea",
+  "lung": "lung cancer",
+  "asia": "Asia",
+  "smoke": "tobacco smoking"
+ },
+ "neighbor": {
+  "Tuberculosis": [
+   [
+    "Tuberculosis",
+    "has description",
+    "infectious disease caused by the bacterium Mycobacterium tuberculosis"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "Tuberculosis"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "TB"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "tuberculosis"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "phthisis"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "phtisis"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "consumption"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "hydrothorax"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "phthisis pulmonalis"
+   ],
+   [
+    "Tuberculosis",
+    "has alias",
+    "In the clinic. Tuberculosis"
+   ],
+   [
+    "tuberculosis",
+    "page banner",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Infectious%20diseases%20Vaccine.jpg"
+   ],
+   [
+    "tuberculosis",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_399"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "fatigue"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "hemoptysis"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.00078"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "sputum culture"
+   ],
+   [
+    "tuberculosis",
+    "has effect",
+    "Pott disease"
+   ],
+   [
+    "tuberculosis",
+    "possible treatment",
+    "antituberculous drug"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "chest CT"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "chest radiograph"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "chills"
+   ],
+   [
+    "tuberculosis",
+    "has effect",
+    "pulmonary toxicity"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "chest photofluorography"
+   ],
+   [
+    "tuberculosis",
+    "described by source",
+    "Great Soviet Encyclopedia (1926–1947)"
+   ],
+   [
+    "tuberculosis",
+    "health specialty",
+    "infectious diseases"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "ethionamide"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "DCUN1D5"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "lung biopsy"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "QuantiFERON"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.0000043"
+   ],
+   [
+    "tuberculosis",
+    "subclass of",
+    "primary bacterial infectious disease"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "Ziehl-Neelsen stain"
+   ],
+   [
+    "tuberculosis",
+    "exact match",
+    "http://identifiers.org/doid/DOID:399"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "C2CD2"
+   ],
+   [
+    "tuberculosis",
+    "number of deaths",
+    "1700000"
+   ],
+   [
+    "tuberculosis",
+    "subclass of",
+    "infectious disease"
+   ],
+   [
+    "tuberculosis",
+    "hashtag",
+    "Tuberculosis"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "viomycin"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "Tuberculosis radiology"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.0001"
+   ],
+   [
+    "tuberculosis",
+    "maximal incubation period in humans",
+    "8"
+   ],
+   [
+    "tuberculosis",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "DSCAM"
+   ],
+   [
+    "tuberculosis",
+    "subclass of",
+    "emerging communicable disease"
+   ],
+   [
+    "tuberculosis",
+    "disease transmission process",
+    "airborne transmission"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "GeneXpert MTB/RIF"
+   ],
+   [
+    "tuberculosis",
+    "instance of",
+    "disease"
+   ],
+   [
+    "tuberculosis",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.000028"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "TB-LAM in the Diagnosis of TB"
+   ],
+   [
+    "tuberculosis",
+    "NCI Thesaurus ID",
+    "C3423"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.00044"
+   ],
+   [
+    "tuberculosis",
+    "health specialty",
+    "phthisiology"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "cough"
+   ],
+   [
+    "tuberculosis",
+    "instance of",
+    "notifiable disease"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "isoniazid"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "NAA60"
+   ],
+   [
+    "tuberculosis",
+    "said to be the same as",
+    "consumption"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "pyrazinamide"
+   ],
+   [
+    "tuberculosis",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "tuberculosis",
+    "subclass of",
+    "mycobacterium infectious disease"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "weight loss"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "4-aminosalicylic acid"
+   ],
+   [
+    "tuberculosis",
+    "published in",
+    "Annals of Internal Medicine"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.0000012"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "Mantoux test"
+   ],
+   [
+    "tuberculosis",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "DYNC2H1"
+   ],
+   [
+    "tuberculosis",
+    "described by source",
+    "Encyclopædia Britannica 11th edition"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "ZFPM2"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "cycloserine"
+   ],
+   [
+    "tuberculosis",
+    "different from",
+    "mycobacterium infectious disease"
+   ],
+   [
+    "tuberculosis",
+    "described by source",
+    "New International Encyclopedia"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "SPON1"
+   ],
+   [
+    "tuberculosis",
+    "relates to sustainable development goal, target or indicator",
+    "Target 3.3 of the Sustainable Development Goals"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "night sweats"
+   ],
+   [
+    "tuberculosis",
+    "studied by",
+    "phthisiology"
+   ],
+   [
+    "tuberculosis",
+    "number of cases",
+    "10400000"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "fever"
+   ],
+   [
+    "tuberculosis",
+    "described by source",
+    "Small Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "tuberculosis",
+    "prevalence",
+    "0.000029"
+   ],
+   [
+    "tuberculosis",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "tuberculosis",
+    "minimal incubation period in humans",
+    "3"
+   ],
+   [
+    "tuberculosis",
+    "topic has template",
+    "Template:Tuberculosis"
+   ],
+   [
+    "tuberculosis",
+    "disease burden",
+    "43650273"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "VWA8"
+   ],
+   [
+    "tuberculosis",
+    "described by source",
+    "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+   ],
+   [
+    "tuberculosis",
+    "Commons category",
+    "Tuberculosis"
+   ],
+   [
+    "tuberculosis",
+    "health specialty",
+    "pulmonology"
+   ],
+   [
+    "tuberculosis",
+    "topic's main category",
+    "Category:Tuberculosis"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "rifampicin"
+   ],
+   [
+    "tuberculosis",
+    "on focus list of Wikimedia project",
+    "Wikipedia:List of articles all languages should have"
+   ],
+   [
+    "tuberculosis",
+    "medical examination",
+    "T-SPOT.TB"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "capreomycin"
+   ],
+   [
+    "tuberculosis",
+    "ICPC 2 ID",
+    "A70"
+   ],
+   [
+    "tuberculosis",
+    "symptoms and signs",
+    "chest pain"
+   ],
+   [
+    "tuberculosis",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Tuberculosis-x-ray-1.jpg"
+   ],
+   [
+    "tuberculosis",
+    "drug or therapy used for treatment",
+    "ethambutol"
+   ],
+   [
+    "tuberculosis",
+    "subclass of",
+    "endemic disease"
+   ],
+   [
+    "tuberculosis",
+    "genetic association",
+    "IL2RB"
+   ],
+   [
+    "tuberculosis",
+    "has cause",
+    "Mycobacterium tuberculosis"
+   ],
+   [
+    "Tuberculosis",
+    "pathogen transmission process",
+    "airborne transmission"
+   ],
+   [
+    "Tuberculosis",
+    "Patientplus ID",
+    "tuberculosis-pro"
+   ],
+   [
+    "Tuberculosis",
+    "health specialty",
+    "infectious disease"
+   ],
+   [
+    "Tuberculosis",
+    "number of cases",
+    "+240"
+   ],
+   [
+    "Tuberculosis",
+    "number of cases",
+    "+520"
+   ],
+   [
+    "Tuberculosis",
+    "number of cases",
+    "+3500"
+   ],
+   [
+    "Tuberculosis",
+    "number of cases",
+    "+12000"
+   ],
+   [
+    "Tuberculosis",
+    "number of cases",
+    "+330729"
+   ],
+   [
+    "Tuberculosis",
+    "number of cases",
+    "+10400000"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.00044"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.0000043"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.00078"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.0001"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.0000012"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.000029"
+   ],
+   [
+    "Tuberculosis",
+    "prevalence",
+    "+0.000028"
+   ],
+   [
+    "Tuberculosis",
+    "disease burden",
+    "+34200000"
+   ],
+   [
+    "Tuberculosis",
+    "disease burden",
+    "+43650273"
+   ],
+   [
+    "Tuberculosis",
+    "minimal incubation period in humans",
+    "+3"
+   ],
+   [
+    "Tuberculosis",
+    "maximal incubation period in humans",
+    "+8"
+   ],
+   [
+    "Tuberculosis",
+    "number of deaths",
+    "+1700000"
+   ],
+   [
+    "Tuberculosis",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles"
+   ],
+   [
+    "Tuberculosis",
+    "topic's main template",
+    "Template:Tuberculosis"
+   ],
+   [
+    "Tuberculosis",
+    "CNA topic ID",
+    "tuberculosis"
+   ],
+   [
+    "Tuberculosis",
+    "Armeniapedia ID",
+    "7729"
+   ],
+   [
+    "Tuberculosis",
+    "Encyclopedia of China Online Database ID (Second Edition)",
+    "211867"
+   ]
+  ],
+  "chest radiograph": [
+   [
+    "chest radiograph",
+    "has description",
+    "Projection X-ray of the chest"
+   ],
+   [
+    "chest radiograph",
+    "has alias",
+    "chest radiograph"
+   ],
+   [
+    "chest radiograph",
+    "ICD-9-CM",
+    "87.3"
+   ],
+   [
+    "chest radiograph",
+    "ICD-9-CM",
+    "87.4"
+   ],
+   [
+    "chest radiograph",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Chest%20Xray%20PA%203-8-2010.png"
+   ],
+   [
+    "chest radiograph",
+    "subclass of",
+    "roentgenology"
+   ],
+   [
+    "chest radiograph",
+    "Commons category",
+    "X-rays of the chest"
+   ],
+   [
+    "chest radiograph",
+    "instance of",
+    "medical diagnosis"
+   ]
+  ],
+  "pulmonary tuberculosis": [
+   [
+    "pulmonary tuberculosis",
+    "has description",
+    "human disease"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "has alias",
+    "pulmonary tuberculosis"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "has alias",
+    "Pulmonary TB"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "has alias",
+    "Lung TB"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "has alias",
+    "Lung Tuberculosis"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "levofloxacin hemihydrate"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "anatomical location",
+    "human lung"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.90"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "ethambutol"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "Commons category",
+    "Lung tuberculosis"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.86"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.92"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.85"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "rifapentine"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "anatomical location",
+    "lung"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "isoniazid"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_2957"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "NCI Thesaurus ID",
+    "C26899"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.9"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "rifabutin"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "subclass of",
+    "tuberculosis"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.16"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "instance of",
+    "infectious disease"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "subclass of",
+    "lung disease"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.81"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.84"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.96"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "linezolid"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "bedaquiline"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "DL-ofloxacin"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "symptoms and signs",
+    "pleural effusion"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "rifampicin"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "health specialty",
+    "infectious diseases"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "drug or therapy used for treatment",
+    "levofloxacin"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "exact match",
+    "http://identifiers.org/doid/DOID:2957"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "ICD-9-CM",
+    "011.80"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Tuberculosis-x-ray-1.jpg"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "instance of",
+    "disease"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "health specialty",
+    "infectious disease"
+   ],
+   [
+    "pulmonary tuberculosis",
+    "Encyclopedia of China Online Database ID (Second Edition)",
+    "201904"
+   ]
+  ],
+  "bronchitis": [
+   [
+    "bronchitis",
+    "has description",
+    "type of lower respiratory disease"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "chest cold"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "acute bronchitis and bronchiolitis"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "acute bronchitis"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "recurrent wheezy bronchitis"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "CI"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "chest infection"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "chronic bronchitis"
+   ],
+   [
+    "bronchitis",
+    "has alias",
+    "bronchitis"
+   ],
+   [
+    "bronchitis",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_6132"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "josamycin"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "cefdinir"
+   ],
+   [
+    "bronchitis",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "bronchitis",
+    "on focus list of Wikimedia project",
+    "WikiProject COVID-19"
+   ],
+   [
+    "bronchitis",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "bronchitis",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Respiratory%20system%20-%20Chronic%20bronchitis%20--%20Smart-Servier.png"
+   ],
+   [
+    "bronchitis",
+    "Commons category",
+    "Bronchitis"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "sparfloxacin"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "cefpodoxime"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "erdosteine"
+   ],
+   [
+    "bronchitis",
+    "subclass of",
+    "chronic obstructive pulmonary disease"
+   ],
+   [
+    "bronchitis",
+    "exact match",
+    "http://identifiers.org/doid/DOID:6132"
+   ],
+   [
+    "bronchitis",
+    "subclass of",
+    "bronchospasm"
+   ],
+   [
+    "bronchitis",
+    "described by source",
+    "Encyclopædia Britannica 11th edition"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "dicloxacillin sodium"
+   ],
+   [
+    "bronchitis",
+    "ICD-9-CM",
+    "490"
+   ],
+   [
+    "bronchitis",
+    "health specialty",
+    "pulmonology"
+   ],
+   [
+    "bronchitis",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "azithromycin"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "dyphylline"
+   ],
+   [
+    "bronchitis",
+    "exact match",
+    "http://purl.obolibrary.org/obo/SYMP_0000324"
+   ],
+   [
+    "bronchitis",
+    "ICD-9-CM",
+    "466.0"
+   ],
+   [
+    "bronchitis",
+    "instance of",
+    "symptom or sign"
+   ],
+   [
+    "bronchitis",
+    "ICPC 2 ID",
+    "R78"
+   ],
+   [
+    "bronchitis",
+    "ICD-9-CM",
+    "491.9"
+   ],
+   [
+    "bronchitis",
+    "NCI Thesaurus ID",
+    "C2911"
+   ],
+   [
+    "bronchitis",
+    "subclass of",
+    "respiratory signs and symptoms"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "methacycline"
+   ],
+   [
+    "bronchitis",
+    "topic's main category",
+    "Q63807836"
+   ],
+   [
+    "bronchitis",
+    "ICD-9-CM",
+    "491"
+   ],
+   [
+    "bronchitis",
+    "ICD-9-CM",
+    "491.8"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "cefixime"
+   ],
+   [
+    "bronchitis",
+    "different from",
+    "bronchiolitis"
+   ],
+   [
+    "bronchitis",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "bronchitis",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Acute-bronchitis.jpg"
+   ],
+   [
+    "bronchitis",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "bronchitis",
+    "drug or therapy used for treatment",
+    "acefylline"
+   ],
+   [
+    "bronchitis",
+    "described by source",
+    "Small Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "bronchitis",
+    "instance of",
+    "disease"
+   ],
+   [
+    "bronchitis",
+    "NCI Thesaurus ID",
+    "C26932"
+   ],
+   [
+    "bronchitis",
+    "NCI Thesaurus ID",
+    "C26722"
+   ]
+  ],
+  "dyspnea": [
+   [
+    "dyspnea",
+    "has description",
+    "feelings associated with impaired breathing"
+   ],
+   [
+    "dyspnea",
+    "has alias",
+    "Dyspnea"
+   ],
+   [
+    "dyspnea",
+    "has alias",
+    "dyspnoea"
+   ],
+   [
+    "dyspnea",
+    "has alias",
+    "dyspnea"
+   ],
+   [
+    "dyspnea",
+    "has alias",
+    "breathlessness"
+   ],
+   [
+    "dyspnea",
+    "has alias",
+    "shortness of breath"
+   ],
+   [
+    "dyspnea",
+    "Commons category",
+    "Dyspnea"
+   ],
+   [
+    "dyspnea",
+    "subclass of",
+    "abnormal breathing"
+   ],
+   [
+    "dyspnea",
+    "described by source",
+    "New Encyclopedic Dictionary"
+   ],
+   [
+    "dyspnea",
+    "ICPC 2 ID",
+    "R02"
+   ],
+   [
+    "dyspnea",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 6"
+   ],
+   [
+    "dyspnea",
+    "instance of",
+    "symptom"
+   ],
+   [
+    "dyspnea",
+    "part of",
+    "respiratory signs and symptoms"
+   ],
+   [
+    "dyspnea",
+    "NCI Thesaurus ID",
+    "C2998"
+   ],
+   [
+    "dyspnea",
+    "on focus list of Wikimedia project",
+    "WikiProject COVID-19"
+   ],
+   [
+    "dyspnea",
+    "described by source",
+    "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+   ],
+   [
+    "dyspnea",
+    "drug or therapy used for treatment",
+    "morphine"
+   ],
+   [
+    "dyspnea",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/SymptomsFeverCoughSOB%20%28cropped%29.jpg"
+   ],
+   [
+    "dyspnea",
+    "health specialty",
+    "pulmonology"
+   ],
+   [
+    "dyspnea",
+    "different from",
+    "Q28523851"
+   ],
+   [
+    "dyspnea",
+    "exact match",
+    "http://purl.obolibrary.org/obo/SYMP_0019153"
+   ],
+   [
+    "dyspnea",
+    "ICD-9-CM",
+    "786.09"
+   ],
+   [
+    "dyspnea",
+    "exact match",
+    "http://purl.obolibrary.org/obo/HP_0002094"
+   ],
+   [
+    "dyspnea",
+    "instance of",
+    "symptom or sign"
+   ],
+   [
+    "dyspnea",
+    "instance of",
+    "clinical sign"
+   ],
+   [
+    "dyspnea",
+    "Patientplus ID",
+    "breathlessness"
+   ],
+   [
+    "dyspnea",
+    "described by source",
+    "Armenian Soviet Encyclopedia"
+   ],
+   [
+    "dyspnea",
+    "Encyclopedia of China Online Database ID (Second Edition)",
+    "208272"
+   ]
+  ],
+  "lung cancer": [
+   [
+    "lung cancer",
+    "has description",
+    "cancer in the lung"
+   ],
+   [
+    "lung cancer",
+    "has alias",
+    "malignant lung tumor"
+   ],
+   [
+    "lung cancer",
+    "has alias",
+    "malignant neoplasm of lung"
+   ],
+   [
+    "lung cancer",
+    "has alias",
+    "lung cancer"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "EGFR"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "TGM5"
+   ],
+   [
+    "lung cancer",
+    "subclass of",
+    "lung disease"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "MTMR3"
+   ],
+   [
+    "lung cancer",
+    "studied by",
+    "pulmonology"
+   ],
+   [
+    "lung cancer",
+    "Commons category",
+    "Cancers of bronchus and lung"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "GPC5"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "TERT"
+   ],
+   [
+    "lung cancer",
+    "health specialty",
+    "oncology"
+   ],
+   [
+    "lung cancer",
+    "subclass of",
+    "respiratory system cancer"
+   ],
+   [
+    "lung cancer",
+    "health specialty",
+    "pulmonology"
+   ],
+   [
+    "lung cancer",
+    "ICPC 2 ID",
+    "R84"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "CLPTM1L"
+   ],
+   [
+    "lung cancer",
+    "Wikimedia import URL",
+    "https://en.wikipedia.org/wiki/Lung_cancer"
+   ],
+   [
+    "lung cancer",
+    "has cause",
+    "radon"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "chest pain"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "CHEK2"
+   ],
+   [
+    "lung cancer",
+    "medical examination",
+    "bronchoscopy"
+   ],
+   [
+    "lung cancer",
+    "ICD-9-CM",
+    "162.4"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "PHACTR2"
+   ],
+   [
+    "lung cancer",
+    "exact match",
+    "http://purl.obolibrary.org/obo/DOID_1324"
+   ],
+   [
+    "lung cancer",
+    "has cause",
+    "smoking"
+   ],
+   [
+    "lung cancer",
+    "has cause",
+    "tobacco smoking"
+   ],
+   [
+    "lung cancer",
+    "anatomical location",
+    "human lung"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "wheeze"
+   ],
+   [
+    "lung cancer",
+    "has effect",
+    "death"
+   ],
+   [
+    "lung cancer",
+    "ICD-9-CM",
+    "162.8"
+   ],
+   [
+    "lung cancer",
+    "medical examination",
+    "computed tomography"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "VTI1A"
+   ],
+   [
+    "lung cancer",
+    "on focus list of Wikimedia project",
+    "WikiProject Medicine"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "cough"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "IL1RAP"
+   ],
+   [
+    "lung cancer",
+    "subclass of",
+    "lung neoplasm"
+   ],
+   [
+    "lung cancer",
+    "ICD-9-CM",
+    "162.5"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "hemoptysis"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "RAD52"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "fatigue"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "dyspnea"
+   ],
+   [
+    "lung cancer",
+    "topic's main category",
+    "Category:Lung cancer"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "TP63"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "weight loss"
+   ],
+   [
+    "lung cancer",
+    "symptoms and signs",
+    "anorexia"
+   ],
+   [
+    "lung cancer",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Pathology%20of%20the%20lung%20%28cancer%29.jpg"
+   ],
+   [
+    "lung cancer",
+    "instance of",
+    "class of disease"
+   ],
+   [
+    "lung cancer",
+    "subclass of",
+    "disease"
+   ],
+   [
+    "lung cancer",
+    "medical examination",
+    "biopsy"
+   ],
+   [
+    "lung cancer",
+    "medical examination",
+    "radiography"
+   ],
+   [
+    "lung cancer",
+    "has cause",
+    "passive smoking"
+   ],
+   [
+    "lung cancer",
+    "has cause",
+    "air pollution"
+   ],
+   [
+    "lung cancer",
+    "has cause",
+    "asbestosis"
+   ],
+   [
+    "lung cancer",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "lung cancer",
+    "ICD-9-CM",
+    "162.3"
+   ],
+   [
+    "lung cancer",
+    "exact match",
+    "http://identifiers.org/doid/DOID:1324"
+   ],
+   [
+    "lung cancer",
+    "risk factor",
+    "smoking"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "BPTF"
+   ],
+   [
+    "lung cancer",
+    "genetic association",
+    "LRFN2"
+   ],
+   [
+    "lung cancer",
+    "instance of",
+    "rare disease"
+   ],
+   [
+    "lung cancer",
+    "Patientplus ID",
+    "lung-cancer-pro"
+   ],
+   [
+    "lung cancer",
+    "medical examinations",
+    "radiography"
+   ],
+   [
+    "lung cancer",
+    "medical examinations",
+    "computed tomography"
+   ],
+   [
+    "lung cancer",
+    "medical examinations",
+    "bronchoscopy"
+   ],
+   [
+    "lung cancer",
+    "medical examinations",
+    "biopsy"
+   ]
+  ],
+  "Asia": [
+   [
+    "Asia",
+    "has description",
+    "continent"
+   ],
+   [
+    "Asia",
+    "has alias",
+    "Asian continent"
+   ],
+   [
+    "Asia",
+    "has alias",
+    "Asia"
+   ],
+   [
+    "Asia",
+    "locator map image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Asia%20%28orthographic%20projection%29.svg"
+   ],
+   [
+    "Asia",
+    "part of",
+    "Afro-Asia"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "North Asia"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Ta-%E0%AE%86%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AE%BE.ogg"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "Asiatique"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "Asian"
+   ],
+   [
+    "Asia",
+    "instance of",
+    "continent"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiatico"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiática"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/%D8%A2%D8%B3%DB%8C%D8%A7.ogg"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Taiwan time"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "UTC+06:00"
+   ],
+   [
+    "Asia",
+    "topic's main Wikimedia portal",
+    "Portal:Asia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "The Nuttall Encyclopædia"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiatiche"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "Aziaat"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "Southeast Asia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Time in Malaysia"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/La-cls-Asia.ogg"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "Middle East"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiáticos"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Indonesia Western Standard Time"
+   ],
+   [
+    "Asia",
+    "coordinates of easternmost point",
+    "Point(-169.65 66.08)"
+   ],
+   [
+    "Asia",
+    "instance of",
+    "region"
+   ],
+   [
+    "Asia",
+    "part of",
+    "Earth"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiatici"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Indian Standard Time"
+   ],
+   [
+    "Asia",
+    "instance of",
+    "part of the world"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "Aziano"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Azerbaijan Time"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Yekaterinburg Time"
+   ],
+   [
+    "Asia",
+    "lowest point",
+    "Dead Sea"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Philippine Standard Time"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "азиаты"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Great dictionary of geographical names"
+   ],
+   [
+    "Asia",
+    "area",
+    "44614500"
+   ],
+   [
+    "Asia",
+    "part of",
+    "Eurasia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Pakistan Standard Time"
+   ],
+   [
+    "Asia",
+    "coordinate location",
+    "Point(108.0 35.0)"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Encyclopædia Britannica 11th edition"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Bangladesh Standard Time"
+   ],
+   [
+    "Asia",
+    "category for maps or plans",
+    "Category:Maps of Asia"
+   ],
+   [
+    "Asia",
+    "topic has template",
+    "Template:Asia topic"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiátiques"
+   ],
+   [
+    "Asia",
+    "coordinates of westernmost point",
+    "Point(25.665472222 40.125)"
+   ],
+   [
+    "Asia",
+    "permanent duplicated item",
+    "Q22828169"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Ka-azia.ogg"
+   ],
+   [
+    "Asia",
+    "page banner",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Everest%20Panorama%20banner.jpg"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Armenia Time"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Pa-%E0%A8%8F%E0%A8%B8%E0%A8%BC%E0%A9%80%E0%A8%86.ogg"
+   ],
+   [
+    "Asia",
+    "category for people who died here",
+    "Category:Deaths in Asia"
+   ],
+   [
+    "Asia",
+    "demographics of topic",
+    "demographics of Asia"
+   ],
+   [
+    "Asia",
+    "highest point",
+    "Mount Everest"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "time in China"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Hong Kong Time"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Small Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "ázsiai"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Irkutsk Time"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Nepal Standard Time"
+   ],
+   [
+    "Asia",
+    "economy of topic",
+    "economy of Asia"
+   ],
+   [
+    "Asia",
+    "Stack Exchange tag",
+    "https://opendata.stackexchange.com/tags/asia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "The New Student's Reference Work"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "South Asia"
+   ],
+   [
+    "Asia",
+    "geoshape",
+    "http://commons.wikimedia.org/data/main/Data:Asia+Flickr.map"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Krasnoyarsk Time"
+   ],
+   [
+    "Asia",
+    "part of",
+    "Afro-Eurasia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "The Catholic Encyclopedia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Asia/Thimphu"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "آسيوي"
+   ],
+   [
+    "Asia",
+    "population",
+    "4977954915"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Eastern European Time"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Jewish Encyclopedia of Brockhaus and Efron"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Israel Standard Time"
+   ],
+   [
+    "Asia",
+    "studied by",
+    "oriental studies"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Iran Standard Time Zone"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Sri Lanka Standard Time"
+   ],
+   [
+    "Asia",
+    "different from",
+    "Azja"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "Áiseach"
+   ],
+   [
+    "Asia",
+    "detail map",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Asia%2C%20administrative%20divisions%20-%20de%20-%20colored.svg"
+   ],
+   [
+    "Asia",
+    "exact match",
+    "http://cv.iptc.org/newscodes/worldregion/r142"
+   ],
+   [
+    "Asia",
+    "depicted by",
+    "Base of Tiberio (from Pozzuoli)"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Yakutsk Time"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiatica"
+   ],
+   [
+    "Asia",
+    "category for people born here",
+    "Category:Births in Asia"
+   ],
+   [
+    "Asia",
+    "geography of topic",
+    "geography of Asia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Korea Standard Time"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Indonesia Central Standard Time"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "West Asia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Vladivostok Time"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Great Soviet Encyclopedia (1926–1947)"
+   ],
+   [
+    "Asia",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Asia%20satellite%20orthographic.jpg"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "Central Asia"
+   ],
+   [
+    "Asia",
+    "has boundary",
+    "Europe and Asia boundaries"
+   ],
+   [
+    "Asia",
+    "Commons category",
+    "Asia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Brockhaus and Efron Encyclopedic Dictionary"
+   ],
+   [
+    "Asia",
+    "history of topic",
+    "history of Asia"
+   ],
+   [
+    "Asia",
+    "top-level Internet domain",
+    ".asia"
+   ],
+   [
+    "Asia",
+    "named after",
+    "Asia"
+   ],
+   [
+    "Asia",
+    "category for people buried here",
+    "Category:Burials in Asia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Pauly–Wissowa"
+   ],
+   [
+    "Asia",
+    "shares border with",
+    "Africa"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Armenian Soviet Encyclopedia, vol. 1"
+   ],
+   [
+    "Asia",
+    "Wikimedia outline",
+    "outline of Asia"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiáticu"
+   ],
+   [
+    "Asia",
+    "located in/on physical feature",
+    "Eastern Hemisphere"
+   ],
+   [
+    "Asia",
+    "maintained by WikiProject",
+    "WikiProject Asia"
+   ],
+   [
+    "Asia",
+    "has boundary",
+    "boundary between Africa and Asia"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Pl-Asia.ogg"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Magadan Time"
+   ],
+   [
+    "Asia",
+    "topic's main category",
+    "Category:Asia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Japan Standard Time"
+   ],
+   [
+    "Asia",
+    "part of",
+    "Ostfeste"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Singapore Standard Time"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "asiatisch"
+   ],
+   [
+    "Asia",
+    "pronunciation audio",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Jer-%C3%82sie.ogg"
+   ],
+   [
+    "Asia",
+    "coordinates of southernmost point",
+    "Point(122.87475 -11.007561111)"
+   ],
+   [
+    "Asia",
+    "coordinates of northernmost point",
+    "Point(59.239444444 81.843055555)"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Sytin Military Encyclopedia"
+   ],
+   [
+    "Asia",
+    "studied by",
+    "Asian studies"
+   ],
+   [
+    "Asia",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles/Level/4"
+   ],
+   [
+    "Asia",
+    "Commons gallery",
+    "Asia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Bible Encyclopedia of Archimandrite Nicephorus"
+   ],
+   [
+    "Asia",
+    "permanent duplicated item",
+    "Q137645156"
+   ],
+   [
+    "Asia",
+    "on focus list of Wikimedia project",
+    "Wikipedia:List of articles all languages should have"
+   ],
+   [
+    "Asia",
+    "category of associated people",
+    "Category:Asian people"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "143000000"
+   ],
+   [
+    "Asia",
+    "has part(s)",
+    "East Asia"
+   ],
+   [
+    "Asia",
+    "category for films shot at this location",
+    "Category:Films shot in Asia"
+   ],
+   [
+    "Asia",
+    "shares border with",
+    "Europe"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Kościelna encyclopedia"
+   ],
+   [
+    "Asia",
+    "demonym",
+    "एशियाई"
+   ],
+   [
+    "Asia",
+    "population",
+    "+947000000"
+   ],
+   [
+    "Asia",
+    "population",
+    "+800000000"
+   ],
+   [
+    "Asia",
+    "population",
+    "+436000000"
+   ],
+   [
+    "Asia",
+    "population",
+    "+243000000"
+   ],
+   [
+    "Asia",
+    "population",
+    "+4164252000"
+   ],
+   [
+    "Asia",
+    "category of people buried here",
+    "Category:Burials in Asia"
+   ],
+   [
+    "Asia",
+    "area",
+    "+44614500"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+143000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+144000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+151000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+159000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+166000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+175000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+178000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+185000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+202000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+209000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+210000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+217000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+231000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+240000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+241000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+244000000"
+   ],
+   [
+    "Asia",
+    "number of out-of-school children",
+    "+147000000"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "East Asia"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "Southeast Asia"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "Central Asia"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "South Asia"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "Middle East"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "State of Palestine"
+   ],
+   [
+    "Asia",
+    "has part or parts",
+    "North Asia"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Asia/Tokyo"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "Israel time zone"
+   ],
+   [
+    "Asia",
+    "located in time zone",
+    "ASEAN Common Time"
+   ],
+   [
+    "Asia",
+    "on focus list of Wikimedia project",
+    "Wikipedia:Vital articles"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Catholic Encyclopedia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Armenian Soviet Encyclopedia"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Paulys Realenzyklopädie der klassischen Altertumswissenschaft"
+   ],
+   [
+    "Asia",
+    "described by source",
+    "Church Encyclopedia"
+   ],
+   [
+    "Asia",
+    "category for maps",
+    "Category:Maps of Asia"
+   ],
+   [
+    "Asia",
+    "AIATSIS Place Thesaurus ID",
+    "24"
+   ],
+   [
+    "Asia",
+    "topic's main template",
+    "Template:Asia topic"
+   ],
+   [
+    "Asia",
+    "Great Ukrainian Encyclopedia Online ID",
+    "Азія"
+   ],
+   [
+    "Asia",
+    "Schoenberg Database of Manuscripts place ID",
+    "2398"
+   ],
+   [
+    "Asia",
+    "subclass of",
+    "Eurasia"
+   ]
+  ],
+  "tobacco smoking": [
+   [
+    "tobacco smoking",
+    "has description",
+    "practice of burning tobacco and inhaling the resulting smoke"
+   ],
+   [
+    "tobacco smoking",
+    "has alias",
+    "tobacco smoking"
+   ],
+   [
+    "tobacco smoking",
+    "has part(s)",
+    "smoke"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "tuberculosis"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "pneumonia"
+   ],
+   [
+    "tobacco smoking",
+    "topic's main category",
+    "Category:Tobacco smoking"
+   ],
+   [
+    "tobacco smoking",
+    "subclass of",
+    "smoking"
+   ],
+   [
+    "tobacco smoking",
+    "has part(s)",
+    "tobacco"
+   ],
+   [
+    "tobacco smoking",
+    "demographics of topic",
+    "prevalence of tobacco consumption"
+   ],
+   [
+    "tobacco smoking",
+    "different from",
+    "smoking"
+   ],
+   [
+    "tobacco smoking",
+    "image",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Schaffermahlzeit%202009-09.jpg"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "Crohn's disease"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "pulmonary emphysema"
+   ],
+   [
+    "tobacco smoking",
+    "Commons category",
+    "Tobacco smoking"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "myocardial infarction"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "lung cancer"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "chronic obstructive pulmonary disease"
+   ],
+   [
+    "tobacco smoking",
+    "NCI Thesaurus ID",
+    "C17934"
+   ],
+   [
+    "tobacco smoking",
+    "has effect",
+    "tobacco use disorder"
+   ],
+   [
+    "tobacco smoking",
+    "page banner",
+    "http://commons.wikimedia.org/wiki/Special:FilePath/Cigarette%20smoke%20banner.jpg"
+   ],
+   [
+    "tobacco smoking",
+    "has part or parts",
+    "smoke"
+   ],
+   [
+    "tobacco smoking",
+    "has part or parts",
+    "Tobacco"
+   ],
+   [
+    "tobacco smoking",
+    "OpenStreetMap tag or key",
+    "Key:smoking"
+   ]
+  ]
+ }
+}

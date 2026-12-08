@@ -28,11 +28,9 @@ Arms (all with Assumption 1 pushed into the search):
                             search, Phase II hill climbing under log(B/(1-B))
                             with eps = 1e-6
     GES-M-B                 corrected search with BIC+M, orientation by B
-    GES-Prior (ext. start)  corrected search with BIC+M, hill climbing under
+    GES-Prior               corrected search with BIC+M, hill climbing under
                             BIC+M+B from an arbitrary consistent extension
-    GES-Prior               the same, hill climbing started from the member of
-                            the class the prior prefers (= "GES-M-B-HL", the
-                            default, what the UI calls GES-Prior)
+                            (= "GES-M-B-HL", what the UI calls GES-Prior)
     GES-Prior + entity      GES-Prior followed by the entity-level check
     GES + entity            GES followed by the entity-level check
     GES-Prior, no priors    the same pipeline with an empty prior: the cost of
@@ -121,7 +119,6 @@ def run_cell(seed: int) -> list:
         "GES + entity": ges_entity,
         "GES-Prior (pre-rev.)": pre_revision,
         "GES-M-B": lambda: discover_structure(df, algorithm="GES-M-B", constraint=constraint, priors=priors),
-        "GES-Prior (ext. start)": lambda: prior(priors=priors, hc_start="extension"),
         "GES-Prior": lambda: prior(priors=priors),
         "GES-Prior + entity": lambda: prior(priors=priors, entity_ids=ids, owner_of=owner_of),
         "GES-Prior, no priors": lambda: prior(),

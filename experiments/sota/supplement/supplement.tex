@@ -1,0 +1,155 @@
+%% Supplement to the CausalWay resource paper: the comparison with LLM-based causal discovery.
+%% Every table and figure is generated (see Section 1); build with
+%%   python experiments/sota/plot.py --llm glm-5.3-flash
+%%   python experiments/sota/plot.py --llm deepseek-v4.1-flash
+%%   python experiments/sota/report.py && python experiments/sota/supplement/prompts.py
+%%   cd experiments/sota/supplement && latexmk -pdf supplement.tex
+\documentclass[10pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,longtable,graphicx,listings,xcolor,amsmath}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,
+  rulecolor=\color{black!30},showstringspaces=false}
+\graphicspath{{../out/}}
+\newcommand{\sys}{\textsc{CausalWay}}
+\newcommand{\T}{\texttt}
+\title{\sys{}: supplementary material\\[2pt]\large GES-Prior against LLM-based causal discovery}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent This document belongs to the \sys{} resource paper and to its repository
+(\url{https://github.com/SDM-TIB/CausalWay}, folder \T{experiments/sota/}). The paper is
+self-contained; this document gives the protocol in full, every number behind the paper's
+figure, the statistical tests, and the request a method sends to an LLM. Nothing here is
+typed by hand: tables and figures are written by the scripts named in each caption.
+
+\section{Protocol}
+
+\paragraph{Benchmarks.} Three discrete Bayesian networks, chosen by size (8, 20 and 37
+variables) before any result was compared, each at two sample sizes with ten samples
+(asia $n{=}250/1000$, child $500/2000$, alarm $1000/4000$), and two continuous
+gene-regulatory benchmarks from BEELINE (GSD, 19 genes; HSC, 11 genes; 2{,}000 cells;
+instances 1--10): eight groups of ten runs. Every variable is linked to a Wikidata entity
+where a clear match exists (child: 5 variables unlinked, alarm: 3); unlinked variables are
+named X1, X2, \ldots{} and get no evidence. \textbf{No prompt contains a benchmark variable
+name}: an LLM can recall the published graphs of these networks from their names, so every
+LLM method sees the entity's Wikidata label and the entity's Wikidata triples, the same
+evidence for every method.
+
+\paragraph{Methods.} Data-driven: GES (\sys{}'s implementation), PC, NOTEARS, DAG-GNN.
+LLM-based: LLM-BFS, HyKG-CF, LLM-greedy, LLM-CD (ports in \T{algs/baselines/}; each module
+docstring lists every change from the original code), and GES-Prior, which runs GES and then
+hill-climbs under the prior-augmented score from a consistent extension of the CPDAG
+(\sys{}'s default).
+
+\paragraph{Tuning.} Every tuned parameter (PC $\alpha$, NOTEARS and DAG-GNN threshold,
+LLM-greedy tolerance, LLM-CD $\alpha$, GES-Prior $\lambda$) is chosen by the same nested
+cross-validation: five folds of two consecutive samples; on the eight training samples the
+value with the best mean F1 is chosen (ties: lower SHD, then the value closest to the
+default), and the two held-out samples are scored with it. GES, LLM-BFS and HyKG-CF have no
+parameter. All numbers are held-out. Table~\ref{tab:sel-glm} lists the chosen values.
+
+\paragraph{LLMs.} GLM-5.3-Flash (reasoning effort ``low''; no log-probabilities, so
+LLM-greedy uses its sampling variant) and, as a second LLM, DeepSeek-V4.1-Flash-1017
+(thinking off; LLM-greedy with the original log-probability scoring). Temperature 0 except
+where a method samples. Every answer is cached under a hash of the request and the LLM
+settings; one cached answer set per LLM, so the spread over the ten samples reflects the
+data, not the LLM's sampling.
+
+\paragraph{Time.} A run's time has two parts measured separately. \emph{Compute} $C$:
+the method's own work on one sample, one thread, cached-answer reads excluded; HyKG-CF and
+LLM-greedy include the GES run they start from. The grid ran on exclusive CPU nodes of the
+KISSKI cluster (GWDG; two 20-core Intel Xeon Gold 6148 at 2.4\,GHz per node; GLM on nodes
+gfn1009 and gfn1014, DeepSeek on gfn1010), 40 runs at a time, one per physical core.
+\emph{LLM time}: the run's requests re-sent live, byte for byte, after the grid
+(\T{replay.py}); fresh answers are recorded, never used for a graph. Requests that do not
+read each other's answers form a \emph{round} (each method's docstring argues which).
+$L_{seq}$ adds every latency (one request at a time), $L_{par}$ adds each round's slowest
+request (unbounded concurrency), $L_{cap}$ adds each round's measured wall time at eight
+concurrent requests. Rate-limit refusals are waited out; the wait is excluded from
+$L_{seq}$ and $L_{par}$ and included in $L_{cap}$. Rounds were sent in a seeded random
+order so that the API's load over the hours of a replay falls on no single method.
+
+\paragraph{What was fixed before results were seen, and what was not.} Fixed: datasets,
+sizes, seeds, the grounding, the methods and their grids, the CV protocol, the time
+definitions. Decided after the GLM results were known: (i)~the second LLM
+(added to test whether the comparison hinges on one LLM; its answers are the reference
+experiments' cached answers, and 1{,}657 of 1{,}679 comparable runs reproduce their stored
+F1 exactly; the other 22 are GES-Prior on GSD, 1--3 edges apart, mean F1 .339 vs.\ .340);
+(ii)~GES-Prior's hill-climbing start, a consistent extension of the CPDAG (the start of
+the reference experiments), which is also \sys{}'s default.
+
+\section{Results with GLM-5.3-Flash}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{glm-5.3-flash/bubble_groups.pdf}
+\caption{Time vs.\ held-out F1 per group (GLM-5.3-Flash). Marker at the median of
+$C{+}L_{par}$; bubble area: LLM requests per run. The sequential time $C{+}L_{seq}$ and the
+F1 spread are in the next table and in \T{summary.csv}. \T{plot.py}.}
+\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\input{../out/tables/full_glm-5.3-flash.tex}}
+
+\begin{table}[h]\centering\small
+\caption{GES-Prior against each method (GLM-5.3-Flash): mean paired F1 difference over the
+80 held-out runs, runs in which GES-Prior is better / equal / worse, paired Wilcoxon $p$
+and Holm-adjusted $p$ over the eight comparisons. \T{report.py}.}
+\input{../out/tables/tests_glm-5.3-flash.tex}
+\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Parameter value chosen in each of the five folds (GLM-5.3-Flash; data-driven
+methods do not depend on the LLM). \T{cv.py}.}\label{tab:sel-glm}
+\resizebox{\linewidth}{!}{\input{../out/tables/selected_glm-5.3-flash.tex}}
+\end{table}
+
+\clearpage
+\section{Results with DeepSeek-V4.1-Flash}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{deepseek-v4.1-flash/figure.pdf}
+\caption{The paper's figure with DeepSeek-V4.1-Flash as the LLM (data-driven methods as in
+the paper). \T{plot.py --llm deepseek-v4.1-flash}.}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{deepseek-v4.1-flash/bubble_groups.pdf}
+\caption{Time vs.\ held-out F1 per group (DeepSeek-V4.1-Flash).}
+\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\input{../out/tables/full_deepseek-v4.1-flash.tex}}
+
+\begin{table}[h]\centering\small
+\caption{GES-Prior against each method (DeepSeek-V4.1-Flash), as in the GLM table.}
+\input{../out/tables/tests_deepseek-v4.1-flash.tex}
+\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Parameter value chosen in each fold (DeepSeek-V4.1-Flash).}
+\resizebox{\linewidth}{!}{\input{../out/tables/selected_deepseek-v4.1-flash.tex}}
+\end{table}
+
+\clearpage
+\input{discussion.tex}
+
+\section{Cost of the \sys{} pipeline}
+On the clinic KG (9{,}854 triples, 1{,}240 rows; Apple M1 Pro, \T{experiments/run\_all.sh}):
+schema induction 0.19\,s, constraint 0.1\,ms, join 3.7\,s, discovery 0.2\,s, SCM fit
+18.0\,s; an observational query over 10 targets 0.02\,s, interventional 0.31\,s, 1{,}000
+counterfactual draws 0.17\,s. Exporting 535 triples through RML takes 14.7\,s and SHACL
+validation 1.8\,s; the ancestor query returns the transitive closure of the graph in
+2.4\,ms. On the public WHOW endpoint (97 classes) schema induction takes 0.5\,s and
+Assumption~1 forbids 87.5\% of ordered pairs.
+
+\section{Prompts}
+One request of every prompt family, as sent by a GLM run on asia-1000 (other datasets
+differ only in variables and evidence). Prompts are cut after 45 lines; accents are
+dropped and other non-ASCII runs shown as ``?'' for typesetting. The cache holds the exact
+bytes under the printed key. \T{supplement/prompts.py}.
+
+\input{../out/tables/prompts.tex}
+
+\end{document}

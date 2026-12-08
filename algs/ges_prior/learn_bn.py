@@ -327,7 +327,6 @@ def discover_structure(
     legacy_ges: bool = False,
     entity_ids: Optional[pd.DataFrame] = None,
     owner_of: Optional[dict] = None,
-    hc_start: str = "prior",
 ) -> np.ndarray:
     """Discover a structure and return its adjacency matrix.
 
@@ -347,13 +346,11 @@ def discover_structure(
     repeated rows of the join (``entity_ids`` is ``Materialization.entity_ids``,
     ``owner_of`` maps each column to the class variable that holds it). Off
     unless both are given.
-
-    ``hc_start`` is where GES-M-B-HL's hill climbing starts: ``"prior"`` (the
-    member of the equivalence class the direction prior prefers) or
-    ``"extension"`` (an arbitrary consistent extension).
     """
     columns = df.columns.tolist()
-    data = df.astype(str)
+    # Discrete scores read the columns as categories; the Gaussian score ("bic-g") needs the
+    # numbers themselves (as str, pgmpy's formula fit sees a categorical endog and raises).
+    data = df if base_score == "bic-g" else df.astype(str)
 
     allowed = getattr(constraint, "allowed", None) if constraint is not None else None
     if constraint is not None and hasattr(constraint, "to_expert_knowledge"):
@@ -406,7 +403,6 @@ def discover_structure(
             expert_knowledge=expert_knowledge,
             B=pri["B"] if pri is not None else None,
             legacy_ges=legacy_ges,
-            hc_start=hc_start,
         )
     else:
         raise ValueError(

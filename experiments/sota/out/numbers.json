@@ -1,0 +1,548 @@
+{
+ "glm-5.3-flash": {
+  "pooled": {
+   "GES-Prior": {
+    "F1": 0.694,
+    "SHD": 22.8,
+    "T_par": 23.86453310722294,
+    "T_seq": 648.2868202947035,
+    "T_cap": 163.85064005502966,
+    "C": 9.882009075862648,
+    "calls": 201.6,
+    "tokens": 408796,
+    "measured": true
+   },
+   "LLM-greedy": {
+    "F1": 0.648,
+    "SHD": 24.7,
+    "T_par": 13.062087089083327,
+    "T_seq": 80.1101211866537,
+    "T_cap": 28.22909199848303,
+    "C": 7.263841400649171,
+    "calls": 72.2,
+    "tokens": 44046,
+    "measured": true
+   },
+   "GES": {
+    "F1": 0.614,
+    "SHD": 23.6,
+    "T_par": 6.730034529181818,
+    "T_seq": 6.730034529181818,
+    "T_cap": 6.730034529181818,
+    "C": 6.730034529181818,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   },
+   "HyKG-CF": {
+    "F1": 0.536,
+    "SHD": 33.8,
+    "T_par": 13.22998044626208,
+    "T_seq": 13.22998044626208,
+    "T_cap": 13.233534332647114,
+    "C": 6.654632941945904,
+    "calls": 1.0,
+    "tokens": 5870,
+    "measured": true
+   },
+   "PC": {
+    "F1": 0.465,
+    "SHD": 28.4,
+    "T_par": 0.5882636066709043,
+    "T_seq": 0.5882636066709043,
+    "T_cap": 0.5882636066709043,
+    "C": 0.5882636066709043,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   },
+   "LLM-CD": {
+    "F1": 0.457,
+    "SHD": 23.8,
+    "T_par": 9.644881279622762,
+    "T_seq": 42.978966234267595,
+    "T_cap": 14.268165433810534,
+    "C": 0.5792047711886164,
+    "calls": 33.8,
+    "tokens": 33749,
+    "measured": true
+   },
+   "LLM-BFS": {
+    "F1": 0.304,
+    "SHD": 58.4,
+    "T_par": 54.210978699172145,
+    "T_seq": 54.210978699172145,
+    "T_cap": 54.23355174608917,
+    "C": 0.0044922760499602,
+    "calls": 16.1,
+    "tokens": 162649,
+    "measured": true
+   },
+   "DAG-GNN": {
+    "F1": 0.28,
+    "SHD": 38.1,
+    "T_par": 683.1031547679548,
+    "T_seq": 683.1031547679548,
+    "T_cap": 683.1031547679548,
+    "C": 683.1031547679548,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   },
+   "NOTEARS": {
+    "F1": 0.22,
+    "SHD": 29.7,
+    "T_par": 6.6217171293161865,
+    "T_seq": 6.6217171293161865,
+    "T_cap": 6.6217171293161865,
+    "C": 6.6217171293161865,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   }
+  },
+  "llm_requests": {
+   "GES-Prior": {
+    "calls": 201.6,
+    "rounds_median": 1.0,
+    "rounds_min": 1,
+    "rounds_max": 1
+   },
+   "HyKG-CF": {
+    "calls": 1.0,
+    "rounds_median": 1.0,
+    "rounds_min": 1,
+    "rounds_max": 1
+   },
+   "LLM-BFS": {
+    "calls": 16.1,
+    "rounds_median": 16.0,
+    "rounds_min": 6,
+    "rounds_max": 29
+   },
+   "LLM-CD": {
+    "calls": 33.8,
+    "rounds_median": 3.0,
+    "rounds_min": 1,
+    "rounds_max": 6
+   },
+   "LLM-greedy": {
+    "calls": 72.2,
+    "rounds_median": 1.0,
+    "rounds_min": 0,
+    "rounds_max": 1
+   }
+  },
+  "rank_by_pooled_F1": [
+   "GES-Prior",
+   "LLM-greedy",
+   "GES",
+   "HyKG-CF",
+   "PC",
+   "LLM-CD",
+   "LLM-BFS",
+   "DAG-GNN",
+   "NOTEARS"
+  ],
+  "groups_best": {
+   "GES-Prior": 5,
+   "LLM-greedy": 3,
+   "GES": 0,
+   "HyKG-CF": 0,
+   "PC": 0,
+   "LLM-CD": 0,
+   "LLM-BFS": 0,
+   "DAG-GNN": 0,
+   "NOTEARS": 0
+  },
+  "groups_best_or_tied": {
+   "GES-Prior": 6,
+   "LLM-greedy": 4,
+   "GES": 0,
+   "HyKG-CF": 2,
+   "PC": 1,
+   "LLM-CD": 0,
+   "LLM-BFS": 1,
+   "DAG-GNN": 0,
+   "NOTEARS": 0
+  },
+  "tests_vs_ges_prior": [
+   {
+    "method": "LLM-greedy",
+    "pairs": 80,
+    "mean_diff": 0.04538629977681099,
+    "runs_better": 46,
+    "runs_equal": 8,
+    "runs_worse": 26,
+    "p": 0.00015671101296825302,
+    "p_holm": 0.00015671101296825302
+   },
+   {
+    "method": "GES",
+    "pairs": 80,
+    "mean_diff": 0.07969580872423636,
+    "runs_better": 75,
+    "runs_equal": 4,
+    "runs_worse": 1,
+    "p": 1.2058575484481686e-13,
+    "p_holm": 3.6175726453445057e-13
+   },
+   {
+    "method": "HyKG-CF",
+    "pairs": 80,
+    "mean_diff": 0.15804227958645622,
+    "runs_better": 67,
+    "runs_equal": 0,
+    "runs_worse": 13,
+    "p": 1.751684645598445e-11,
+    "p_holm": 3.50336929119689e-11
+   },
+   {
+    "method": "PC",
+    "pairs": 80,
+    "mean_diff": 0.22864780754551547,
+    "runs_better": 75,
+    "runs_equal": 0,
+    "runs_worse": 5,
+    "p": 8.291868893567819e-14,
+    "p_holm": 3.3167475574271277e-13
+   },
+   {
+    "method": "LLM-CD",
+    "pairs": 80,
+    "mean_diff": 0.23683549153031902,
+    "runs_better": 80,
+    "runs_equal": 0,
+    "runs_worse": 0,
+    "p": 7.837765766646749e-15,
+    "p_holm": 6.225014722143573e-14
+   },
+   {
+    "method": "LLM-BFS",
+    "pairs": 80,
+    "mean_diff": 0.3897499866860381,
+    "runs_better": 74,
+    "runs_equal": 0,
+    "runs_worse": 6,
+    "p": 5.3697047395059745e-14,
+    "p_holm": 2.6848523697529873e-13
+   },
+   {
+    "method": "DAG-GNN",
+    "pairs": 80,
+    "mean_diff": 0.41323554909242616,
+    "runs_better": 80,
+    "runs_equal": 0,
+    "runs_worse": 0,
+    "p": 7.847449917393516e-15,
+    "p_holm": 6.225014722143573e-14
+   },
+   {
+    "method": "NOTEARS",
+    "pairs": 80,
+    "mean_diff": 0.47331003025979923,
+    "runs_better": 80,
+    "runs_equal": 0,
+    "runs_worse": 0,
+    "p": 7.781268402679467e-15,
+    "p_holm": 6.225014722143573e-14
+   }
+  ],
+  "replay": {
+   "requests_ok": 7640,
+   "requests_failed": 0,
+   "rounds": 517,
+   "rate_limited": 2070,
+   "rate_limit_wait_s": 8469.094041347504,
+   "latency_median_s": 1.3948804140090942,
+   "latency_p95_s": 6.168395411968229,
+   "same_answer_share": 0.3195026178010471,
+   "served_models": {
+    "glm-5.3-flash": 7640
+   },
+   "span_hours": 1.4664918033944236,
+   "start": "2026-12-06T16:20:41.553594828+01:00",
+   "end": "2026-12-06T17:48:40.924087048+01:00",
+   "hosts": [
+    "local-client"
+   ],
+   "cap": [
+    8
+   ]
+  },
+  "all_measured": true
+ },
+ "deepseek-v4.1-flash": {
+  "pooled": {
+   "GES-Prior": {
+    "F1": 0.689,
+    "SHD": 24.4,
+    "T_par": 17.762193747234225,
+    "T_seq": 234.56706569252077,
+    "T_cap": 41.859606742896325,
+    "C": 9.597169092815651,
+    "calls": 201.6,
+    "tokens": 412444,
+    "measured": true
+   },
+   "LLM-greedy": {
+    "F1": 0.663,
+    "SHD": 23.1,
+    "T_par": 8.437790281219673,
+    "T_seq": 11.61590911405265,
+    "T_cap": 8.626556699435413,
+    "C": 6.559858036916509,
+    "calls": 7.2,
+    "tokens": 4042,
+    "measured": true
+   },
+   "GES": {
+    "F1": 0.614,
+    "SHD": 23.6,
+    "T_par": 6.730034529181818,
+    "T_seq": 6.730034529181818,
+    "T_cap": 6.730034529181818,
+    "C": 6.730034529181818,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   },
+   "PC": {
+    "F1": 0.465,
+    "SHD": 28.4,
+    "T_par": 0.5882636066709043,
+    "T_seq": 0.5882636066709043,
+    "T_cap": 0.5882636066709043,
+    "C": 0.5882636066709043,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   },
+   "HyKG-CF": {
+    "F1": 0.454,
+    "SHD": 60.2,
+    "T_par": 10.241192662110327,
+    "T_seq": 10.241192662110327,
+    "T_cap": 10.24435692870957,
+    "C": 6.196683867344135,
+    "calls": 1.0,
+    "tokens": 8815,
+    "measured": true
+   },
+   "LLM-CD": {
+    "F1": 0.409,
+    "SHD": 25.1,
+    "T_par": 2.4712842757267905,
+    "T_seq": 14.173534845752588,
+    "T_cap": 3.2527375788733592,
+    "C": 0.5673113663250215,
+    "calls": 34.5,
+    "tokens": 31797,
+    "measured": true
+   },
+   "LLM-BFS": {
+    "F1": 0.352,
+    "SHD": 41.5,
+    "T_par": 37.47705172834602,
+    "T_seq": 37.47705172834602,
+    "T_cap": 37.50792981004678,
+    "C": 0.004223550950503,
+    "calls": 20.7,
+    "tokens": 294278,
+    "measured": true
+   },
+   "DAG-GNN": {
+    "F1": 0.28,
+    "SHD": 38.1,
+    "T_par": 683.1031547679548,
+    "T_seq": 683.1031547679548,
+    "T_cap": 683.1031547679548,
+    "C": 683.1031547679548,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   },
+   "NOTEARS": {
+    "F1": 0.22,
+    "SHD": 29.7,
+    "T_par": 6.6217171293161865,
+    "T_seq": 6.6217171293161865,
+    "T_cap": 6.6217171293161865,
+    "C": 6.6217171293161865,
+    "calls": 0.0,
+    "tokens": 0,
+    "measured": true
+   }
+  },
+  "llm_requests": {
+   "GES-Prior": {
+    "calls": 201.6,
+    "rounds_median": 1.0,
+    "rounds_min": 1,
+    "rounds_max": 1
+   },
+   "HyKG-CF": {
+    "calls": 1.0,
+    "rounds_median": 1.0,
+    "rounds_min": 1,
+    "rounds_max": 1
+   },
+   "LLM-BFS": {
+    "calls": 20.7,
+    "rounds_median": 20.0,
+    "rounds_min": 9,
+    "rounds_max": 38
+   },
+   "LLM-CD": {
+    "calls": 34.5,
+    "rounds_median": 3.0,
+    "rounds_min": 1,
+    "rounds_max": 5
+   },
+   "LLM-greedy": {
+    "calls": 7.2,
+    "rounds_median": 1.0,
+    "rounds_min": 0,
+    "rounds_max": 1
+   }
+  },
+  "rank_by_pooled_F1": [
+   "GES-Prior",
+   "LLM-greedy",
+   "GES",
+   "PC",
+   "HyKG-CF",
+   "LLM-CD",
+   "LLM-BFS",
+   "DAG-GNN",
+   "NOTEARS"
+  ],
+  "groups_best": {
+   "GES-Prior": 3,
+   "LLM-greedy": 4,
+   "GES": 0,
+   "PC": 0,
+   "HyKG-CF": 1,
+   "LLM-CD": 0,
+   "LLM-BFS": 0,
+   "DAG-GNN": 0,
+   "NOTEARS": 0
+  },
+  "groups_best_or_tied": {
+   "GES-Prior": 6,
+   "LLM-greedy": 5,
+   "GES": 1,
+   "PC": 0,
+   "HyKG-CF": 3,
+   "LLM-CD": 0,
+   "LLM-BFS": 1,
+   "DAG-GNN": 0,
+   "NOTEARS": 0
+  },
+  "tests_vs_ges_prior": [
+   {
+    "method": "LLM-greedy",
+    "pairs": 80,
+    "mean_diff": 0.02592131833077995,
+    "runs_better": 33,
+    "runs_equal": 24,
+    "runs_worse": 23,
+    "p": 0.02752255046803087,
+    "p_holm": 0.02752255046803087
+   },
+   {
+    "method": "GES",
+    "pairs": 80,
+    "mean_diff": 0.07482177624048861,
+    "runs_better": 63,
+    "runs_equal": 12,
+    "runs_worse": 5,
+    "p": 1.3949963336856977e-12,
+    "p_holm": 4.184989001057093e-12
+   },
+   {
+    "method": "PC",
+    "pairs": 80,
+    "mean_diff": 0.22377377506176765,
+    "runs_better": 77,
+    "runs_equal": 0,
+    "runs_worse": 3,
+    "p": 3.7608166058584956e-14,
+    "p_holm": 1.8804083029292477e-13
+   },
+   {
+    "method": "HyKG-CF",
+    "pairs": 80,
+    "mean_diff": 0.23473450955088343,
+    "runs_better": 59,
+    "runs_equal": 1,
+    "runs_worse": 20,
+    "p": 1.4318985621099766e-10,
+    "p_holm": 2.8637971242199533e-10
+   },
+   {
+    "method": "LLM-CD",
+    "pairs": 80,
+    "mean_diff": 0.27941853117084803,
+    "runs_better": 79,
+    "runs_equal": 0,
+    "runs_worse": 1,
+    "p": 8.130841562762942e-15,
+    "p_holm": 6.218426014263294e-14
+   },
+   {
+    "method": "LLM-BFS",
+    "pairs": 80,
+    "mean_diff": 0.3371576879114044,
+    "runs_better": 69,
+    "runs_equal": 1,
+    "runs_worse": 10,
+    "p": 4.553173498613641e-13,
+    "p_holm": 1.8212693994454562e-12
+   },
+   {
+    "method": "DAG-GNN",
+    "pairs": 80,
+    "mean_diff": 0.40836151660867853,
+    "runs_better": 80,
+    "runs_equal": 0,
+    "runs_worse": 0,
+    "p": 7.847449917393516e-15,
+    "p_holm": 6.218426014263294e-14
+   },
+   {
+    "method": "NOTEARS",
+    "pairs": 80,
+    "mean_diff": 0.4684359977760515,
+    "runs_better": 80,
+    "runs_equal": 0,
+    "runs_worse": 0,
+    "p": 7.773032517829117e-15,
+    "p_holm": 6.218426014263294e-14
+   }
+  ],
+  "replay": {
+   "requests_ok": 4318,
+   "requests_failed": 0,
+   "rounds": 605,
+   "rate_limited": 0,
+   "rate_limit_wait_s": 0.0,
+   "latency_median_s": 0.5581244230270386,
+   "latency_p95_s": 2.5342911481857295,
+   "same_answer_share": 0.4351551644279759,
+   "served_models": {
+    "deepseek-flash": 4318
+   },
+   "span_hours": 0.4045695641967985,
+   "start": "2026-12-06T20:28:58.231867790+01:00",
+   "end": "2026-12-06T20:53:14.682298899+01:00",
+   "hosts": [
+    "local-client"
+   ],
+   "cap": [
+    8
+   ]
+  },
+  "all_measured": true
+ }
+}

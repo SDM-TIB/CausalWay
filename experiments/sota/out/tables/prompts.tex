@@ -1,0 +1,299 @@
+\paragraph{GES-Prior: one variable pair} \texttt{prior/1c034cf016128253\ldots}
+\begin{lstlisting}
+
+<system role>
+You are an expert researcher in Causal Discovery. 
+Your task is to assess association, causation, and causal direction between two entities within a specific domain.
+You must reason step by step, distinguish correlation from causation, and quantify uncertainty.
+</system role>
+
+<domain>
+Differential diagnosis of respiratory diseases
+</domain>
+
+<entity pair>
+    <entity A>`Tuberculosis`</entity A>
+    <entity B>`dyspnea`</entity B>
+</entity pair>
+
+<knowledge>
+    <context>
+Context of entity `Tuberculosis`:
+  - has description: infectious disease caused by the bacterium Mycobacterium tuberculosis
+  - has alias: Tuberculosis, TB, tuberculosis, phthisis, phtisis, consumption, hydrothorax, phthisis pulmonalis, In the clinic. Tuberculosis
+  - page banner: http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Infectious%20diseases%20Vaccine.jpg
+  - exact match: http://purl.obolibrary.org/obo/DOID_399, http://identifiers.org/doid/DOID:399
+  - symptoms and signs: fatigue, hemoptysis, chills, cough, weight loss, night sweats, fever, chest pain
+  - prevalence: 0.00078, 0.0000043, 0.0001, 0.000028, 0.00044, 0.0000012, 0.000029, +0.00044, +0.0000043, +0.00078, +0.0001, +0.0000012, +0.000029, +0.000028
+  - medical examination: sputum culture, chest CT, chest radiograph, chest photofluorography, lung biopsy, QuantiFERON, Ziehl-Neelsen stain, Tuberculosis radiology, GeneXpert MTB/RIF, TB-LAM in the Diagnosis of TB, Mantoux test, T-SPOT.TB
+  - has effect: Pott disease, pulmonary toxicity
+  - possible treatment: antituberculous drug
+  - described by source: Great Soviet Encyclopedia (1926?1947), Brockhaus and Efron Encyclopedic Dictionary, Encyclop?dia Britannica 11th edition, New International Encyclopedia, Small Brockhaus and Efron Encyclopedic Dictionary, Meyers Konversations-Lexikon, 4th edition (1885?1890)
+  - health specialty: infectious diseases, phthisiology, pulmonology, infectious disease
+  - drug or therapy used for treatment: ethionamide, viomycin, isoniazid, pyrazinamide, 4-aminosalicylic acid, cycloserine, rifampicin, capreomycin, ethambutol
+  - genetic association: DCUN1D5, C2CD2, DSCAM, NAA60, DYNC2H1, ZFPM2, SPON1, VWA8, IL2RB
+  - subclass of: primary bacterial infectious disease, infectious disease, emerging communicable disease, mycobacterium infectious disease, disease, endemic disease
+  - number of deaths: 1700000, +1700000
+  - hashtag: Tuberculosis
+  - maximal incubation period in humans: 8, +8
+  - instance of: class of disease, disease, notifiable disease
+  - disease transmission process: airborne transmission
+  - NCI Thesaurus ID: C3423
+  - said to be the same as: consumption
+  - on focus list of Wikimedia project: WikiProject Medicine, Wikipedia:Vital articles/Level/4, Wikipedia:List of articles all languages should have, Wikipedia:Vital articles
+  - published in: Annals of Internal Medicine
+  - different from: mycobacterium infectious disease
+  - relates to sustainable development goal, target or indicator: Target 3.3 of the Sustainable Development Goals
+  - studied by: phthisiology
+[... 186 more lines, see cache/prior/ ...]
+\end{lstlisting}
+
+\paragraph{HyKG-CF: first turn} \texttt{chat/1be10ac3e1dd5e7b\ldots}
+\begin{lstlisting}
+[user]
+<role>
+Act as an expert in the domain of "Differential diagnosis of respiratory diseases", focusing on identifying causal relationships between [variables]: Asia, bronchitis, chest radiograph, dyspnea, lung cancer, pulmonary tuberculosis, tobacco smoking, Tuberculosis.
+</role>
+
+<context>
+<task>
+Your task is to infer causal relationships among a given set of [variables] based on scientific evidence -not speculation.
+The meaning of [variables] is described in the <domain_knowledge> that describes the human-understandable meaning of [variables].
+</task>
+<domain_knowledge>
+Asia: Context of entity `Asia`:
+  - has description: continent
+  - has alias: Asian continent, Asia
+  - locator map image: http://commons.wikimedia.org/wiki/Special:FilePath/Asia%20%28orthographic%20projection%29.svg
+  - part of: Afro-Asia, Earth, Eurasia, Afro-Eurasia, Ostfeste
+  - has part(s): North Asia, Southeast Asia, Middle East, South Asia, West Asia, Central Asia, East Asia
+  - pronunciation audio: http://commons.wikimedia.org/wiki/Special:FilePath/Ta-%E0%AE%86%E0%AE%9A%E0%AE%BF%E0%AE%AF%E0%AE%BE.ogg, http://commons.wikimedia.org/wiki/Special:FilePath/%D8%A2%D8%B3%DB%8C%D8%A7.ogg, http://commons.wikimedia.org/wiki/Special:FilePath/La-cls-Asia.ogg, http://commons.wikimedia.org/wiki/Special:FilePath/Ka-azia.ogg, http://commons.wikimedia.org/wiki/Special:FilePath/Pa-%E0%A8%8F%E0%A8%B8%E0%A8%BC%E0%A9%80%E0%A8%86.ogg, http://commons.wikimedia.org/wiki/Special:FilePath/Pl-Asia.ogg, http://commons.wikimedia.org/wiki/Special:FilePath/Jer-%C3%82sie.ogg
+  - demonym: Asiatique, Asian, asiatico, asiatica, asiatiche, Aziaat, asiaticos, asiatici, Aziano, ?, asiatiques, azsiai, ?, Aiseach, asiatica, asiaticu, asiatisch, ?
+  - instance of: continent, region, part of the world
+  - located in time zone: Taiwan time, UTC+06:00, Time in Malaysia, Indonesia Western Standard Time, Indian Standard Time, Azerbaijan Time, Yekaterinburg Time, Philippine Standard Time, Pakistan Standard Time, Bangladesh Standard Time, Armenia Time, time in China, Hong Kong Time, Irkutsk Time, Nepal Standard Time, Krasnoyarsk Time, Asia/Thimphu, Eastern European Time, Israel Standard Time, Iran Standard Time Zone, Sri Lanka Standard Time, Yakutsk Time, Korea Standard Time, Indonesia Central Standard Time, Vladivostok Time, Magadan Time, Japan Standard Time, Singapore Standard Time, Asia/Tokyo, Israel time zone, ASEAN Common Time
+  - topic's main Wikimedia portal: Portal:Asia
+  - described by source: The Nuttall Encyclop?dia, Great dictionary of geographical names, Encyclop?dia Britannica 11th edition, Small Brockhaus and Efron Encyclopedic Dictionary, The New Student's Reference Work, The Catholic Encyclopedia, Jewish Encyclopedia of Brockhaus and Efron, Great Soviet Encyclopedia (1926?1947), Brockhaus and Efron Encyclopedic Dictionary, Pauly?Wissowa, Armenian Soviet Encyclopedia, vol. 1, Sytin Military Encyclopedia, Bible Encyclopedia of Archimandrite Nicephorus, Koscielna encyclopedia, Catholic Encyclopedia, Armenian Soviet Encyclopedia, Paulys Realenzyklopadie der klassischen Altertumswissenschaft, Church Encyclopedia
+  - coordinates of easternmost point: Point(-169.65 66.08)
+  - lowest point: Dead Sea
+  - area: 44614500, +44614500
+  - coordinate location: Point(108.0 35.0)
+  - category for maps or plans: Category:Maps of Asia
+  - topic has template: Template:Asia topic
+  - coordinates of westernmost point: Point(25.665472222 40.125)
+  - permanent duplicated item: Q22828169, Q137645156
+  - page banner: http://commons.wikimedia.org/wiki/Special:FilePath/Everest%20Panorama%20banner.jpg
+  - category for people who died here: Category:Deaths in Asia
+  - demographics of topic: demographics of Asia
+  - highest point: Mount Everest
+  - economy of topic: economy of Asia
+  - Stack Exchange tag: https://opendata.stackexchange.com/tags/asia
+  - geoshape: http://commons.wikimedia.org/data/main/Data:Asia+Flickr.map
+  - population: 4977954915, +947000000, +800000000, +436000000, +243000000, +4164252000
+  - studied by: oriental studies, Asian studies
+  - different from: Azja
+  - detail map: http://commons.wikimedia.org/wiki/Special:FilePath/Asia%2C%20administrative%20divisions%20-%20de%20-%20colored.svg
+  - exact match: http://cv.iptc.org/newscodes/worldregion/r142
+  - depicted by: Base of Tiberio (from Pozzuoli)
+  - category for people born here: Category:Births in Asia
+[... 198 more lines, see cache/chat/ ...]
+\end{lstlisting}
+
+\paragraph{LLM-BFS: first turn} \texttt{chat/00675bfa98cc8ec5\ldots}
+\begin{lstlisting}
+[system]
+You are an expert on Differential diagnosis of respiratory diseases.
+
+[user]
+You are a helpful assistant to experts in Differential diagnosis of respiratory diseases research. Our goal is to construct a causal graph between the following variables.
+Tuberculosis: Context of entity `Tuberculosis`:
+  - has description: infectious disease caused by the bacterium Mycobacterium tuberculosis
+  - has alias: Tuberculosis, TB, tuberculosis, phthisis, phtisis, consumption, hydrothorax, phthisis pulmonalis, In the clinic. Tuberculosis
+  - page banner: http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Infectious%20diseases%20Vaccine.jpg
+  - exact match: http://purl.obolibrary.org/obo/DOID_399, http://identifiers.org/doid/DOID:399
+  - symptoms and signs: fatigue, hemoptysis, chills, cough, weight loss, night sweats, fever, chest pain
+  - prevalence: 0.00078, 0.0000043, 0.0001, 0.000028, 0.00044, 0.0000012, 0.000029, +0.00044, +0.0000043, +0.00078, +0.0001, +0.0000012, +0.000029, +0.000028
+  - medical examination: sputum culture, chest CT, chest radiograph, chest photofluorography, lung biopsy, QuantiFERON, Ziehl-Neelsen stain, Tuberculosis radiology, GeneXpert MTB/RIF, TB-LAM in the Diagnosis of TB, Mantoux test, T-SPOT.TB
+  - has effect: Pott disease, pulmonary toxicity
+  - possible treatment: antituberculous drug
+  - described by source: Great Soviet Encyclopedia (1926?1947), Brockhaus and Efron Encyclopedic Dictionary, Encyclop?dia Britannica 11th edition, New International Encyclopedia, Small Brockhaus and Efron Encyclopedic Dictionary, Meyers Konversations-Lexikon, 4th edition (1885?1890)
+  - health specialty: infectious diseases, phthisiology, pulmonology, infectious disease
+  - drug or therapy used for treatment: ethionamide, viomycin, isoniazid, pyrazinamide, 4-aminosalicylic acid, cycloserine, rifampicin, capreomycin, ethambutol
+  - genetic association: DCUN1D5, C2CD2, DSCAM, NAA60, DYNC2H1, ZFPM2, SPON1, VWA8, IL2RB
+  - subclass of: primary bacterial infectious disease, infectious disease, emerging communicable disease, mycobacterium infectious disease, disease, endemic disease
+  - number of deaths: 1700000, +1700000
+  - hashtag: Tuberculosis
+  - maximal incubation period in humans: 8, +8
+  - instance of: class of disease, disease, notifiable disease
+  - disease transmission process: airborne transmission
+  - NCI Thesaurus ID: C3423
+  - said to be the same as: consumption
+  - on focus list of Wikimedia project: WikiProject Medicine, Wikipedia:Vital articles/Level/4, Wikipedia:List of articles all languages should have, Wikipedia:Vital articles
+  - published in: Annals of Internal Medicine
+  - different from: mycobacterium infectious disease
+  - relates to sustainable development goal, target or indicator: Target 3.3 of the Sustainable Development Goals
+  - studied by: phthisiology
+  - number of cases: 10400000, +240, +520, +3500, +12000, +330729, +10400000
+  - minimal incubation period in humans: 3, +3
+  - topic has template: Template:Tuberculosis
+  - disease burden: 43650273, +34200000, +43650273
+  - Commons category: Tuberculosis
+  - topic's main category: Category:Tuberculosis
+  - ICPC 2 ID: A70
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/Tuberculosis-x-ray-1.jpg
+  - has cause: Mycobacterium tuberculosis
+  - pathogen transmission process: airborne transmission
+  - Patientplus ID: tuberculosis-pro
+  - topic's main template: Template:Tuberculosis
+  - CNA topic ID: tuberculosis
+[... 165 more lines, see cache/chat/ ...]
+\end{lstlisting}
+
+\paragraph{LLM-CD: a conditional-independence test} \texttt{chat/0080e42952df226a\ldots}
+\begin{lstlisting}
+[user]
+If you are an expert in statistics and Differential diagnosis of respiratory diseases, now, please do your best to complete the following task.
+
+    # Variable Description
+  dyspnea: Context of entity `dyspnea`:
+  - has description: feelings associated with impaired breathing
+  - has alias: Dyspnea, dyspnoea, dyspnea, breathlessness, shortness of breath
+  - Commons category: Dyspnea
+  - subclass of: abnormal breathing
+  - described by source: New Encyclopedic Dictionary, Armenian Soviet Encyclopedia, vol. 6, Meyers Konversations-Lexikon, 4th edition (1885?1890), Armenian Soviet Encyclopedia
+  - ICPC 2 ID: R02
+  - instance of: symptom, symptom or sign, clinical sign
+  - part of: respiratory signs and symptoms
+  - NCI Thesaurus ID: C2998
+  - on focus list of Wikimedia project: WikiProject COVID-19
+  - drug or therapy used for treatment: morphine
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/SymptomsFeverCoughSOB%20%28cropped%29.jpg
+  - health specialty: pulmonology
+  - different from: Q28523851
+  - exact match: http://purl.obolibrary.org/obo/SYMP_0019153, http://purl.obolibrary.org/obo/HP_0002094
+  - ICD-9-CM: 786.09
+  - Patientplus ID: breathlessness
+  - Encyclopedia of China Online Database ID (Second Edition): 208272
+  tobacco smoking: Context of entity `tobacco smoking`:
+  - has description: practice of burning tobacco and inhaling the resulting smoke
+  - has alias: tobacco smoking
+  - has part(s): smoke, tobacco
+  - has effect: tuberculosis, pneumonia, Crohn's disease, pulmonary emphysema, myocardial infarction, lung cancer, chronic obstructive pulmonary disease, tobacco use disorder
+  - topic's main category: Category:Tobacco smoking
+  - subclass of: smoking
+  - demographics of topic: prevalence of tobacco consumption
+  - different from: smoking
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/Schaffermahlzeit%202009-09.jpg
+  - Commons category: Tobacco smoking
+  - NCI Thesaurus ID: C17934
+  - page banner: http://commons.wikimedia.org/wiki/Special:FilePath/Cigarette%20smoke%20banner.jpg
+  - has part or parts: smoke, Tobacco
+  - OpenStreetMap tag or key: Key:smoking
+  bronchitis: Context of entity `bronchitis`:
+  - has description: type of lower respiratory disease
+  - has alias: chest cold, acute bronchitis and bronchiolitis, acute bronchitis, recurrent wheezy bronchitis, CI, chest infection, chronic bronchitis, bronchitis
+  - exact match: http://purl.obolibrary.org/obo/DOID_6132, http://identifiers.org/doid/DOID:6132, http://purl.obolibrary.org/obo/SYMP_0000324
+  - drug or therapy used for treatment: josamycin, cefdinir, sparfloxacin, cefpodoxime, erdosteine, dicloxacillin sodium, azithromycin, dyphylline, methacycline, cefixime, acefylline
+  - on focus list of Wikimedia project: Wikipedia:Vital articles/Level/4, WikiProject COVID-19, WikiProject Medicine
+  - subclass of: disease, chronic obstructive pulmonary disease, bronchospasm, respiratory signs and symptoms
+[... 35 more lines, see cache/chat/ ...]
+\end{lstlisting}
+
+\paragraph{LLM-CD: orient an undirected edge} \texttt{chat/9e4b83a70d0df35c\ldots}
+\begin{lstlisting}
+[user]
+You are an expert in statistics with a sub-specialist interest in causal inference. Your task is to explore the hypothesis space of
+    the relationships that might exist between a number of variables relating to Differential diagnosis of respiratory diseases.
+
+    #Variable Description
+  chest radiograph: Context of entity `chest radiograph`:
+  - has description: Projection X-ray of the chest
+  - has alias: chest radiograph
+  - ICD-9-CM: 87.3, 87.4
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/Chest%20Xray%20PA%203-8-2010.png
+  - subclass of: roentgenology
+  - Commons category: X-rays of the chest
+  - instance of: medical diagnosis
+  dyspnea: Context of entity `dyspnea`:
+  - has description: feelings associated with impaired breathing
+  - has alias: Dyspnea, dyspnoea, dyspnea, breathlessness, shortness of breath
+  - Commons category: Dyspnea
+  - subclass of: abnormal breathing
+  - described by source: New Encyclopedic Dictionary, Armenian Soviet Encyclopedia, vol. 6, Meyers Konversations-Lexikon, 4th edition (1885?1890), Armenian Soviet Encyclopedia
+  - ICPC 2 ID: R02
+  - instance of: symptom, symptom or sign, clinical sign
+  - part of: respiratory signs and symptoms
+  - NCI Thesaurus ID: C2998
+  - on focus list of Wikimedia project: WikiProject COVID-19
+  - drug or therapy used for treatment: morphine
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/SymptomsFeverCoughSOB%20%28cropped%29.jpg
+  - health specialty: pulmonology
+  - different from: Q28523851
+  - exact match: http://purl.obolibrary.org/obo/SYMP_0019153, http://purl.obolibrary.org/obo/HP_0002094
+  - ICD-9-CM: 786.09
+  - Patientplus ID: breathlessness
+  - Encyclopedia of China Online Database ID (Second Edition): 208272
+
+   # Task
+    Please think through the process step by step to arrive at the correct answer, and use the following options to represent the probabilities of different relationships:
+    - KEEP: "chest radiograph results in dyspnea is correct and the current direction should be kept."
+    - FLIP: "FLIP the direction of this relationship. There is evidence to suggest that it is plausible that changing dyspnea results in a change to chest radiograph."
+    - REMOVE: "Remove this relationship completely; that is, no causal relationship exists between chest radiograph and dyspnea."
+
+    # About Output
+    In this section, you need to report the final probability distribution and your confidence in this answer.
+    - The sum of all probabilities should be equal to 1.
+    - Do not provide any explanation; simply output the result in standard JSON format, without any extra characters, such as '```' and 'json', otherwise it will not be processed.
+    - Maintain the integrity of variable names.
+    - The provided answer is reasonable and accurate, correlation between two variables does not imply causality.
+[... 10 more lines, see cache/chat/ ...]
+\end{lstlisting}
+
+\paragraph{LLM-greedy: one undirected CPDAG edge} \texttt{chat/9689e3979c59da4e\ldots}
+\begin{lstlisting}
+[user]
+You are an expert on Differential diagnosis of respiratory diseases.
+
+Knowledge-graph information about the two variables:
+lung cancer: Context of entity `lung cancer`:
+  - has description: cancer in the lung
+  - has alias: malignant lung tumor, malignant neoplasm of lung, lung cancer
+  - genetic association: EGFR, TGM5, MTMR3, GPC5, TERT, CLPTM1L, CHEK2, PHACTR2, VTI1A, IL1RAP, RAD52, TP63, BPTF, LRFN2
+  - subclass of: lung disease, respiratory system cancer, lung neoplasm, disease
+  - studied by: pulmonology
+  - Commons category: Cancers of bronchus and lung
+  - health specialty: oncology, pulmonology
+  - ICPC 2 ID: R84
+  - Wikimedia import URL: https://en.wikipedia.org/wiki/Lung_cancer
+  - has cause: radon, smoking, tobacco smoking, passive smoking, air pollution, asbestosis
+  - symptoms and signs: chest pain, wheeze, cough, hemoptysis, fatigue, dyspnea, weight loss, anorexia
+  - medical examination: bronchoscopy, computed tomography, biopsy, radiography
+  - ICD-9-CM: 162.4, 162.8, 162.5, 162.3
+  - exact match: http://purl.obolibrary.org/obo/DOID_1324, http://identifiers.org/doid/DOID:1324
+  - anatomical location: human lung
+  - has effect: death
+  - on focus list of Wikimedia project: WikiProject Medicine, Wikipedia:Vital articles/Level/4
+  - topic's main category: Category:Lung cancer
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/Pathology%20of%20the%20lung%20%28cancer%29.jpg
+  - instance of: class of disease, rare disease
+  - risk factor: smoking
+  - Patientplus ID: lung-cancer-pro
+  - medical examinations: radiography, computed tomography, bronchoscopy, biopsy
+
+tobacco smoking: Context of entity `tobacco smoking`:
+  - has description: practice of burning tobacco and inhaling the resulting smoke
+  - has alias: tobacco smoking
+  - has part(s): smoke, tobacco
+  - has effect: tuberculosis, pneumonia, Crohn's disease, pulmonary emphysema, myocardial infarction, lung cancer, chronic obstructive pulmonary disease, tobacco use disorder
+  - topic's main category: Category:Tobacco smoking
+  - subclass of: smoking
+  - demographics of topic: prevalence of tobacco consumption
+  - different from: smoking
+  - image: http://commons.wikimedia.org/wiki/Special:FilePath/Schaffermahlzeit%202009-09.jpg
+  - Commons category: Tobacco smoking
+  - NCI Thesaurus ID: C17934
+  - page banner: http://commons.wikimedia.org/wiki/Special:FilePath/Cigarette%20smoke%20banner.jpg
+  - has part or parts: smoke, Tobacco
+  - OpenStreetMap tag or key: Key:smoking
+
+[... 5 more lines, see cache/chat/ ...]
+\end{lstlisting}

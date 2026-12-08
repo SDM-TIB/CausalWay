@@ -157,7 +157,7 @@ def clinic_pipeline(path: str) -> dict:
     R["source_triples"] = n_source
 
     path_query = """
-        PREFIX cw: <http://sdm-causalway.org/>
+        PREFIX cw: <https://w3id.org/causalway/>
         SELECT DISTINCT ?x ?y WHERE { ?x (^cw:cause/cw:effect)+ ?y . }"""
     R["path_query_seconds"], reached = timed(lambda: list(merged.query(path_query)))
     adj = np.asarray(graph.adj, dtype=int)
@@ -167,7 +167,7 @@ def clinic_pipeline(path: str) -> dict:
     R["path_query_matches_closure"] = bool(len(reached) == int(closure.sum()))
 
     cf_query = """
-        PREFIX cw: <http://sdm-causalway.org/>
+        PREFIX cw: <https://w3id.org/causalway/>
         SELECT ?t ?tv ?node ?factual ?cf ?model WHERE {
           ?q a cw:CounterfactualQuery ; cw:aboutEntity <%s> ;
              cw:hasIntervention [ cw:onNode ?t ; cw:setValue ?tv ] .
