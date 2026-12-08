@@ -1,5 +1,9 @@
 # CausalWay
 
+[![CI](https://github.com/SDM-TIB/CausalWay/actions/workflows/ci.yml/badge.svg)](https://github.com/SDM-TIB/CausalWay/actions/workflows/ci.yml)
+[![Docker image](https://img.shields.io/badge/docker-ghcr.io%2Fsdm--tib%2Fcausalway-blue?logo=docker)](https://github.com/SDM-TIB/CausalWay/pkgs/container/causalway)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+
 **Causal discovery, causal modelling and counterfactual reasoning over the *properties* of a
 knowledge graph — with every intermediate result as typed, provenance-bearing RDF.**
 
@@ -82,13 +86,32 @@ conda create -n causalway python=3.11 -y && conda activate causalway && pip inst
 There is **no `pip install -e .`** — every entry point puts the repository root on `sys.path`
 itself. Run commands from the repository root.
 
-RDF export needs **SDM-RDFizer** on `PATH`. Only the `GES-Prior` method needs an LLM key
+RDF export runs **SDM-RDFizer** (the `rdfizer` package from `requirements.txt`, as
+`python -m rdfizer`). It imports `pyodbc`, which needs the **unixODBC** shared library: conda's
+environment has it; with a plain venv install it first (`brew install unixodbc` /
+`apt install unixodbc`). Only the `GES-Prior` method needs an LLM key
 (`cp algs/.env.example algs/.env`); it is read server-side and the UI has no API-key field. Every
 other method, all fitting and all inference run offline.
 
 ---
 
 ## Run the web service
+
+### With Docker (no Python, Node or conda needed)
+
+```bash
+docker compose pull && docker compose up -d     # released image, linux/amd64 + linux/arm64
+docker compose up -d --build                     # or build it from this checkout
+```
+
+Without the repository: `docker run -d -p 127.0.0.1:8123:8123 ghcr.io/sdm-tib/causalway:latest`.
+
+Then open <http://localhost:8123>. The image holds the library, Studio and the sample KGs. It
+ships without LLM keys (GES-Prior then runs from imported priors); a private instance can
+enable one in `docker-compose.yml`. Keys are never baked into the image. Server deployment (reverse proxy, limits, what a public
+instance exposes): [docker/README.md](docker/README.md).
+
+### From source
 
 ```bash
 npm --prefix web install && npm --prefix web run build
@@ -190,8 +213,8 @@ CLI: `python -m runners.run_kg_discovery --help`, `python -m runners.run_causal_
 ## RDF output and the `cw:` vocabulary
 
 Discovered graphs, fitted models, and conditional / interventional / counterfactual queries with
-their answers all round-trip to RDF under `cw:` (`http://sdm-causalway.org/`). The model in one
-screen:
+their answers all round-trip to RDF under `cw:` (`https://w3id.org/causalway/`, a w3id.org permanent
+identifier; see [docs/w3id](docs/w3id/README.md)). The model in one screen:
 
 ```
 cw:OntologicalCausalGraph   cw:discoveredBy cw:CausalDiscoveryRun
@@ -281,6 +304,15 @@ mech.sample(1000, seed=0).write_ttl("bench.ttl")              # the KG
 truth = mech.sample(200_000, seed=1, do={(1, 0): 0}).flat()   # P(. | do(C1.a1_0 = L0))
 ```
 
+### GES-Prior against LLM-based learners (`experiments/sota`)
+
+A separate comparison runs GES-Prior against four LLM-assisted structure learners (LLM-BFS,
+HyKG-CF, LLM-greedy, LLM-CD, re-implemented in `algs/baselines/`) and three data-driven ones on
+discrete and gene-regulatory benchmarks, with two LLMs. It replays cached LLM answers offline;
+the cache (`causalway-llm-cache.tar.gz`, 39 MB) is attached to the
+[GitHub release](https://github.com/SDM-TIB/CausalWay/releases). Setup, the time model and every
+output file: [experiments/sota/README.md](experiments/sota/README.md).
+
 ### The learner (`algs/ges_prior`)
 
 GES and GES-Prior are this repository's own. The search began as a copy of gCastle's; two inherited
@@ -298,7 +330,7 @@ merely the rows the join repeats. `tests/test_ges_prior.py` pins each of these.
 python -m pytest tests -q
 ```
 
-238 passing. Covers `causalway/`, the learner in `algs/ges_prior`, plus `service/api/bundle.py`, an
+261 passing. Covers `causalway/`, the learner in `algs/ges_prior`, plus `service/api/bundle.py`, an
 export→import→export round trip through real FastAPI routes, counterfactual batching, the RML
 exports, and the SHACL shapes — run against every export and against data broken on purpose
 (`tests/test_shapes.py`). **The frontend has no tests.**
@@ -340,6 +372,19 @@ make the source look tidy.
 
 ---
 
+## Citing
+
+GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff). Every release is
+archived on Zenodo with a DOI.
+
+## Acknowledgements
+
+This work was supported by the project TrustKG - Transforming Data in Trustable Insights
+(GA No. P99/2020).
+
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0, copyright Scientific Data Management Group, TIB - Leibniz Information Centre for
+Science and Technology. See [LICENSE](LICENSE); third-party code and data are listed in
+[NOTICE](NOTICE). The patient records `kgs/*/SCLC_patients.*` are not part of the archived
+releases (see NOTICE).

@@ -1,0 +1,30 @@
+# Exact versions the image installs: the ones the test suite (268 passed) and the
+# paper's experiments ran with, taken from the development environment on 2026-12-06.
+# requirements.txt keeps lower bounds for people who install by hand; this file only
+# pins the top-level packages, transitive dependencies are resolved by pip.
+# torch is installed first, from the CPU-only wheel index (see Dockerfile).
+anthropic==1.15.0
+dagma==1.1.1
+dowhy==0.14
+fastapi==0.141.1
+gcastle==1.0.4
+joblib==1.5.3
+matplotlib==3.10.8
+networkx==3.6.1
+numpy==2.4.3
+openai==2.30.0
+pandas==3.0.1
+pgmpy==1.1.0
+pydantic==2.12.5
+pyshacl==0.31.0
+python-dotenv==1.2.2
+python-multipart==0.0.32
+rdfizer==4.7.5.13.5
+rdflib==7.6.0
+scikit-learn==1.6.1
+scipy==1.15.3
+SPARQLWrapper==2.0.0
+statsmodels==0.14.6
+torch==2.11.0
+tqdm==4.67.3
+uvicorn==0.52.4

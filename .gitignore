@@ -53,3 +53,22 @@ Plan3 (web service).md
 .claude/
 architecture/
 archives/
+
+# ------------------------------------------- experiments: large or local --
+# The LLM answer cache (25k files, ~250 MB) is published as a release archive, not in git:
+# see experiments/sota/README.md ("The LLM answer cache").
+experiments/sota/cache/
+# Cluster job logs (absolute paths of the cluster's file system).
+experiments/sota/logs/
+# LaTeX build files of the supplement.
+experiments/sota/supplement/*.aux
+experiments/sota/supplement/*.fdb_latexmk
+experiments/sota/supplement/*.fls
+experiments/sota/supplement/*.out
+
+# ------------------------------------------------- release / private drafts --
+# Paper drafts and self-reviews (never published), and locally built release
+# artefacts (image tarballs, archives) -- the release itself is built by
+# .github/workflows from a tag.
+paper/
+dist/

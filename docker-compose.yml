@@ -1,0 +1,40 @@
+# CausalWay Studio.
+#
+#   docker compose pull && docker compose up -d   # prebuilt image from ghcr.io; open http://localhost:8123
+#   docker compose up -d --build        # or build it from this checkout instead
+#   docker compose logs -f              # follow the log
+#   docker compose down                 # stop (deletes every project held in memory)
+#
+# See docker/README.md for the server deployment notes (reverse proxy, LLM keys, limits).
+services:
+  causalway:
+    # Released images: ghcr.io/sdm-tib/causalway:<version> (amd64 + arm64), built by
+    # .github/workflows/docker.yml. `--build` builds from this checkout under the same name.
+    image: ghcr.io/sdm-tib/causalway:${CAUSALWAY_TAG:-latest}
+    build: .
+    container_name: causalway
+    restart: unless-stopped
+    ports:
+      # Bound to the loopback interface: put a TLS reverse proxy in front of it.
+      # Use "8123:8123" instead to expose the port on every interface.
+      - "127.0.0.1:${CAUSALWAY_PORT:-8123}:8123"
+    environment:
+      # No LLM keys: this is the public-instance configuration. GES-Prior then runs from
+      # imported priors; every other method, all fitting and all inference work as usual.
+      # For a private instance, uncomment the provider you use (value read from the shell
+      # or a `.env` next to this file; see algs/.env.example). Every visitor of an instance
+      # with a key spends that account's tokens, so never set one on a public URL.
+      # DEEPSEEK_KEY: ${DEEPSEEK_KEY:-}
+      # OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # KIMI_KEY: ${KIMI_KEY:-}
+      # GLM_KEY: ${GLM_KEY:-}
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # LLM_API_KEY: ${LLM_API_KEY:-}
+      # Cap the threads torch / numpy / scikit-learn take on a shared server.
+      OMP_NUM_THREADS: ${CAUSALWAY_THREADS:-4}
+      MKL_NUM_THREADS: ${CAUSALWAY_THREADS:-4}
+    # Projects live in memory and are never evicted; the cap turns a runaway upload into
+    # a restart (and the loss of the projects held) instead of a host-wide OOM.
+    mem_limit: ${CAUSALWAY_MEMORY:-8g}
+    tmpfs:
+      - /tmp:size=2g

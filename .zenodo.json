@@ -1,0 +1,31 @@
+{
+  "title": "CausalWay: Causal Discovery, Inference and Provenance over Knowledge Graphs",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "description": "<p>CausalWay runs causal discovery, causal modelling and observational, interventional and entity-level counterfactual reasoning over the properties of a knowledge graph. It derives causal variables and a hard edge constraint from the ontology, materialises the data through a SPARQL query whose rows stay traceable to their entities, and publishes causal graphs, fitted models, queries and answers as RDF under the cw: vocabulary (https://w3id.org/causalway/) with executable SHACL shapes.</p><p>The release comprises a Python library, a web application (CausalWay Studio, deployable with the included Dockerfile), a generator of knowledge graphs with known causal ground truth, and the scripts and outputs of a reproducible evaluation. Source code: https://github.com/SDM-TIB/CausalWay.</p>",
+  "creators": [
+    {
+      "name": "Huang, Hao",
+      "affiliation": "TIB - Leibniz Information Centre for Science and Technology; Leibniz University Hannover",
+      "orcid": "0000-0003-3117-0881"
+    },
+    {
+      "name": "Vidal, Maria-Esther",
+      "affiliation": "TIB - Leibniz Information Centre for Science and Technology; L3S Research Center; Leibniz University Hannover",
+      "orcid": "0000-0003-1160-8727"
+    }
+  ],
+  "keywords": [
+    "knowledge graphs",
+    "causal discovery",
+    "causal inference",
+    "counterfactual reasoning",
+    "ontologies",
+    "RDF",
+    "SHACL",
+    "provenance"
+  ],
+  "notes": "This work was supported by the project TrustKG - Transforming Data in Trustable Insights (GA No. P99/2020). The patient records kgs/ttls/SCLC_patients.ttl and kgs/csvs/SCLC_patients.csv are not part of this archive (see NOTICE); the tests that read them are skipped."
+}
