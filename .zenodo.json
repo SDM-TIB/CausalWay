@@ -27,5 +27,5 @@
     "SHACL",
     "provenance"
   ],
-  "notes": "This work was supported by the project TrustKG - Transforming Data in Trustable Insights (GA No. P99/2020). The patient records kgs/ttls/SCLC_patients.ttl and kgs/csvs/SCLC_patients.csv are not part of this archive (see NOTICE); the tests that read them are skipped."
+  "notes": "This work was supported by the project TrustKG - Transforming Data in Trustable Insights (GA No. P99/2020) and by CAIMed - Lower Saxony Center for AI and Causal Methods in Medicine (GA No. ZN4257), funded by the Lower Saxony Ministry of Science and Culture (MWK) through the Volkswagen Foundation's zukunft.niedersachsen program. The SCLC patient records used by notebooks 01 and 03 are not distributed (see NOTICE); the tests that read them are skipped."
 }

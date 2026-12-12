@@ -21,7 +21,7 @@ authors:
     given-names: Maria-Esther
     orcid: "https://orcid.org/0000-0003-1160-8727"
     affiliation: "TIB - Leibniz Information Centre for Science and Technology; L3S Research Center; Leibniz University Hannover"
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.24980802
 identifiers:
   - type: doi
@@ -30,7 +30,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24980803
     description: "Version 1.0.0"
-date-released: "2026-12-08"
+date-released: "2026-12-12"
 license: Apache-2.0
 repository-code: "https://github.com/SDM-TIB/CausalWay"
 url: "https://github.com/SDM-TIB/CausalWay"
