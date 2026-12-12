@@ -358,7 +358,7 @@ def plot_groups(s: pd.DataFrame, path: Path, methods) -> None:
         _axes(ax)
         ax.set_title(f"{ds} (n = {n})", fontsize=7.5, color=INK)
     for ax in axes[::ncol]:
-        ax.set_ylabel("directed-edge F1 (held-out)")
+        ax.set_ylabel("F1 (held-out)")
     axes[0].set_ylim(0, 1.0)
     sizes = _size_handles(area, cmax)
     fig.legend(handles=_family_handles() + sizes, loc="lower center", ncol=3 + len(sizes), frameon=False,
@@ -391,15 +391,13 @@ def plot_main(s: pd.DataFrame, pool: pd.DataFrame, tie: pd.DataFrame, path: Path
     _bubbles(ax, pool, area, labels)
     _axes(ax, "time per run (s, log scale)")
     ax.xaxis.labelpad = 1
-    ax.set_ylabel("mean directed F1", labelpad=2)
+    ax.set_ylabel("mean F1", labelpad=2)
     lo = max(0.0, np.floor((pool.F1.min() - 0.04) * 10) / 10)
     ax.set_ylim(lo, min(1.0, np.ceil((pool.F1.max() + 0.06) * 10) / 10))
     lx = ax.get_xlim()
     ax.set_xlim(lx[0], lx[1] * 1.6)            # room for labels of the slowest methods
     ax.tick_params(pad=1.5, length=2)
     ax.set_title("(a) accuracy vs. time, 8 groups pooled", fontsize=7, color=INK, loc="left", pad=3)
-    key = _size_key(ax, area, cmax)             # top-right: no method is slow and accurate
-    _place_labels(fig, labels, 6, avoid=[key])
 
     # (b) table
     axt = fig.add_subplot(gs[1])
@@ -440,7 +438,19 @@ def plot_main(s: pd.DataFrame, pool: pd.DataFrame, tie: pd.DataFrame, path: Path
     axt.tick_params(length=0, pad=1.5)
     for sp in axt.spines.values():
         sp.set_visible(False)
-    axt.set_title("(b) held-out directed F1 per group", fontsize=7, color=INK, loc="left", pad=3)
+    axt.set_title("(b) held-out F1 per group", fontsize=7, color=INK, loc="left", pad=3)
+
+    # (a) carries an x-axis label below its tick labels, (b) only tick labels: raise the bottom of
+    # (a) until both panels end on one line. The top stays, so the two titles stay level. The key
+    # and the labels are placed after this, as they depend on the final axes box.
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    lift = (axt.get_tightbbox(renderer).y0 - ax.get_tightbbox(renderer).y0) / fig.bbox.height
+    if lift > 0:
+        pos = ax.get_position()
+        ax.set_position([pos.x0, pos.y0 + lift, pos.width, pos.height - lift])
+    key = _size_key(ax, area, cmax)             # top-right: no method is slow and accurate
+    _place_labels(fig, labels, 6, avoid=[key])
     fig.savefig(path.with_suffix(".pdf"), bbox_inches="tight", pad_inches=0.01)
     fig.savefig(path.with_suffix(".png"), dpi=300, bbox_inches="tight", pad_inches=0.01)
     plt.close(fig)
