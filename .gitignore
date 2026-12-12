@@ -3,6 +3,12 @@
 # committed and never exposed to the browser — see algs/.env.example.
 .env
 
+# ------------------------------------------------------- restricted data --
+# Patient records available from their owners on request only (see NOTICE);
+# a local copy may sit here, but it is never committed.
+kgs/ttls/SCLC_patients.ttl
+kgs/csvs/SCLC_patients.csv
+
 # ----------------------------------------------------------------- python --
 __pycache__/
 *.py[cod]

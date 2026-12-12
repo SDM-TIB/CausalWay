@@ -468,9 +468,12 @@ def get_project(pid: str):
 
 @app.get("/api/samples")
 def list_samples():
+    # Only samples whose file is present: the SCLC patient records are not distributed
+    # (see NOTICE), so a deployment lists them only where a local copy exists. The path
+    # is repository-relative, so a public instance does not reveal its file system.
     return [
-        {"sample_id": k, "exists": v.exists(), "path": str(v)}
-        for k, v in SAMPLES.items()
+        {"sample_id": k, "exists": True, "path": v.relative_to(REPO_ROOT).as_posix()}
+        for k, v in SAMPLES.items() if v.exists()
     ]
 
 

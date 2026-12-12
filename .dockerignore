@@ -31,3 +31,7 @@
 web/node_modules
 web/dist
 web/tsconfig.tsbuildinfo
+# The SCLC patient records are not distributed (see NOTICE), so never in an image,
+# even when a local copy sits in kgs/.
+kgs/ttls/SCLC_patients.ttl
+kgs/csvs/SCLC_patients.csv
