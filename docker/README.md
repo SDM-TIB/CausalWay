@@ -10,7 +10,7 @@ Every version tag publishes `ghcr.io/sdm-tib/causalway:<version>` (and `:latest`
 and linux/arm64 (`.github/workflows/docker.yml`). With `docker-compose.yml` on the server:
 
 ```bash
-docker compose pull               # ghcr.io/sdm-tib/causalway:latest; CAUSALWAY_TAG=1.0.0 pins a version
+docker compose pull               # ghcr.io/sdm-tib/causalway:latest; CAUSALWAY_TAG=1.1.0 pins a version
 docker compose up -d
 ```
 
@@ -18,7 +18,7 @@ Or with no files at all:
 
 ```bash
 docker run -d --name causalway --restart unless-stopped -p 127.0.0.1:8123:8123 \
-    --memory 8g --tmpfs /tmp:size=2g ghcr.io/sdm-tib/causalway:1.0.0
+    --memory 8g --tmpfs /tmp:size=2g ghcr.io/sdm-tib/causalway:1.1.0
 ```
 
 ## Build and run from source

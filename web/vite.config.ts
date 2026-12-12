@@ -13,5 +13,8 @@ export default defineConfig({
       '/api': { target: 'http://127.0.0.1:8123', changeOrigin: true },
     },
   },
+  // base './': relative asset links, so the build also works under a proxy path
+  // (https://labs.tib.eu/causalway/). api/client.ts makes the API calls relative too.
+  base: './',
   build: { outDir: 'dist', emptyOutDir: true },
 })

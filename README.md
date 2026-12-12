@@ -8,8 +8,8 @@
 **Causal discovery, causal modelling and counterfactual reasoning over the *properties* of a
 knowledge graph — with every intermediate result as typed, provenance-bearing RDF.**
 
-Give CausalWay a knowledge graph (Turtle/N-Triples file or SPARQL endpoint) and it induces the
-schema, turns every property into a candidate causal variable, prunes the search space with an
+Give CausalWay a knowledge graph (Turtle/N-Triples file or SPARQL endpoint; a CSV table becomes a
+one-class graph) and it induces the schema, turns every property into a candidate causal variable, prunes the search space with an
 ontological assumption, runs causal discovery, fits a causal model, and answers conditional,
 interventional and entity-level counterfactual questions. Everything it learns exports as RDF.
 
@@ -20,6 +20,9 @@ interventional and entity-level counterfactual questions. Everything it learns e
 | CLI runners | `run_kg_discovery.py` (discovery), `run_causal_model.py` (fit / query) |
 | `examples/quickstart.py` | The whole path in one file, ~1 minute, offline |
 | `experiments/` | **KGBench** (KGs with a known causal graph) and the evaluation, one command |
+
+**Try it:** a public instance runs at <https://labs.tib.eu/causalway/>; `docker compose up` starts
+your own (see [docker/README.md](docker/README.md)).
 
 ---
 
@@ -128,8 +131,8 @@ is one deployment.
 > `--timeout-keep-alive 75` is not decoration. uvicorn closes idle keep-alive connections after 5s;
 > a browser reusing a socket the server just closed gets "Load failed" / "Failed to fetch".
 
-Two sample graphs ship with it: `synthetic_clinic` (3 classes, known ground-truth DAG) and
-`SCLC_patients` (single class, real). For frontend work, `npm --prefix web run dev` serves :5173
+Samples ship with it: the graph `synthetic_clinic` (3 classes, known ground-truth DAG) and two
+CSV tables, `metabolic_clinic` and `child`, which load like an uploaded CSV. For frontend work, `npm --prefix web run dev` serves :5173
 and proxies `/api` to :8123.
 
 ### The four modules
@@ -205,7 +208,9 @@ CLI: `python -m runners.run_kg_discovery --help`, `python -m runners.run_causal_
 | `04_synthetic_causal_model` | Graph error vs. model error, scored against the true SEM |
 | `05_endpoint_causal_pipeline` | The whole pipeline over a SPARQL endpoint instead of a file |
 
-01 and 02 read cached LLM priors from `results/priors_*.json`, so they need no API key. 05 expects
+01 and 03 need the SCLC patient records, which are not distributed: their owners provide them on
+request (see [NOTICE](NOTICE)). 01 and 02 read cached LLM priors from `results/priors_*.json`, so
+they need no API key. 05 expects
 `kgs/ttls/synthetic_clinic.ttl` loaded into a repository `syn_clinic` at
 `http://localhost:7200` (e.g. GraphDB); it runs every method twice and takes ~35 minutes.
 
@@ -215,7 +220,10 @@ CLI: `python -m runners.run_kg_discovery --help`, `python -m runners.run_causal_
 
 Discovered graphs, fitted models, and conditional / interventional / counterfactual queries with
 their answers all round-trip to RDF under `cw:` (`https://w3id.org/causalway/`, a w3id.org permanent
-identifier; see [docs/w3id](docs/w3id/README.md)). The model in one screen:
+identifier; see [docs/w3id](docs/w3id/README.md)). The namespace IRI and every term IRI resolve
+to the [HTML documentation](https://sdm-tib.github.io/CausalWay/vocab/) in a browser and to
+[`causalway/ontology.ttl`](causalway/ontology.ttl) for `Accept: text/turtle`; the vocabulary is
+licensed CC BY 4.0. The model in one screen:
 
 ```
 cw:OntologicalCausalGraph   cw:discoveredBy cw:CausalDiscoveryRun
@@ -244,7 +252,8 @@ the nodes the answers are about. An average causal effect is two interventional 
 Five rules:
 
 1. **`causalway/vocab.py` is the single source of truth** for every term and IRI stem.
-   `python -m causalway.vocab` regenerates `causalway/ontology.ttl`; the service serves the same
+   `python -m causalway.vocab` regenerates `causalway/ontology.ttl` and its HTML documentation
+   `docs/vocab/index.html` (the HTML needs `pylode==3.3.4`); the service serves the same Turtle
    at `GET /api/vocab`.
 2. **Every exported triple is produced by an RML mapping**, never by `g.add(...)`. Three mappings,
    one per artifact: `ocg_mapping`, `model_mapping`, `query_mapping` (a counterfactual *world* is a
@@ -278,8 +287,11 @@ KG without contradicting it.
 bash experiments/run_all.sh
 ```
 
-About 25 minutes on 8 cores (`--quick` for a 3-minute smoke test; `PY=/path/to/python` to choose
-the interpreter). Every run appends one JSON line to `experiments/out/*.jsonl`, so an interrupted run
+E1–E10 take about 45 minutes on 8 cores; E11 took about half an hour on a 40-core node, most of it
+its 1,000 resamples of hospitals (`--boot`, `--workers`). `--quick` is a 3-minute smoke test;
+`PY=/path/to/python` chooses the interpreter. E8, E10 and E11 download three tables of the eICU-CRD
+Demo (open data, ODbL) from PhysioNet once and check their SHA-256; the KG is built locally and not
+shipped. Every run appends one JSON line to `experiments/out/*.jsonl`, so an interrupted run
 resumes; `experiments/out/REPORT.md` and `summary.json` hold the aggregated tables. The outputs of
 the run reported in the paper are committed in `experiments/out/`.
 
@@ -288,9 +300,14 @@ the run reported in the paper are committed in `experiments/out/`.
 | `e1_ges_correctness.py` | Is the project's GES a correct GES? (vs. the inherited search, vs. pgmpy) | Asia, Sachs, Child, Insurance |
 | `e2_constraint.py` | What does Assumption 1 buy as the schema grows — unconstrained vs. post-hoc filter vs. in the search; what does the entity-level check buy? | 120 KGBench KGs |
 | `e3_ges_prior.py` | Does GES-Prior use a prior well? | clinic KG × 10 seeds, cached LLM priors |
-| `e4_interventional.py` | Are interventional answers right? Scored against the generator's truth | 12 KGBench KGs |
+| `e4_interventional.py` | Are interventional answers right? Scored against the generator's truth (`--classes 8`: where the constraint changes the graph) | 12 + 12 KGBench KGs |
 | `e5_efficiency.py` | What does each stage cost; does the knowledge layer answer a path query? | bundled KGs |
 | `e6_endpoint.py` | Schema induction on a live public endpoint (needs network; not in `run_all.sh`) | WHOW |
+| `e7_violation.py` | What does the constraint cost when the schema is causally wrong (*k* = 1 vs. 2)? | 20 KGBench KGs |
+| `e8_real_kg.py` | Does the path work on a real multi-class KG: repeated entities, forbidden edges, entity-level check, whole-path cost? | eICU-CRD Demo |
+| `e9_llm_requests.py` | How many LLM requests does GES-Prior skip when the constraint is in the search? | 120 KGBench KGs, clinic KG |
+| `e10_semisynthetic.py` | Known truth on real links: KGBench mechanisms on the eICU KG's entities vs. uniform links | eICU-CRD Demo × 10 |
+| `e11_case_study.py` | Case study: do teaching hospitals lower ICU mortality? Curated graph, positive controls, graph test, traceable answers | eICU-CRD Demo |
 
 **KGBench** (`experiments/kgbench.py`) generates snowflake-schema KGs — one fact class, a random
 tree of dimension classes — with a ground-truth causal graph that satisfies Assumption 1 and
@@ -308,7 +325,8 @@ truth = mech.sample(200_000, seed=1, do={(1, 0): 0}).flat()   # P(. | do(C1.a1_0
 ### GES-Prior against LLM-based learners (`experiments/sota`)
 
 A separate comparison runs GES-Prior against four LLM-assisted structure learners (LLM-BFS,
-HyKG-CF, LLM-greedy, LLM-CD, re-implemented in `algs/baselines/`) and three data-driven ones on
+HyKG-CF, LLM-greedy, LLM-CD, re-implemented in `algs/baselines/`) and four data-driven ones (GES,
+PC, NOTEARS, DAG-GNN) on
 discrete and gene-regulatory benchmarks, with two LLMs. It replays cached LLM answers offline;
 the cache (`causalway-llm-cache.tar.gz`, 39 MB) is archived on Zenodo,
 [10.5281/zenodo.24981261](https://doi.org/10.5281/zenodo.24981261). Setup, the time model and every
@@ -331,7 +349,8 @@ merely the rows the join repeats. `tests/test_ges_prior.py` pins each of these.
 python -m pytest tests -q
 ```
 
-261 passing. Covers `causalway/`, the learner in `algs/ges_prior`, plus `service/api/bundle.py`, an
+On a clean clone 220 pass and 41 are skipped: those read the SCLC records (not distributed) or
+models fitted locally into `results/models/`; with both present, all 268 pass. Covers `causalway/`, the learner in `algs/ges_prior`, plus `service/api/bundle.py`, an
 export→import→export round trip through real FastAPI routes, counterfactual batching, the RML
 exports, and the SHACL shapes — run against every export and against data broken on purpose
 (`tests/test_shapes.py`). **The frontend has no tests.**
@@ -367,7 +386,6 @@ make the source look tidy.
 - **`CausalModel.fit` re-materialises from the source**, paying the join twice.
 - **A unit spanning many rows has an aggregated factual state**, and the unit filter matches *rows*.
 - **No save-back-to-KG.** There is no SPARQL UPDATE push of inferred values into the source graph.
-- **CSV ingest is not wired up.** `kgs/csvs/` cannot yet be used through the web service.
 - **Bundles are version 2.** A bundle exported before the CausalKG → CausalWay rename is refused
   with an explicit message rather than a `ModuleNotFoundError` from a stale pickle.
 
@@ -382,11 +400,13 @@ resolves to the latest version.
 ## Acknowledgements
 
 This work was supported by the project TrustKG - Transforming Data in Trustable Insights
-(GA No. P99/2020).
+(GA No. P99/2020) and by CAIMed - Lower Saxony Center for AI and Causal Methods in Medicine
+(GA No. ZN4257), funded by the Lower Saxony Ministry of Science and Culture (MWK) through the
+Volkswagen Foundation's zukunft.niedersachsen program.
 
 ## License
 
 Apache-2.0, copyright Scientific Data Management Group, TIB - Leibniz Information Centre for
 Science and Technology. See [LICENSE](LICENSE); third-party code and data are listed in
-[NOTICE](NOTICE). The patient records `kgs/*/SCLC_patients.*` are not part of the archived
-releases (see NOTICE).
+[NOTICE](NOTICE). The `cw:` vocabulary (`causalway/ontology.ttl`, `docs/vocab/`) is licensed
+CC BY 4.0. The SCLC patient records used by notebooks 01 and 03 are not distributed (see NOTICE).

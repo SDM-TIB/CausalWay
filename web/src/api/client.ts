@@ -605,17 +605,26 @@ function connectionError(e: unknown, retried: boolean): ApiError {
   )
 }
 
+/**
+ * Routes are written root-absolute (`/api/...`) everywhere in this file, but every
+ * URL handed to the browser goes through here first and leaves relative (`api/...`).
+ * A relative URL resolves against the page, so Studio works both at the root of a host
+ * and behind a reverse proxy that mounts it under a path (https://labs.tib.eu/causalway/
+ * forwarding to :8123/). Vite's `base: './'` does the same for the asset links.
+ */
+const relative = (path: string) => path.replace(/^\/+/, '')
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const method = (init?.method ?? 'GET').toUpperCase()
   const retryable = method === 'GET' || RETRY_SAFE_POSTS.some((re) => re.test(path))
   let res: Response
   try {
-    res = await fetch(path, init)
+    res = await fetch(relative(path), init)
   } catch (e) {
     if (!isNetworkFailure(e) || !retryable) throw connectionError(e, false)
     await new Promise((r) => setTimeout(r, 200))
     try {
-      res = await fetch(path, init)
+      res = await fetch(relative(path), init)
     } catch (again) {
       throw connectionError(again, true)
     }
@@ -922,7 +931,7 @@ export const api = {
     param: string
     ids: number[]
   }) => {
-    const base = `/api/projects/${pid}/export?what=${what}&format=${format}`
+    const base = relative(`/api/projects/${pid}/export?what=${what}&format=${format}`)
     return select && select.ids.length
       ? `${base}&${select.param}=${select.ids.join(',')}`
       : base
@@ -935,5 +944,5 @@ export const api = {
    * cannot be resolved without one.
    */
   answerExportUrl: (pid: string, aid: number, format: 'json' | 'csv' | 'ttl') =>
-    `/api/projects/${pid}/answers/${aid}/export?format=${format}`,
+    relative(`/api/projects/${pid}/answers/${aid}/export?format=${format}`),
 }

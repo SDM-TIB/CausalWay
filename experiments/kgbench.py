@@ -118,14 +118,25 @@ class Mechanism:
             counts.append(n_fact if c == 0 else max(6, int(round(size))))
         return counts
 
-    def sample(self, n_fact: int, seed: int, do: Optional[dict] = None) -> "Sample":
-        """Draw a KG instance; ``do`` maps a node to the level it is clamped to."""
+    def sample(self, n_fact: int, seed: int, do: Optional[dict] = None,
+               skeleton: Optional[tuple] = None) -> "Sample":
+        """Draw a KG instance; ``do`` maps a node to the level it is clamped to.
+
+        ``skeleton = (counts, link)`` replaces the generated entities and their
+        uniform random links with given ones -- e.g. a real KG's (``e10``), whose
+        fan-out is skewed where KGBench's is not; ``n_fact`` is then ignored.
+        Without it nothing changes: the same seed draws the same KG as before.
+        """
         rng = np.random.default_rng(seed)
         do = do or {}
-        counts = self.entity_counts(n_fact)
-        link = {}                                   # link[d] = for each entity of parent_class[d], its d entity
-        for d in range(1, self.n_classes):
-            link[d] = rng.integers(0, counts[d], size=counts[self.parent_class[d]])
+        if skeleton is None:
+            counts = self.entity_counts(n_fact)
+            link = {}                               # link[d] = for each entity of parent_class[d], its d entity
+            for d in range(1, self.n_classes):
+                link[d] = rng.integers(0, counts[d], size=counts[self.parent_class[d]])
+        else:
+            counts = [int(c) for c in skeleton[0]]
+            link = {d: np.asarray(a, dtype=int) for d, a in skeleton[1].items()}
 
         def reach(c: int, d: int) -> np.ndarray:
             """For every class-c entity, the index of the class-d entity it reaches (d below c)."""
@@ -218,7 +229,7 @@ class Sample:
 def make_mechanism(n_classes: int, n_attrs: int = 3, seed: int = 0, *,
                    p_intra: float = 0.45, p_inter: float = 0.25, max_parents: int = 3,
                    effect: float = 1.6, multiplicity: float = 12.0,
-                   p_skip: float = 0.0) -> Mechanism:
+                   p_skip: float = 0.0, parent_class: Optional[list] = None) -> Mechanism:
     """Draw a schema tree, a ground-truth DAG that respects it, and the mechanisms.
 
     ``effect`` is the standard deviation of the additive logit weights. At 1.6 a
@@ -232,9 +243,16 @@ def make_mechanism(n_classes: int, n_attrs: int = 3, seed: int = 0, *,
     in between). ``e7_violation.py`` uses it to measure what the constraint
     costs when the schema is not the causal structure. At the default 0 no
     extra random number is drawn, so every other experiment's KGs are unchanged.
+
+    ``parent_class`` fixes the schema tree instead of drawing it (``e10`` puts a
+    real KG's links under the mechanism, so the tree must be that KG's). Left at
+    ``None`` the tree is drawn exactly as before.
     """
     rng = np.random.default_rng(seed)
-    parent_class = [None] + [int(rng.integers(0, d)) for d in range(1, n_classes)]
+    if parent_class is None:
+        parent_class = [None] + [int(rng.integers(0, d)) for d in range(1, n_classes)]
+    else:
+        parent_class = list(parent_class)
     depth = [0] * n_classes
     for d in range(1, n_classes):
         depth[d] = depth[parent_class[d]] + 1

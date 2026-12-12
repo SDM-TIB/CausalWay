@@ -1,15 +1,14 @@
 """G11 tabular ingest: a CSV lifted to a one-class graph (`service/api/tabular.py`).
 
 The lift's whole claim is that nothing downstream can tell a lifted table from a
-knowledge graph. The strongest check available is the SCLC pair: the repository
-holds the same 4 279 patients both as `kgs/csvs/SCLC_patients.csv` and as the
-hand-modelled `kgs/ttls/SCLC_patients.ttl`, so materialising each must give the
-same multiset of rows. The rest pins the decisions the module docstring makes.
+knowledge graph. The strongest check, a real table that also exists as a
+hand-modelled graph, needs the SCLC records (not distributed, see NOTICE) and
+lives in `test_tabular_sclc.py`, so these tests run everywhere. They pin the
+decisions the module docstring makes.
 """
 from __future__ import annotations
 
 import tempfile
-from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -27,28 +26,6 @@ def _materialise(nt: str):
         fh.write(nt)
     schema = resolve_schema(fh.name)
     return schema, bgp.materialize(schema, build_nodes(schema))
-
-
-def test_sclc_csv_lift_reproduces_the_sclc_graph():
-    nt, report = lift_csv((ROOT / "kgs/csvs/SCLC_patients.csv").read_bytes())
-    assert report.id_column == "index" and report.columns == 10
-    _, lifted = _materialise(nt)
-
-    ttl = resolve_schema(str(ROOT / "kgs/ttls/SCLC_patients.ttl"))
-    original = bgp.materialize(ttl, build_nodes(ttl))
-
-    a, b = lifted.df, original.df
-    assert len(a) == len(b) == report.rows
-    # Column names differ (`StudyObject.Age` vs `SCLCPatient.ageGroup`), so pair
-    # each lifted column with the original column holding the same values.
-    pairs = {}
-    for col in a.columns:
-        match = [c for c in b.columns if Counter(b[c].astype(str)) == Counter(a[col].astype(str))]
-        assert match, f"no column of the TTL holds the values of {col}"
-        pairs[col] = match[0]
-    rows_a = Counter(map(tuple, a[list(pairs)].astype(str).to_numpy()))
-    rows_b = Counter(map(tuple, b[list(pairs.values())].astype(str).to_numpy()))
-    assert rows_a == rows_b
 
 
 def test_lift_is_a_function_of_the_bytes():

@@ -36,7 +36,16 @@ that yet, so a KG with such a level cannot be fitted through ``CausalModel.fit``
 at the default quality. The report states how many KGs that was and computes
 every comparison on the KGs where all graphs could be fitted.
 
+``--classes`` sets the number of classes (default 4). At 4 classes Assumption 1
+rarely changes what GES learns -- in 7 of 12 KGs the pushed-down and the
+unconstrained graph give the same answers -- so the run cannot say whether the
+constraint improves *answers*. At 8 classes unconstrained GES proposes several
+forbidden edges per graph (E2), so the two arms differ and the comparison is
+informative. A class count other than 4 writes ``e4_interventional_c<k>.jsonl``,
+leaving the 4-class file untouched.
+
     python experiments/e4_interventional.py
+    python experiments/e4_interventional.py --classes 8
     python experiments/e4_interventional.py --quick
 """
 
@@ -68,7 +77,7 @@ def _tv(p: dict, q: dict) -> float:
     return 0.5 * sum(abs(p.get(k, 0.0) - q.get(k, 0.0)) for k in keys)
 
 
-def run_cell(seed: int) -> list:
+def run_cell(seed: int, n_classes: int = N_CLASSES) -> list:
     os.environ["CW_EXPERIMENT_GCM"] = "1"
     quiet()
     import numpy as np
@@ -77,7 +86,7 @@ def run_cell(seed: int) -> list:
     from experiments.kgbench import make_mechanism
     from runners.run_kg_discovery import to_ocg
 
-    mech = make_mechanism(N_CLASSES, N_ATTRS, seed=4000 + seed)
+    mech = make_mechanism(n_classes, N_ATTRS, seed=4000 + seed)
     sample = mech.sample(N_ROWS, seed=seed)
     tmp = tempfile.mkdtemp()
     path = os.path.join(tmp, "kg.ttl")
@@ -136,7 +145,7 @@ def run_cell(seed: int) -> list:
 
     rows = []
     for arm, ocg in graphs.items():
-        row = {"seed": seed, "arm": arm, "n_nodes": len(names), "n_rows": N_ROWS,
+        row = {"seed": seed, "arm": arm, "n_classes": n_classes, "n_nodes": len(names), "n_rows": N_ROWS,
                "n_interventions": len(interventions), "n_edges": int(np.asarray(ocg.adj).sum())}
         try:
             row.update(evaluate(ocg))
@@ -166,10 +175,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--classes", type=int, default=N_CLASSES)
     args = ap.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    out = OUT.replace(".jsonl", "_quick.jsonl") if args.quick else OUT
+    base = OUT if args.classes == N_CLASSES else OUT.replace(".jsonl", f"_c{args.classes}.jsonl")
+    out = base.replace(".jsonl", "_quick.jsonl") if args.quick else base
     done = set()
     if os.path.exists(out):
         with open(out) as f:
@@ -179,7 +190,7 @@ def main() -> None:
 
     from joblib import Parallel, delayed
     results = Parallel(n_jobs=args.jobs, return_as="generator_unordered")(
-        delayed(run_cell)(s) for s in seeds)
+        delayed(run_cell)(s, args.classes) for s in seeds)
     with open(out, "a") as f:
         for rows in results:
             for r in rows:

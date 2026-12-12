@@ -142,6 +142,20 @@ def e2(md: list, summary: dict) -> None:
                             "p SHD entity vs push": paired_p(ent.shd_cpdag, push.shd_cpdag)})
             rows.append(rec)
             summary["e2"]["by_classes"][f"{method}-{c}"] = rec
+
+    # Table 1's caption: the CI of a cell is mostly between-KG difficulty; the arms
+    # run on the same KGs, so the CI of a paired difference is the one that matters.
+    def half(v) -> float:
+        v = np.asarray(v, dtype=float)
+        return float(1.96 * v.std(ddof=1) / np.sqrt(len(v)))
+    cell_hw, diff_hw = [], []
+    for (method, c), g in df.groupby(["method", "n_classes"]):
+        f1 = g.pivot_table(index=["n_rows", "seed"], columns="arm", values="adj_f1")
+        cell_hw += [half(f1[a]) for a in f1.columns]
+        arms = [a for a in ("unconstrained", "post-hoc", "pushed-down") if a in f1]
+        diff_hw += [half(f1[b] - f1[a]) for i, a in enumerate(arms) for b in arms[i + 1:]]
+    summary["e2"]["max_ci_halfwidth_f1_cell"] = round(max(cell_hw), 4)
+    summary["e2"]["max_ci_halfwidth_f1_paired_diff"] = round(max(diff_hw), 4)
     out = pd.DataFrame(rows)
     main_cols = ["method", "classes", "nodes", "pruned %", "F1 unconstrained", "F1 post-hoc", "F1 pushed-down",
                  "SHD unconstrained", "SHD pushed-down", "forbidden edges (unconstr.)", "speed-up",
@@ -183,7 +197,18 @@ def e3(md: list, summary: dict) -> None:
 
 
 def e4(md: list, summary: dict) -> None:
-    df = load("e4_interventional")
+    _e4(md, summary, "e4_interventional", "e4",
+        "## E4. Interventional accuracy against the generator's truth\n")
+
+
+def e4_c8(md: list, summary: dict) -> None:
+    """E4 at 8 classes, where Assumption 1 changes what GES learns (see e4_interventional.py)."""
+    _e4(md, summary, "e4_interventional_c8", "e4_c8",
+        "## E4 at 8 classes. Interventional accuracy where the constraint changes the graph\n")
+
+
+def _e4(md: list, summary: dict, name: str, key: str, title: str) -> None:
+    df = load(name)
     if df.empty:
         return
     failed = sorted(set(df[df.get("error").notna()].seed)) if "error" in df else []
@@ -197,10 +222,10 @@ def e4(md: list, summary: dict) -> None:
              "p vs unconstrained": (paired_p(by[a].tv_descendants, by["unconstrained"].tv_descendants)
                                     if a != "unconstrained" and len(by[a]) > 1 else None)}
             for a in arms]
-    md += ["## E4. Interventional accuracy against the generator's truth\n", table(pd.DataFrame(rows))]
+    md += [title, table(pd.DataFrame(rows))]
     spread = df[df.arm == "orientation_spread"]
     with_und = spread[spread.n_undirected > 0]
-    summary["e4"] = {
+    summary[key] = {
         "kgs": int(len(spread)), "kgs_fit_failed": len(failed),
         "arms": {r["graph"]: r for r in rows},
         "kgs_with_undirected_edges": int(len(with_und)),
@@ -212,9 +237,9 @@ def e4(md: list, summary: dict) -> None:
            f"graph (a rare categorical level missing from a cross-validation fold of dowhy's model "
            f"selection) and the KG is excluded from every row above.\n"]
     md += [f"Orientation sensitivity: {len(with_und)} of {len(spread)} pushed-down CPDAGs had undirected "
-           f"edges (mean {summary['e4']['undirected_edges_mean']:.1f}); across five orientation seeds the "
-           f"descendant TV had mean s.d. {summary['e4']['orientation_sd_mean']:.4f} and maximum range "
-           f"{summary['e4']['orientation_range_max']:.4f}.\n"]
+           f"edges (mean {summary[key]['undirected_edges_mean']:.1f}); across five orientation seeds the "
+           f"descendant TV had mean s.d. {summary[key]['orientation_sd_mean']:.4f} and maximum range "
+           f"{summary[key]['orientation_range_max']:.4f}.\n"]
 
 
 def e7(md: list, summary: dict) -> None:
@@ -239,6 +264,74 @@ def e7(md: list, summary: dict) -> None:
                      "arms": {r["arm"]: r for r in rows}}
 
 
+def e9(md: list, summary: dict) -> None:
+    df = load("e9_llm_requests")
+    if df.empty:
+        return
+    kb = df[df.kg == "kgbench"]
+    rows = [{"classes": int(c), "KGs": int(len(g)), "pruned %": round(100 * g.pruning_rate.mean(), 1),
+             "requests free": round(g.requests_free.mean(), 1),
+             "requests push": round(g.requests_push.mean(), 1),
+             "requests saved %": round(100 * g.requests_saved.mean(), 1),
+             "prompt chars saved %": round(100 * (1 - g.prompt_chars_push.mean()
+                                                   / g.prompt_chars_free.mean()), 1)}
+            for c, g in kb.groupby("n_classes")]
+    clinic = df[df.kg == "synthetic_clinic"].iloc[0]
+    equal = int(((kb.requests_saved - kb.pruning_rate).abs() < 1e-9).sum())
+    md += ["## E9. LLM requests GES-Prior skips when Assumption 1 is pushed down\n",
+           f"Saved share equals the pruning rate in {equal} of {len(kb)} KGBench KGs. Clinic KG: "
+           f"{int(clinic.requests_free)} -> {int(clinic.requests_push)} requests.\n",
+           table(pd.DataFrame(rows))]
+    summary["e9"] = {"by_classes": {r["classes"]: r for r in rows}, "saved_equals_pruning": equal,
+                     "kgs": int(len(kb)), "clinic_requests_free": int(clinic.requests_free),
+                     "clinic_requests_push": int(clinic.requests_push)}
+
+
+def e10(md: list, summary: dict) -> None:
+    df = load("e10_semisynthetic")
+    if df.empty:
+        return
+    rows, links_rec, gain = [], {}, {}
+    for links in ("real", "uniform"):
+        sub = df[df.links == links]
+        by = {a: sub[sub.arm == a].set_index("seed").sort_index() for a in dict.fromkeys(sub.arm)}
+        push = by["pushed-down"]
+        for a, g in by.items():
+            rows.append({"links": links, "arm": a, "adjacency F1": ci(g.adj_f1), "precision": ci(g.adj_precision),
+                         "recall": ci(g.adj_recall), "SHD": ci(g.shd_cpdag),
+                         "forbidden": round(float(g.n_forbidden.mean()), 2),
+                         "p SHD vs pushed-down": (paired_p(g.shd_cpdag, push.shd_cpdag)
+                                                  if a != "pushed-down" else None)})
+        gain[links] = push.shd_cpdag - by["+ entity check"].shd_cpdag
+        links_rec[links] = {
+            "kgs": int(len(push)), "rows_mean": float(push.n_rows.mean()),
+            "join_matches_generator": int(push.join_matches_generator.sum()),
+            "rows_per_stay_mean": float(push.rows_per_C1_mean.mean()),
+            "rows_per_stay_max": float(push.rows_per_C1_max.mean()),
+            "rows_per_stay_cv": float(push.rows_per_C1_cv.mean()),
+            "rows_per_hospital_max": float(push.rows_per_C2_max.mean()),
+            "rows_per_hospital_cv": float(push.rows_per_C2_cv.mean()),
+            "shd_reduction_by_check": float(1 - by["+ entity check"].shd_cpdag.mean() / push.shd_cpdag.mean()),
+        }
+    p_gain = paired_p(gain["real"].sort_index(), gain["uniform"].sort_index())
+    shd = {k: df[(df.links == k) & (df.arm == "pushed-down")].set_index("seed").sort_index().shd_cpdag
+           for k in ("real", "uniform")}
+    p_shd_links = paired_p(shd["real"], shd["uniform"])   # same mechanisms, paired by seed
+    r, u = links_rec["real"], links_rec["uniform"]
+    md += ["## E10. Real links, known truth: KGBench mechanisms on the eICU KG's entities\n",
+           f"{r['kgs']} mechanisms, each on the real links and on uniform links with the same entity counts; "
+           f"the join reproduced the generator's table in {r['join_matches_generator']} + "
+           f"{u['join_matches_generator']} KGs. Rows per stay: real max {r['rows_per_stay_max']:.0f} "
+           f"(CV {r['rows_per_stay_cv']:.2f}), uniform max {u['rows_per_stay_max']:.0f} "
+           f"(CV {u['rows_per_stay_cv']:.2f}). Pushed-down GES, real vs. uniform links: SHD "
+           f"{shd['real'].mean():.1f} vs. {shd['uniform'].mean():.1f} (paired p = {p_shd_links:.4g}). "
+           f"The entity-level check lowers SHD by "
+           f"{100 * r['shd_reduction_by_check']:.1f}% on real links and {100 * u['shd_reduction_by_check']:.1f}% "
+           f"on uniform ones (paired p = {p_gain:.4g}).\n", table(pd.DataFrame(rows))]
+    summary["e10"] = {"arms": {f"{x['links']} / {x['arm']}": x for x in rows}, "links": links_rec,
+                      "p_check_gain_real_vs_uniform": p_gain, "p_shd_real_vs_uniform": p_shd_links}
+
+
 def e5(md: list, summary: dict) -> None:
     path = os.path.join(OUT_DIR, "e5_efficiency.json")
     if not os.path.exists(path):
@@ -249,12 +342,92 @@ def e5(md: list, summary: dict) -> None:
            "```json\n" + json.dumps(summary["e5"], indent=2) + "\n```\n"]
 
 
+def e8(md: list, summary: dict) -> None:
+    path = os.path.join(OUT_DIR, "e8_real_kg.json")
+    if QUICK or not os.path.exists(path):
+        return
+    with open(path) as f:
+        r = summary["e8"] = json.load(f)
+    ent, din, dps, ds = r["kg_entities"], r["entities_in_data"], r["data_points_per_stay"], r["dataset"]
+    arms = pd.DataFrame([{"arm": a, "edges": v["edges"], "forbidden edges": len(v["forbidden_edges"]),
+                          "seconds": round(v["seconds"], 2)} for a, v in r["arms"].items()])
+    removed = ", ".join(f"{a} – {b}" for a, b in r["removed_by_entity_check"]) or "none"
+    md += ["## E8. A real multi-class KG: eICU-CRD Demo v2.0.1 (no ground truth)\n",
+           f"Built from the {ds['name']} {ds['version']} (doi:{ds['doi']}, {ds['licence']}): "
+           f"{ent['Hospital']} hospitals, {ent['ICUStay']:,} ICU stays, {ent['Diagnosis']:,} diagnoses, "
+           f"{r['kg_triples']:,} triples. "
+           f"{100 * r['diagnosis_records_repeating_a_diagnosis_of_the_stay']:.1f}% of the diagnosis records "
+           "repeat an earlier diagnosis of the same stay; the KG keeps each diagnosis of a stay once.\n",
+           f"The data query over {r['nodes']} property nodes returns {r['data_points']:,} data points "
+           f"({din['Hospital']} hospitals, {din['ICUStay']:,} stays, {din['Diagnosis']:,} diagnoses): a stay "
+           f"recurs {dps['mean']:.1f} times on average (median {dps['median']:.0f}, max {dps['max']}), and "
+           f"{r['stays_dropped']} stays drop out because a fact of the pattern is missing. Assumption 1 "
+           f"forbids {100 * r['pruning_rate']:.1f}% of the ordered node pairs.\n",
+           table(arms),
+           f"Edges the entity-level check removes from GES's graph: {removed}.\n",
+           f"Whole path (schema, constraint, join, discovery, fit, the three query kinds, RDF export, "
+           f"SHACL): {r['whole_path_seconds']:.0f} s; SHACL: {r['path']['shacl_violations']} violations, "
+           f"{r['path']['shacl_warnings']} warnings.\n"]
+
+
+def e11(md: list, summary: dict) -> None:
+    path = os.path.join(OUT_DIR, "e11_case_study.json")
+    if QUICK or not os.path.exists(path):
+        return
+    with open(path) as f:
+        r = summary["e11"] = json.load(f)
+    q, ans, ci95, boot = r["data_query"], r["answers"], r["bootstrap"]["ci95"], r["bootstrap"]
+    observed = pd.DataFrame([{"teaching hospital": k, "hospitals": v["hospitals"], "stays": v["stays"],
+                              "deaths": v["deaths"], "mortality": f"{100 * v['deaths'] / v['stays']:.1f}%"}
+                             for k, v in r["observed"].items() if isinstance(v, dict)])
+
+    def pp(key: str) -> str:
+        """A difference of two probabilities in percentage points, with its bootstrap interval."""
+        if key not in ans:
+            return "—"
+        lo, hi = ci95[key]
+        return f"{100 * ans[key]:+.1f} pp [{100 * lo:.1f}, {100 * hi:.1f}]"
+
+    hypotheses = pd.DataFrame([{"role": h["role"], "contrast": f"{h['node']} = {h['a']} vs. {h['b']}",
+                                "observational": pp(f"{k}_q1_difference"),
+                                "interventional": pp(f"{k}_q2_difference")}
+                               for k, h in r["hypotheses"].items()])
+    calibration = pd.DataFrame([{"stays": g, "n": v["n"], "observed": f"{100 * v['observed']:.1f}%",
+                                 "fitted": f"{100 * v['fitted']:.1f}%"}
+                                for g, v in r["calibration"].items()])
+    verdict = " ".join(line.strip("| ").strip() for line in r["falsification"]["report"].splitlines()
+                       if line.startswith("|") and "Falsification Summary" not in line)
+    cf, ex = r["counterfactual"], r["export"]
+    edges_in = ", ".join(f"{a}: {n}" for a, n in r["discovery_edges_at_outcome"].items())
+    md += ["## E11. Case study on the eICU demo KG: do teaching hospitals lower ICU mortality?\n",
+           f"Stay-level data query: {q['data_points']:,} stays at {q['hospitals']} hospitals, "
+           f"{len(q['nodes'])} property nodes. Edges learned into mortality ({edges_in}); the graph and "
+           "the hypotheses were fixed before any effect was estimated (kept, dropped and drawn edges: "
+           "`summary.json`, key `e11.curated`).\n",
+           table(observed),
+           "Mortality differences between the two values of each contrast, answered by the fitted SCM; "
+           f"95% intervals from {boot['succeeded']:,} of {boot['replicates']:,} resamples of "
+           f"{boot['unit']}s:\n",
+           table(hypotheses),
+           "Calibration of the mortality mechanism (logistic regression on standardised inputs):\n",
+           table(calibration),
+           f"Graph test (DoWhy's permutation test, {r['falsification']['n_permutations']} permutations): "
+           f"{verdict}\n",
+           f"Counterfactual for the stay <{cf['entity']}> with "
+           + ", ".join(f"do({n} = {v})" for n, v in cf["intervention"].items())
+           + f": predicted {cf['predicted']} (P = {cf['p_death']:.2f} over {cf['draws']:,} draws; "
+           f"factual {cf['factual']}).\n",
+           f"Export: {ex['triples']} triples, {ex['shacl_violations']} SHACL violations, "
+           f"{ex['shacl_warnings']} warnings; the paper's Listing 1 query returns "
+           f"{ex['listing_query_rows']} rows.\n"]
+
+
 def main() -> None:
     md, summary = ["# CausalWay — experiment report\n",
                    "Generated by `experiments/report.py` from the per-run rows in this directory. "
                    "Intervals are normal 95 % intervals of the mean; p-values are two-sided paired "
                    "Wilcoxon signed-rank tests.\n"], {}
-    for section in (e1, e2, e3, e4, e7, e5):
+    for section in (e1, e2, e3, e4, e4_c8, e7, e5, e8, e9, e10, e11):
         section(md, summary)
     with open(os.path.join(OUT_DIR, f"REPORT{SUFFIX}.md"), "w") as f:
         f.write("\n".join(md))
