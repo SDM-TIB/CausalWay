@@ -66,6 +66,8 @@ archives/
 experiments/sota/cache/
 # Cluster job logs (absolute paths of the cluster's file system).
 experiments/sota/logs/
+# E8 downloads the eICU demo tables (ODbL) and builds its KG here; neither is shipped.
+experiments/data/
 # LaTeX build files of the supplement.
 experiments/sota/supplement/*.aux
 experiments/sota/supplement/*.fdb_latexmk

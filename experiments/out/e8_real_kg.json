@@ -1,0 +1,167 @@
+{
+  "source_rows": {
+    "hospital": 186,
+    "patient (ICU stays)": 2520,
+    "diagnosis records": 24978
+  },
+  "diagnosis_records_repeating_a_diagnosis_of_the_stay": 0.664,
+  "kg_entities": {
+    "Hospital": 186,
+    "ICUStay": 2520,
+    "Diagnosis": 8400
+  },
+  "kg_diagnoses_per_stay": {
+    "mean": 3.897911832946636,
+    "max": 36,
+    "stays_without_diagnosis": 365
+  },
+  "kg_triples": 65365,
+  "build_seconds": 2.0087691249791533,
+  "data_query_seconds": 79.18269837507978,
+  "nodes": 13,
+  "data_points": 6783,
+  "entities_in_data": {
+    "Hospital": 149,
+    "ICUStay": 1707,
+    "Diagnosis": 6783
+  },
+  "data_points_per_stay": {
+    "mean": 3.9736379613356765,
+    "median": 3.0,
+    "max": 36
+  },
+  "data_points_per_hospital_mean": 45.52348993288591,
+  "dropped_constant_columns": [],
+  "pruning_rate": 0.11538461538461539,
+  "stays_dropped": 813,
+  "arms": {
+    "GES unconstrained": {
+      "seconds": 0.9261867918539792,
+      "edges": 18,
+      "forbidden_edges": [
+        [
+          "Diagnosis.activeAtDischarge",
+          "Hospital.bedsCategory"
+        ],
+        [
+          "Diagnosis.activeAtDischarge",
+          "Hospital.region"
+        ],
+        [
+          "Diagnosis.priority",
+          "Hospital.region"
+        ]
+      ]
+    },
+    "GES": {
+      "seconds": 0.5257352909538895,
+      "edges": 16,
+      "forbidden_edges": []
+    },
+    "GES + entity check": {
+      "seconds": 0.0318235419690609,
+      "edges": 9,
+      "forbidden_edges": []
+    },
+    "PC unconstrained": {
+      "seconds": 0.9933229170273989,
+      "edges": 35,
+      "forbidden_edges": [
+        [
+          "Diagnosis.activeAtDischarge",
+          "Hospital.region"
+        ],
+        [
+          "Diagnosis.activeAtDischarge",
+          "Hospital.teaching"
+        ],
+        [
+          "Diagnosis.priority",
+          "Hospital.region"
+        ]
+      ]
+    },
+    "PC": {
+      "seconds": 0.5658809160813689,
+      "edges": 35,
+      "forbidden_edges": []
+    }
+  },
+  "removed_by_entity_check": [
+    [
+      "Hospital.bedsCategory",
+      "Hospital.teaching"
+    ],
+    [
+      "Hospital.bedsCategory",
+      "ICUStay.admitSource"
+    ],
+    [
+      "Hospital.region",
+      "Hospital.teaching"
+    ],
+    [
+      "Hospital.region",
+      "ICUStay.admitSource"
+    ],
+    [
+      "Hospital.region",
+      "ICUStay.age"
+    ],
+    [
+      "Hospital.region",
+      "ICUStay.ethnicity"
+    ],
+    [
+      "Hospital.region",
+      "ICUStay.unitType"
+    ]
+  ],
+  "stages": {
+    "schema_seconds": 1.6447411249391735,
+    "triples": 65365,
+    "n_classes": 3,
+    "constraint_seconds": 0.00016862479969859123,
+    "join_seconds": 87.70426866598427,
+    "rows": 6783,
+    "columns": 13,
+    "pruning_rate": 0.11538461538461539
+  },
+  "path": {
+    "discovery_seconds": 0.5257075831759721,
+    "fit_seconds": 123.76647041691467,
+    "n_model_nodes": 13,
+    "training_rows": 6783,
+    "observational_seconds": 0.6549509998876601,
+    "observational_backend": "likelihood-weighting",
+    "n_targets": 12,
+    "interventional_seconds": 0.7378262078855187,
+    "counterfactual_seconds": 0.9146001669578254,
+    "counterfactual_draws": 1000,
+    "export_seconds": 17.04482987499796,
+    "exported_triples": 641,
+    "n_answers": 36,
+    "roundtrip_adjacency_identical": true,
+    "shacl_seconds": 2.8870572501327842,
+    "shacl_conforms": false,
+    "shacl_violations": 0,
+    "shacl_warnings": 4,
+    "n_shapes": 23,
+    "merged_triples": 66006,
+    "source_triples": 65365,
+    "path_query_seconds": 0.0031504170037806034,
+    "path_query_pairs": 39,
+    "path_query_matches_closure": true,
+    "listing_query_seconds": 0.006742459023371339,
+    "listing_query_rows": 12,
+    "vocab_classes": 16,
+    "vocab_properties": 37
+  },
+  "whole_path_seconds": 235.88062091567554,
+  "dataset": {
+    "name": "eICU Collaborative Research Database Demo",
+    "version": "2.0.1",
+    "doi": "10.13026/4mxk-na84",
+    "licence": "ODbL-1.0"
+  }
+}

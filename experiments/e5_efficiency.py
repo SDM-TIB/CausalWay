@@ -72,7 +72,10 @@ def stages(path: str) -> dict:
     return rec
 
 
-def clinic_pipeline(path: str) -> dict:
+def clinic_pipeline(path: str, parent: str = "Patient.tumorStage", entity_var: str = "Patient") -> dict:
+    """The whole path on one KG; ``parent`` is the intervened node, ``entity_var``
+    the BGP variable whose first entity gets the counterfactual (E8 reuses this
+    on a real KG)."""
     import numpy as np
     import rdflib
     from pyshacl import validate
@@ -101,10 +104,9 @@ def clinic_pipeline(path: str) -> dict:
     graph = model.spec.ocg
 
     cols = list(model.spec.columns)
-    parent = "Patient.tumorStage"
     level = sorted(model.spec.data[parent].astype(str).unique())[0]
     free = [c for c in cols if c != parent]
-    entity = sorted(set(model.spec.mat.entity_ids["Patient"]))[0]
+    entity = sorted(set(model.spec.mat.entity_ids[entity_var]))[0]
 
     R["observational_seconds"], cond = timed(lambda: model.condition(free, {parent: level}))
     R["observational_backend"] = next(iter(cond.values())).backend
@@ -143,10 +145,17 @@ def clinic_pipeline(path: str) -> dict:
 
     shapes = os.path.join(ROOT, "causalway", "shapes.ttl")
     t = time.perf_counter()
-    conforms, _, _ = validate(g, shacl_graph=shapes)
+    conforms, results, _ = validate(g, shacl_graph=shapes)
     R["shacl_seconds"] = time.perf_counter() - t
+    # pyshacl's ``conforms`` is False on a result of *any* severity, and two shapes are
+    # warnings by design (shapes.ttl: ValueRangeShape, AnswerUncertaintyShape), so the
+    # counts are kept apart: violations break the contract, warnings flag a gap.
     R["shacl_conforms"] = bool(conforms)
     SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
+    severities = [results.value(r, SH.resultSeverity)
+                  for r in results.subjects(rdflib.RDF.type, SH.ValidationResult)]
+    R["shacl_violations"] = sum(s == SH.Violation for s in severities)
+    R["shacl_warnings"] = sum(s == SH.Warning for s in severities)
     R["n_shapes"] = len(set(rdflib.Graph().parse(shapes).subjects(rdflib.RDF.type, SH.NodeShape)))
 
     # ---- SPARQL over the export merged into the source KG

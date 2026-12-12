@@ -1,0 +1,907 @@
+{
+  "data_query": {
+    "nodes": [
+      "Hospital.bedsCategory",
+      "Hospital.region",
+      "Hospital.teaching",
+      "ICUStay.admitSource",
+      "ICUStay.age",
+      "ICUStay.dischargeStatus",
+      "ICUStay.ethnicity",
+      "ICUStay.gender",
+      "ICUStay.stayDays",
+      "ICUStay.unitType"
+    ],
+    "data_points": 2019,
+    "stays": 2019,
+    "hospitals": 150,
+    "stays_per_hospital_mean": 13.46,
+    "pruning_rate": 0.0,
+    "dropped_constant_columns": []
+  },
+  "observed": {
+    "False": {
+      "stays": 1797,
+      "hospitals": 133,
+      "deaths": 139
+    },
+    "True": {
+      "stays": 222,
+      "hospitals": 17,
+      "deaths": 19
+    },
+    "teaching_hospitals": 17
+  },
+  "discovery": {
+    "GES unconstrained": [
+      [
+        "Hospital.bedsCategory",
+        "Hospital.region"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "ICUStay.unitType"
+      ],
+      [
+        "Hospital.region",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.ethnicity"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.gender"
+      ],
+      [
+        "Hospital.teaching",
+        "ICUStay.gender"
+      ]
+    ],
+    "GES": [
+      [
+        "Hospital.bedsCategory",
+        "Hospital.region"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "ICUStay.unitType"
+      ],
+      [
+        "Hospital.region",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.ethnicity"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.gender"
+      ],
+      [
+        "Hospital.teaching",
+        "ICUStay.gender"
+      ]
+    ],
+    "GES + entity check": [
+      [
+        "Hospital.bedsCategory",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "ICUStay.unitType"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.ethnicity"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.gender"
+      ],
+      [
+        "Hospital.teaching",
+        "ICUStay.gender"
+      ]
+    ]
+  },
+  "discovery_edges_at_outcome": {
+    "GES unconstrained": 0,
+    "GES": 0,
+    "GES + entity check": 0
+  },
+  "removed_by_entity_check": [
+    [
+      "Hospital.bedsCategory",
+      "Hospital.region"
+    ],
+    [
+      "Hospital.region",
+      "Hospital.teaching"
+    ]
+  ],
+  "curated": {
+    "kept": [
+      [
+        "Hospital.region",
+        "Hospital.bedsCategory"
+      ],
+      [
+        "Hospital.region",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "Hospital.teaching"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "ICUStay.unitType"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.ethnicity"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.gender"
+      ]
+    ],
+    "dropped": [
+      [
+        "Hospital.teaching",
+        "ICUStay.gender"
+      ]
+    ],
+    "drawn": [
+      [
+        "Hospital.teaching",
+        "ICUStay.dischargeStatus"
+      ],
+      [
+        "Hospital.bedsCategory",
+        "ICUStay.dischargeStatus"
+      ],
+      [
+        "Hospital.region",
+        "ICUStay.dischargeStatus"
+      ],
+      [
+        "ICUStay.gender",
+        "ICUStay.dischargeStatus"
+      ],
+      [
+        "ICUStay.age",
+        "ICUStay.dischargeStatus"
+      ],
+      [
+        "ICUStay.admitSource",
+        "ICUStay.dischargeStatus"
+      ]
+    ]
+  },
+  "hypotheses": {
+    "h2_teaching": {
+      "node": "Hospital.teaching",
+      "a": "True",
+      "b": "False",
+      "role": "the researcher's question"
+    },
+    "h1b_admit": {
+      "node": "ICUStay.admitSource",
+      "a": "Operating Room",
+      "b": "Emergency Department",
+      "role": "positive control"
+    },
+    "h1a_age": {
+      "node": "ICUStay.age",
+      "a": 77,
+      "b": 52,
+      "role": "positive control (upper vs lower quartile)"
+    }
+  },
+  "calibration_default_mechanism": {
+    "teaching=True": {
+      "n": 222,
+      "observed": 0.08558558558558559,
+      "fitted": 0.07460564503531655
+    },
+    "teaching=False": {
+      "n": 1797,
+      "observed": 0.0773511407902059,
+      "fitted": 0.07872746742194457
+    },
+    "admitSource=Operating Room": {
+      "n": 207,
+      "observed": 0.03864734299516908,
+      "fitted": 0.07478668454875953
+    },
+    "admitSource=Emergency Department": {
+      "n": 1040,
+      "observed": 0.06923076923076923,
+      "fitted": 0.0711464450666992
+    },
+    "age<=52": {
+      "n": 513,
+      "observed": 0.031189083820662766,
+      "fitted": 0.028740194625271605
+    },
+    "age>=77": {
+      "n": 533,
+      "observed": 0.14071294559099437,
+      "fitted": 0.13393442527001057
+    }
+  },
+  "calibration": {
+    "teaching=True": {
+      "n": 222,
+      "observed": 0.08558558558558559,
+      "fitted": 0.08549855000568717
+    },
+    "teaching=False": {
+      "n": 1797,
+      "observed": 0.0773511407902059,
+      "fitted": 0.07735783085327542
+    },
+    "admitSource=Operating Room": {
+      "n": 207,
+      "observed": 0.03864734299516908,
+      "fitted": 0.05044167993981261
+    },
+    "admitSource=Emergency Department": {
+      "n": 1040,
+      "observed": 0.06923076923076923,
+      "fitted": 0.06187201770314389
+    },
+    "age<=52": {
+      "n": 513,
+      "observed": 0.031189083820662766,
+      "fitted": 0.029318775632790128
+    },
+    "age>=77": {
+      "n": 533,
+      "observed": 0.14071294559099437,
+      "fitted": 0.13612757125771113
+    }
+  },
+  "mechanisms": {
+    "Hospital.bedsCategory": "InvertibleClassifierFCM",
+    "Hospital.region": "EmpiricalDistribution",
+    "Hospital.teaching": "InvertibleClassifierFCM",
+    "ICUStay.admitSource": "EmpiricalDistribution",
+    "ICUStay.age": "EmpiricalDistribution",
+    "ICUStay.dischargeStatus": "InvertibleClassifierFCM (LogisticRegression on standardised inputs)",
+    "ICUStay.ethnicity": "InvertibleClassifierFCM",
+    "ICUStay.gender": "InvertibleClassifierFCM",
+    "ICUStay.stayDays": "EmpiricalDistribution",
+    "ICUStay.unitType": "InvertibleClassifierFCM"
+  },
+  "answers": {
+    "h2_teaching_q1_a": 0.08919884556022176,
+    "h2_teaching_q2_a": 0.09416,
+    "h2_teaching_q1_b": 0.07593567677204152,
+    "h2_teaching_q2_b": 0.07306,
+    "h2_teaching_q1_difference": 0.013263168788180235,
+    "h2_teaching_q2_difference": 0.021099999999999994,
+    "h1b_admit_q1_a": 0.05000999999999999,
+    "h1b_admit_q2_a": 0.04964,
+    "h1b_admit_q1_b": 0.06655000000000001,
+    "h1b_admit_q2_b": 0.06846,
+    "h1b_admit_q1_difference": -0.01654000000000002,
+    "h1b_admit_q2_difference": -0.018819999999999996,
+    "h1a_age_q2_a": 0.10242,
+    "h1a_age_q2_b": 0.0467,
+    "h1a_age_q2_difference": 0.05572
+  },
+  "falsification": {
+    "n_permutations": 50,
+    "report": "+-------------------------------------------------------------------------------------------------------+\n|                                         Falsification Summary                                         |\n+-------------------------------------------------------------------------------------------------------+\n| The given DAG is informative because 0 / 50 of the permutations lie in the Markov                     |\n| equivalence class of the given DAG (p-value: 0.00).                                                   |\n| The given DAG violates 46/65 LMCs and is better than 76.0% of the permuted DAGs (p-value: 0.24).      |\n| Based on the provided significance level (0.05) and because the DAG is informative,                   |\n| we reject the DAG.                                                                                    |\n+-------------------------------------------------------------------------------------------------------+",
+    "falsifiable": true,
+    "falsified": true,
+    "summary": {
+      "11": {
+        "6": [
+          48,
+          44,
+          46,
+          50,
+          54,
+          50,
+          45,
+          51,
+          49,
+          48,
+          54,
+          48,
+          44,
+          50,
+          52,
+          44,
+          50,
+          48,
+          41,
+          50,
+          50,
+          47,
+          51,
+          50,
+          51,
+          51,
+          49,
+          47,
+          46,
+          50,
+          44,
+          49,
+          53,
+          48,
+          50,
+          49,
+          49,
+          48,
+          47,
+          45,
+          46,
+          44,
+          50,
+          44,
+          49,
+          47,
+          48,
+          52,
+          50,
+          52
+        ],
+        "5": 46,
+        "2": 65,
+        "8": [
+          0.7384615384615385,
+          0.676923076923077,
+          0.7076923076923077,
+          0.7692307692307693,
+          0.8307692307692308,
+          0.7692307692307693,
+          0.6923076923076923,
+          0.7846153846153846,
+          0.7538461538461538,
+          0.7384615384615385,
+          0.8307692307692308,
+          0.7384615384615385,
+          0.676923076923077,
+          0.7692307692307693,
+          0.8,
+          0.676923076923077,
+          0.7692307692307693,
+          0.7384615384615385,
+          0.6307692307692307,
+          0.7692307692307693,
+          0.7692307692307693,
+          0.7230769230769231,
+          0.7846153846153846,
+          0.7692307692307693,
+          0.7846153846153846,
+          0.7846153846153846,
+          0.7538461538461538,
+          0.7230769230769231,
+          0.7076923076923077,
+          0.7692307692307693,
+          0.676923076923077,
+          0.7538461538461538,
+          0.8153846153846154,
+          0.7384615384615385,
+          0.7692307692307693,
+          0.7538461538461538,
+          0.7538461538461538,
+          0.7384615384615385,
+          0.7230769230769231,
+          0.6923076923076923,
+          0.7076923076923077,
+          0.676923076923077,
+          0.7692307692307693,
+          0.676923076923077,
+          0.7538461538461538,
+          0.7230769230769231,
+          0.7384615384615385,
+          0.8,
+          0.7692307692307693,
+          0.8
+        ],
+        "7": 0.7076923076923077,
+        "3": 0.24,
+        "9": {
+          "('Hospital.bedsCategory', 'ICUStay.stayDays')": [
+            0.18586638786746923,
+            false
+          ],
+          "('Hospital.bedsCategory', 'ICUStay.admitSource')": [
+            0.0,
+            true
+          ],
+          "('Hospital.bedsCategory', 'ICUStay.age')": [
+            0.017299473338031723,
+            true
+          ],
+          "('Hospital.bedsCategory', 'ICUStay.ethnicity')": [
+            2.730260462158185e-12,
+            true
+          ],
+          "('Hospital.bedsCategory', 'ICUStay.gender')": [
+            4.3406389593769745e-12,
+            true
+          ],
+          "('Hospital.region', 'ICUStay.stayDays')": [
+            0.002470520608252369,
+            true
+          ],
+          "('Hospital.region', 'ICUStay.admitSource')": [
+            2.7580696615459033e-09,
+            true
+          ],
+          "('Hospital.region', 'ICUStay.age')": [
+            1.1428577350813818e-05,
+            true
+          ],
+          "('Hospital.teaching', 'ICUStay.stayDays')": [
+            0.4732619951116396,
+            false
+          ],
+          "('Hospital.teaching', 'ICUStay.unitType')": [
+            2.859807635147149e-08,
+            true
+          ],
+          "('Hospital.teaching', 'ICUStay.admitSource')": [
+            0.26440394940648115,
+            false
+          ],
+          "('Hospital.teaching', 'ICUStay.age')": [
+            0.18406777739952407,
+            false
+          ],
+          "('Hospital.teaching', 'ICUStay.ethnicity')": [
+            1.2182411192829257e-05,
+            true
+          ],
+          "('Hospital.teaching', 'ICUStay.gender')": [
+            0.04091495775609055,
+            true
+          ],
+          "('ICUStay.admitSource', 'ICUStay.stayDays')": [
+            4.168221323652688e-12,
+            true
+          ],
+          "('ICUStay.admitSource', 'ICUStay.unitType')": [
+            0.0,
+            true
+          ],
+          "('ICUStay.admitSource', 'Hospital.region')": [
+            2.7580696615459033e-09,
+            true
+          ],
+          "('ICUStay.admitSource', 'Hospital.bedsCategory')": [
+            3.3306690738754696e-16,
+            true
+          ],
+          "('ICUStay.admitSource', 'ICUStay.age')": [
+            0.0,
+            true
+          ],
+          "('ICUStay.admitSource', 'Hospital.teaching')": [
+            0.007507797940622285,
+            true
+          ],
+          "('ICUStay.admitSource', 'ICUStay.ethnicity')": [
+            3.1853847011209524e-06,
+            true
+          ],
+          "('ICUStay.admitSource', 'ICUStay.gender')": [
+            0.06236830921892578,
+            false
+          ],
+          "('ICUStay.age', 'ICUStay.stayDays')": [
+            1.0119115479656493e-05,
+            true
+          ],
+          "('ICUStay.age', 'ICUStay.unitType')": [
+            0.18917620533903234,
+            false
+          ],
+          "('ICUStay.age', 'ICUStay.admitSource')": [
+            0.0,
+            true
+          ],
+          "('ICUStay.age', 'Hospital.region')": [
+            1.1428577350813818e-05,
+            true
+          ],
+          "('ICUStay.age', 'Hospital.bedsCategory')": [
+            0.805151409874315,
+            false
+          ],
+          "('ICUStay.age', 'ICUStay.ethnicity')": [
+            4.440892098500626e-16,
+            true
+          ],
+          "('ICUStay.age', 'Hospital.teaching')": [
+            0.8539082290495528,
+            false
+          ],
+          "('ICUStay.age', 'ICUStay.gender')": [
+            0.0005061969633550767,
+            true
+          ],
+          "('ICUStay.dischargeStatus', 'ICUStay.stayDays')": [
+            0.010945217876877522,
+            true
+          ],
+          "('ICUStay.dischargeStatus', 'ICUStay.ethnicity')": [
+            0.6653678880284344,
+            false
+          ],
+          "('ICUStay.dischargeStatus', 'ICUStay.unitType')": [
+            0.6095950161650037,
+            false
+          ],
+          "('ICUStay.ethnicity', 'ICUStay.stayDays')": [
+            0.07035136194157954,
+            false
+          ],
+          "('ICUStay.ethnicity', 'ICUStay.unitType')": [
+            4.374611783930504e-12,
+            true
+          ],
+          "('ICUStay.ethnicity', 'ICUStay.admitSource')": [
+            3.6910566667880396e-05,
+            true
+          ],
+          "('ICUStay.ethnicity', 'Hospital.bedsCategory')": [
+            2.730260462158185e-12,
+            true
+          ],
+          "('ICUStay.ethnicity', 'ICUStay.age')": [
+            2.835731649497575e-12,
+            true
+          ],
+          "('ICUStay.ethnicity', 'Hospital.teaching')": [
+            3.062415432353305e-09,
+            true
+          ],
+          "('ICUStay.ethnicity', 'ICUStay.dischargeStatus')": [
+            0.179006143235108,
+            false
+          ],
+          "('ICUStay.ethnicity', 'ICUStay.gender')": [
+            0.0012024268135267802,
+            true
+          ],
+          "('ICUStay.gender', 'ICUStay.stayDays')": [
+            0.7673056791987729,
+            false
+          ],
+          "('ICUStay.gender', 'ICUStay.unitType')": [
+            0.00672668908907359,
+            true
+          ],
+          "('ICUStay.gender', 'ICUStay.admitSource')": [
+            0.03001471819972945,
+            true
+          ],
+          "('ICUStay.gender', 'Hospital.bedsCategory')": [
+            4.3406389593769745e-12,
+            true
+          ],
+          "('ICUStay.gender', 'ICUStay.age')": [
+            0.00026164128331751524,
+            true
+          ],
+          "('ICUStay.gender', 'Hospital.teaching')": [
+            0.10185038344195274,
+            false
+          ],
+          "('ICUStay.gender', 'ICUStay.ethnicity')": [
+            0.0012024268135267802,
+            true
+          ],
+          "('ICUStay.stayDays', 'ICUStay.unitType')": [
+            0.5896040179987481,
+            false
+          ],
+          "('ICUStay.stayDays', 'ICUStay.admitSource')": [
+            4.168221323652688e-12,
+            true
+          ],
+          "('ICUStay.stayDays', 'Hospital.region')": [
+            0.002470520608252369,
+            true
+          ],
+          "('ICUStay.stayDays', 'ICUStay.age')": [
+            1.0119115479656493e-05,
+            true
+          ],
+          "('ICUStay.stayDays', 'Hospital.bedsCategory')": [
+            0.021058036642418343,
+            true
+          ],
+          "('ICUStay.stayDays', 'Hospital.teaching')": [
+            0.003260547374345557,
+            true
+          ],
+          "('ICUStay.stayDays', 'ICUStay.ethnicity')": [
+            0.3475779175416286,
+            false
+          ],
+          "('ICUStay.stayDays', 'ICUStay.dischargeStatus')": [
+            8.006444706110116e-07,
+            true
+          ],
+          "('ICUStay.stayDays', 'ICUStay.gender')": [
+            0.57433301051048,
+            false
+          ],
+          "('ICUStay.unitType', 'ICUStay.stayDays')": [
+            0.5746856068815448,
+            false
+          ],
+          "('ICUStay.unitType', 'ICUStay.admitSource')": [
+            0.0,
+            true
+          ],
+          "('ICUStay.unitType', 'Hospital.region')": [
+            0.0,
+            true
+          ],
+          "('ICUStay.unitType', 'ICUStay.age')": [
+            0.00029960534469009037,
+            true
+          ],
+          "('ICUStay.unitType', 'ICUStay.ethnicity')": [
+            8.382389047323358e-07,
+            true
+          ],
+          "('ICUStay.unitType', 'Hospital.teaching')": [
+            0.00040357299336091224,
+            true
+          ],
+          "('ICUStay.unitType', 'ICUStay.dischargeStatus')": [
+            0.7637737607008299,
+            false
+          ],
+          "('ICUStay.unitType', 'ICUStay.gender')": [
+            0.00230922168599057,
+            true
+          ]
+        }
+      },
+      "12": {
+        "6": [
+          25,
+          26,
+          36,
+          35,
+          47,
+          36,
+          34,
+          44,
+          37,
+          21,
+          48,
+          27,
+          31,
+          41,
+          42,
+          29,
+          34,
+          24,
+          28,
+          35,
+          41,
+          28,
+          36,
+          33,
+          28,
+          31,
+          30,
+          39,
+          32,
+          36,
+          19,
+          26,
+          44,
+          35,
+          35,
+          24,
+          43,
+          35,
+          40,
+          34,
+          25,
+          20,
+          40,
+          21,
+          46,
+          35,
+          32,
+          38,
+          38,
+          38
+        ],
+        "5": 0,
+        "2": 65,
+        "8": [
+          0.38461538461538464,
+          0.4,
+          0.5538461538461539,
+          0.5384615384615384,
+          0.7230769230769231,
+          0.5538461538461539,
+          0.5230769230769231,
+          0.676923076923077,
+          0.5692307692307692,
+          0.3230769230769231,
+          0.7384615384615385,
+          0.4153846153846154,
+          0.47692307692307695,
+          0.6307692307692307,
+          0.6461538461538462,
+          0.4461538461538462,
+          0.5230769230769231,
+          0.36923076923076925,
+          0.4307692307692308,
+          0.5384615384615384,
+          0.6307692307692307,
+          0.4307692307692308,
+          0.5538461538461539,
+          0.5076923076923077,
+          0.4307692307692308,
+          0.47692307692307695,
+          0.46153846153846156,
+          0.6,
+          0.49230769230769234,
+          0.5538461538461539,
+          0.2923076923076923,
+          0.4,
+          0.676923076923077,
+          0.5384615384615384,
+          0.5384615384615384,
+          0.36923076923076925,
+          0.6615384615384615,
+          0.5384615384615384,
+          0.6153846153846154,
+          0.5230769230769231,
+          0.38461538461538464,
+          0.3076923076923077,
+          0.6153846153846154,
+          0.3230769230769231,
+          0.7076923076923077,
+          0.5384615384615384,
+          0.49230769230769234,
+          0.5846153846153846,
+          0.5846153846153846,
+          0.5846153846153846
+        ],
+        "7": 0.0,
+        "3": 0.0
+      },
+      "16": []
+    }
+  },
+  "bootstrap": {
+    "replicates": 1000,
+    "succeeded": 1000,
+    "unit": "hospital",
+    "errors": [],
+    "ci95": {
+      "h2_teaching_q1_a": [
+        0.045051313729316526,
+        0.13645443626828693
+      ],
+      "h2_teaching_q2_a": [
+        0.0542085,
+        0.13428700000000002
+      ],
+      "h2_teaching_q1_b": [
+        0.060209163394185826,
+        0.09026723263864586
+      ],
+      "h2_teaching_q2_b": [
+        0.0595735,
+        0.0883005
+      ],
+      "h2_teaching_q1_difference": [
+        -0.029865481405345028,
+        0.06247520275217685
+      ],
+      "h2_teaching_q2_difference": [
+        -0.018263000000000005,
+        0.061891999999999996
+      ],
+      "h1b_admit_q1_a": [
+        0.033735749999999995,
+        0.06870025
+      ],
+      "h1b_admit_q2_a": [
+        0.034016500000000005,
+        0.0687
+      ],
+      "h1b_admit_q1_b": [
+        0.05363525,
+        0.0804025
+      ],
+      "h1b_admit_q2_b": [
+        0.053315,
+        0.0802465
+      ],
+      "h1b_admit_q1_difference": [
+        -0.033821749999999984,
+        0.0013350000000000074
+      ],
+      "h1b_admit_q2_difference": [
+        -0.0337805,
+        0.0014599999999999962
+      ],
+      "h1a_age_q2_a": [
+        0.08586,
+        0.12698500000000001
+      ],
+      "h1a_age_q2_b": [
+        0.034019,
+        0.059581
+      ],
+      "h1a_age_q2_difference": [
+        0.040097,
+        0.07816300000000001
+      ]
+    }
+  },
+  "counterfactual": {
+    "entity": "http://eicu.example.org/stay/1083722",
+    "intervention": {
+      "Hospital.teaching": "True"
+    },
+    "factual": "Expired",
+    "p_death": 1.0,
+    "predicted": "Expired",
+    "draws": 1000
+  },
+  "export": {
+    "triples": 389,
+    "shacl_violations": 0,
+    "shacl_warnings": 6,
+    "listing_query_rows": 9
+  },
+  "seconds": {
+    "data_query": 23.033354037004756,
+    "discovery": 2.0632639410032425,
+    "fit": 61.31953048298601,
+    "answers": 50.053328271984356,
+    "falsification": 800.6988549390226,
+    "bootstrap": 877.0999713609926,
+    "counterfactual": 0.2582442359998822,
+    "export": 96.79256830798113,
+    "shacl": 7.2785737559897825
+  },
+  "seconds_excluding_bootstrap": 240.79886303294916,
+  "host": {
+    "node": "gfn1012",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "workers": 40,
+    "slurm_cpus": "40"
+  },
+  "dataset": {
+    "name": "eICU Collaborative Research Database Demo",
+    "version": "2.0.1",
+    "doi": "10.13026/4mxk-na84",
+    "licence": "ODbL-1.0"
+  }
+}
