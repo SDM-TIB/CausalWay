@@ -1,216 +1,290 @@
 @prefix cw: <https://w3id.org/causalway/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 
 cw:CausalDiscoveryRun a rdfs:Class ;
     rdfs:label "CausalDiscoveryRun" ;
-    rdfs:comment "One execution of a causal-discovery method (or of expert curation) over one knowledge graph." .
+    rdfs:comment "One execution of a causal-discovery method (or of expert curation) over one knowledge graph." ;
+    rdfs:isDefinedBy cw: .
 
 cw:CausalEdge a rdfs:Class ;
     rdfs:label "CausalEdge" ;
-    rdfs:comment "A directed causal edge of one graph, with the relational path along which the cause reaches the effect." .
+    rdfs:comment "A directed causal edge of one graph, with the relational path along which the cause reaches the effect." ;
+    rdfs:isDefinedBy cw: .
 
 cw:CausalMechanism a rdfs:Class ;
     rdfs:label "CausalMechanism" ;
-    rdfs:comment "The mechanism a structural causal model assigned to one node." .
+    rdfs:comment "The mechanism a structural causal model assigned to one node." ;
+    rdfs:isDefinedBy cw: .
 
 cw:CausalModel a rdfs:Class ;
     rdfs:label "CausalModel" ;
-    rdfs:comment "A causal model fitted on one causal graph: a structural causal model (one mechanism per node) or a causal Bayesian network (one CPT per node)." .
+    rdfs:comment "A causal model fitted on one causal graph: a structural causal model (one mechanism per node) or a causal Bayesian network (one CPT per node)." ;
+    rdfs:isDefinedBy cw: .
 
 cw:CausalNode a rdfs:Class ;
     rdfs:label "CausalNode" ;
-    rdfs:comment "A causal node (D_p, p, R_p) of one graph: property p, scoped to the domain class D_p and the range R_p." .
+    rdfs:comment "A causal node (D_p, p, R_p) of one graph: property p, scoped to the domain class D_p and the range R_p." ;
+    rdfs:isDefinedBy cw: .
 
 cw:Condition a rdfs:Class ;
     rdfs:label "Condition" ;
-    rdfs:comment "Z = z: one node observed at one value." .
+    rdfs:comment "Z = z: one node observed at one value." ;
+    rdfs:isDefinedBy cw: .
 
 cw:ConditionalAnswer a rdfs:Class ;
     rdfs:label "ConditionalAnswer" ;
-    rdfs:comment "The answer to a cw:ConditionalQuery for one target node." .
+    rdfs:comment "The answer to a cw:ConditionalQuery for one target node." ;
+    rdfs:isDefinedBy cw: .
 
 cw:ConditionalQuery a rdfs:Class ;
     rdfs:label "ConditionalQuery" ;
-    rdfs:comment "P(V | Z = z): what the targets are observed to be in the (sub-)population selected by the conditions." .
+    rdfs:comment "P(V | Z = z): what the targets are observed to be in the (sub-)population selected by the conditions." ;
+    rdfs:isDefinedBy cw: .
 
 cw:CounterfactualAnswer a rdfs:Class ;
     rdfs:label "CounterfactualAnswer" ;
-    rdfs:comment "The answer to a cw:CounterfactualQuery for one target node." .
+    rdfs:comment "The answer to a cw:CounterfactualQuery for one target node." ;
+    rdfs:isDefinedBy cw: .
 
 cw:CounterfactualQuery a rdfs:Class ;
     rdfs:label "CounterfactualQuery" ;
-    rdfs:comment "P(V_{do(X = x)} | e): what the targets would have been for one unit e — a named entity or a hand-described unit — had X been x." .
+    rdfs:comment "P(V_{do(X = x)} | e): what the targets would have been for one unit e — a named entity or a hand-described unit — had X been x." ;
+    rdfs:isDefinedBy cw: .
 
 cw:Intervention a rdfs:Class ;
     rdfs:label "Intervention" ;
-    rdfs:comment "do(X = x): one node set to one value." .
+    rdfs:comment "do(X = x): one node set to one value." ;
+    rdfs:isDefinedBy cw: .
 
 cw:InterventionalAnswer a rdfs:Class ;
     rdfs:label "InterventionalAnswer" ;
-    rdfs:comment "The answer to a cw:InterventionalQuery for one target node." .
+    rdfs:comment "The answer to a cw:InterventionalQuery for one target node." ;
+    rdfs:isDefinedBy cw: .
 
 cw:InterventionalQuery a rdfs:Class ;
     rdfs:label "InterventionalQuery" ;
-    rdfs:comment "P(V | do(X = x), Z = z): what the targets would be in the (sub-)population if X were set to x." .
+    rdfs:comment "P(V | do(X = x), Z = z): what the targets would be in the (sub-)population if X were set to x." ;
+    rdfs:isDefinedBy cw: .
 
 cw:ModelFittingRun a rdfs:Class ;
     rdfs:label "ModelFittingRun" ;
-    rdfs:comment "One execution of model fitting that produced a cw:CausalModel." .
+    rdfs:comment "One execution of model fitting that produced a cw:CausalModel." ;
+    rdfs:isDefinedBy cw: .
 
 cw:OntologicalCausalGraph a rdfs:Class ;
     rdfs:label "OntologicalCausalGraph" ;
-    rdfs:comment "A discovered ontological causal graph G = (N, E_N): a DAG over causal nodes (D_p, p, R_p)." .
+    rdfs:comment "A discovered ontological causal graph G = (N, E_N): a DAG over causal nodes (D_p, p, R_p)." ;
+    rdfs:isDefinedBy cw: .
 
 cw:Parameter a rdfs:Class ;
     rdfs:label "Parameter" ;
-    rdfs:comment "One named setting of a run: a seed, a significance level, maxhop, topologicalConstraint, and so on." .
+    rdfs:comment "One named setting of a run: a seed, a significance level, maxhop, topologicalConstraint, and so on." ;
+    rdfs:isDefinedBy cw: .
 
 cw:aboutEntity a rdf:Property ;
     rdfs:label "aboutEntity" ;
-    rdfs:comment "Counterfactual only: the individual of the source KG the query is about." .
+    rdfs:comment "Counterfactual only: the individual of the source KG the query is about." ;
+    rdfs:isDefinedBy cw: .
 
 cw:artifactChecksum a rdf:Property ;
     rdfs:label "artifactChecksum" ;
-    rdfs:comment "sha256 of the saved model file (scm.pkl), so a reader can check that the artifact at hand is the one that produced an answer." .
+    rdfs:comment "sha256 of the saved model file (scm.pkl), so a reader can check that the artifact at hand is the one that produced an answer." ;
+    rdfs:isDefinedBy cw: .
 
 cw:byMethod a rdf:Property ;
     rdfs:label "byMethod" ;
-    rdfs:comment "The method a run executed: GES, PC, NOTEARS, ... for discovery, 'curated' for an expert-assembled graph, dowhy.gcm or pgmpy for fitting." .
+    rdfs:comment "The method a run executed: GES, PC, NOTEARS, ... for discovery, 'curated' for an expert-assembled graph, dowhy.gcm or pgmpy for fitting." ;
+    rdfs:isDefinedBy cw: .
 
 cw:cause a rdf:Property ;
     rdfs:label "cause" ;
-    rdfs:comment "The causal node an edge starts from." .
+    rdfs:comment "The causal node an edge starts from." ;
+    rdfs:isDefinedBy cw: .
 
 cw:curated a rdf:Property ;
     rdfs:label "curated" ;
-    rdfs:comment "True iff an expert reviewed the edge and kept it (or added it)." .
+    rdfs:comment "True iff an expert reviewed the edge and kept it (or added it)." ;
+    rdfs:isDefinedBy cw: .
 
 cw:discoveredBy a rdf:Property ;
     rdfs:label "discoveredBy" ;
-    rdfs:comment "The cw:CausalDiscoveryRun that produced this graph." .
+    rdfs:comment "The cw:CausalDiscoveryRun that produced this graph." ;
+    rdfs:isDefinedBy cw: .
 
 cw:discoveredTime a rdf:Property ;
     rdfs:label "discoveredTime" ;
-    rdfs:comment "When the discovery run finished." .
+    rdfs:comment "When the discovery run finished." ;
+    rdfs:isDefinedBy cw: .
 
 cw:domain a rdf:Property ;
     rdfs:label "domain" ;
-    rdfs:comment "Domain class D_p of a causal node. Deliberately not rdfs:domain, whose entailment would make the node an rdf:Property and intersect domains globally." .
+    rdfs:comment "Domain class D_p of a causal node. Deliberately not rdfs:domain, whose entailment would make the node an rdf:Property and intersect domains globally." ;
+    rdfs:isDefinedBy cw: .
 
 cw:effect a rdf:Property ;
     rdfs:label "effect" ;
-    rdfs:comment "The causal node an edge points to." .
+    rdfs:comment "The causal node an edge points to." ;
+    rdfs:isDefinedBy cw: .
 
 cw:evaluatedBy a rdf:Property ;
     rdfs:label "evaluatedBy" ;
-    rdfs:comment "The cw:CausalModel that computed this answer." .
+    rdfs:comment "The cw:CausalModel that computed this answer." ;
+    rdfs:isDefinedBy cw: .
 
 cw:evaluatedTime a rdf:Property ;
     rdfs:label "evaluatedTime" ;
-    rdfs:comment "When this answer was computed." .
+    rdfs:comment "When this answer was computed." ;
+    rdfs:isDefinedBy cw: .
 
 cw:factualValue a rdf:Property ;
     rdfs:label "factualValue" ;
-    rdfs:comment "Counterfactual only: what the node actually was for the unit." .
+    rdfs:comment "Counterfactual only: what the node actually was for the unit." ;
+    rdfs:isDefinedBy cw: .
 
 cw:fittedBy a rdf:Property ;
     rdfs:label "fittedBy" ;
-    rdfs:comment "The cw:ModelFittingRun that produced this model." .
+    rdfs:comment "The cw:ModelFittingRun that produced this model." ;
+    rdfs:isDefinedBy cw: .
 
 cw:fittedTime a rdf:Property ;
     rdfs:label "fittedTime" ;
-    rdfs:comment "When the fitting run finished." .
+    rdfs:comment "When the fitting run finished." ;
+    rdfs:isDefinedBy cw: .
 
 cw:forQuery a rdf:Property ;
     rdfs:label "forQuery" ;
-    rdfs:comment "The query this answer answers." .
+    rdfs:comment "The query this answer answers." ;
+    rdfs:isDefinedBy cw: .
 
 cw:hasCondition a rdf:Property ;
     rdfs:label "hasCondition" ;
-    rdfs:comment "A condition of the query (the set Z). On a counterfactual, the observed state of a hand-described unit." .
+    rdfs:comment "A condition of the query (the set Z). On a counterfactual, the observed state of a hand-described unit." ;
+    rdfs:isDefinedBy cw: .
 
 cw:hasIntervention a rdf:Property ;
     rdfs:label "hasIntervention" ;
-    rdfs:comment "An intervention of the query (the set X; several = a joint do())." .
+    rdfs:comment "An intervention of the query (the set X; several = a joint do())." ;
+    rdfs:isDefinedBy cw: .
 
 cw:hasMechanism a rdf:Property ;
     rdfs:label "hasMechanism" ;
-    rdfs:comment "A cw:CausalMechanism of this model, one per node." .
+    rdfs:comment "A cw:CausalMechanism of this model, one per node." ;
+    rdfs:isDefinedBy cw: .
 
 cw:hasParameter a rdf:Property ;
     rdfs:label "hasParameter" ;
-    rdfs:comment "A cw:Parameter of this run." .
+    rdfs:comment "A cw:Parameter of this run." ;
+    rdfs:isDefinedBy cw: .
 
 cw:inGraph a rdf:Property ;
     rdfs:label "inGraph" ;
-    rdfs:comment "The graph a node or an edge belongs to (exactly one)." .
+    rdfs:comment "The graph a node or an edge belongs to (exactly one)." ;
+    rdfs:isDefinedBy cw: .
 
 cw:invertible a rdf:Property ;
     rdfs:label "invertible" ;
-    rdfs:comment "Whether the mechanism's noise can be abducted from an observation — i.e. whether a counterfactual on this node is defined." .
+    rdfs:comment "Whether the mechanism's noise can be abducted from an observation — i.e. whether a counterfactual on this node is defined." ;
+    rdfs:isDefinedBy cw: .
 
 cw:mechanismType a rdf:Property ;
     rdfs:label "mechanismType" ;
-    rdfs:comment "Class name of the mechanism, e.g. InvertibleClassifierFCM." .
+    rdfs:comment "Class name of the mechanism, e.g. InvertibleClassifierFCM." ;
+    rdfs:isDefinedBy cw: .
 
 cw:observedValue a rdf:Property ;
     rdfs:label "observedValue" ;
-    rdfs:comment "The value a condition observes." .
+    rdfs:comment "The value a condition observes." ;
+    rdfs:isDefinedBy cw: .
 
 cw:onGraph a rdf:Property ;
     rdfs:label "onGraph" ;
-    rdfs:comment "The causal graph a query is posed on, or a model is fitted on." .
+    rdfs:comment "The causal graph a query is posed on, or a model is fitted on." ;
+    rdfs:isDefinedBy cw: .
 
 cw:onNode a rdf:Property ;
     rdfs:label "onNode" ;
-    rdfs:comment "The causal node an intervention, condition, answer or mechanism is about." .
+    rdfs:comment "The causal node an intervention, condition, answer or mechanism is about." ;
+    rdfs:isDefinedBy cw: .
 
 cw:onProperty a rdf:Property ;
     rdfs:label "onProperty" ;
-    rdfs:comment "Shortcut: the cw:property of cw:onNode." .
+    rdfs:comment "Shortcut: the cw:property of cw:onNode." ;
+    rdfs:isDefinedBy cw: .
 
 cw:parameterName a rdf:Property ;
     rdfs:label "parameterName" ;
-    rdfs:comment "Name of a parameter, e.g. 'seed' or 'maxhop'." .
+    rdfs:comment "Name of a parameter, e.g. 'seed' or 'maxhop'." ;
+    rdfs:isDefinedBy cw: .
 
 cw:parameterValue a rdf:Property ;
     rdfs:label "parameterValue" ;
-    rdfs:comment "Value of a parameter, as a typed literal (xsd:integer, xsd:double, xsd:boolean or a plain string)." .
+    rdfs:comment "Value of a parameter, as a typed literal (xsd:integer, xsd:double, xsd:boolean or a plain string)." ;
+    rdfs:isDefinedBy cw: .
 
 cw:predictedValue a rdf:Property ;
     rdfs:label "predictedValue" ;
-    rdfs:comment "The answer: the most probable value of a categorical node, the mean of a continuous one." .
+    rdfs:comment "The answer: the most probable value of a categorical node, the mean of a continuous one." ;
+    rdfs:isDefinedBy cw: .
 
 cw:probability a rdf:Property ;
     rdfs:label "probability" ;
-    rdfs:comment "Categorical nodes only: the probability of cw:predictedValue." .
+    rdfs:comment "Categorical nodes only: the probability of cw:predictedValue." ;
+    rdfs:isDefinedBy cw: .
 
 cw:property a rdf:Property ;
     rdfs:label "property" ;
-    rdfs:comment "The property p of a causal node." .
+    rdfs:comment "The property p of a causal node." ;
+    rdfs:isDefinedBy cw: .
 
 cw:range a rdf:Property ;
     rdfs:label "range" ;
-    rdfs:comment "Range R_p of a causal node: a class for an object property, a datatype for a data property. Deliberately not rdfs:range, for the reason given at cw:domain." .
+    rdfs:comment "Range R_p of a causal node: a class for an object property, a datatype for a data property. Deliberately not rdfs:range, for the reason given at cw:domain." ;
+    rdfs:isDefinedBy cw: .
 
 cw:setValue a rdf:Property ;
     rdfs:label "setValue" ;
-    rdfs:comment "The value an intervention sets its node to." .
+    rdfs:comment "The value an intervention sets its node to." ;
+    rdfs:isDefinedBy cw: .
 
 cw:sourceKG a rdf:Property ;
     rdfs:label "sourceKG" ;
-    rdfs:comment "The knowledge graph a run read: a file name or a SPARQL endpoint." .
+    rdfs:comment "The knowledge graph a run read: a file name or a SPARQL endpoint." ;
+    rdfs:isDefinedBy cw: .
 
 cw:std a rdf:Property ;
     rdfs:label "std" ;
-    rdfs:comment "Continuous nodes only: the standard deviation around cw:predictedValue." .
+    rdfs:comment "Continuous nodes only: the standard deviation around cw:predictedValue." ;
+    rdfs:isDefinedBy cw: .
 
 cw:viaRelationalPath a rdf:Property ;
     rdfs:label "viaRelationalPath" ;
-    rdfs:comment "The relational path from the cause's domain to the effect's domain, as a SPARQL 1.1 property path: '<p>' a forward hop, '^<p>' an inverse hop, '/' a sequence. Absent on an intra-class (epsilon) edge, whose cause and effect belong to one entity." .
+    rdfs:comment "The relational path from the cause's domain to the effect's domain, as a SPARQL 1.1 property path: '<p>' a forward hop, '^<p>' an inverse hop, '/' a sequence. Absent on an intra-class (epsilon) edge, whose cause and effect belong to one entity." ;
+    rdfs:isDefinedBy cw: .
 
 cw:weight a rdf:Property ;
     rdfs:label "weight" ;
-    rdfs:comment "Method-assigned strength of the edge (a coefficient or a score). In a curated graph, the fraction of discovery runs that proposed the edge. Absent on an edge an expert added by hand." .
+    rdfs:comment "Method-assigned strength of the edge (a coefficient or a score). In a curated graph, the fraction of discovery runs that proposed the edge. Absent on an edge an expert added by hand." ;
+    rdfs:isDefinedBy cw: .
+
+<https://orcid.org/0000-0003-1160-8727> schema:name "Maria-Esther Vidal" .
+
+<https://orcid.org/0000-0003-3117-0881> schema:name "Hao Huang" .
+
+cw: a owl:Ontology ;
+    dcterms:creator <https://orcid.org/0000-0003-1160-8727>,
+        <https://orcid.org/0000-0003-3117-0881> ;
+    dcterms:description """Terms for publishing causal knowledge about a knowledge graph as RDF: the ontological causal graphs discovered over its properties (cw:OntologicalCausalGraph, whose cw:CausalNode is a triple (D_p, p, R_p)), the causal models fitted on them (cw:CausalModel), and the conditional, interventional and counterfactual queries posed on a graph, with the answer each model gives for each target node.
+
+The terms carry no rdfs:domain or rdfs:range. What each class may carry is stated as SHACL in [shapes.ttl](https://github.com/SDM-TIB/CausalWay/blob/main/causalway/shapes.ttl), where it is checked rather than entailed. Instance IRIs minted under this namespace (graph/, model/, query/, answer/, ...) identify exported resources; they redirect to this page and do not dereference to their data.""" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "CausalWay vocabulary" ;
+    vann:preferredNamespacePrefix "cw" ;
+    vann:preferredNamespaceUri "https://w3id.org/causalway/" ;
+    rdfs:seeAlso <https://github.com/SDM-TIB/CausalWay> ;
+    owl:versionInfo "1.0.0" .
 
