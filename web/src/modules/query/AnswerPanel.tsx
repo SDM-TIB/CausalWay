@@ -123,7 +123,7 @@ export function AnswerLogPanel({ kinds }: { kinds?: AnswerKind[] }) {
           )}
           {answers.length > 0 && projectId && (
             <a
-              href={`/api/projects/${projectId}/export?what=answers&format=csv`}
+              href={api.exportUrl(projectId, 'answers', 'csv')}
               download
               aria-label="Download the query log as CSV"
               title="Export every answer with its estimand and backend (CSV)"
