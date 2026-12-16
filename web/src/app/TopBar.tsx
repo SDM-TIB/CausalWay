@@ -2,6 +2,8 @@ import { useStore } from '../stores/useStore'
 import { MODULES } from './modules'
 import type { ModuleId } from '../stores/useStore'
 import { Button, Icon, IconButton, Spinner } from './ui'
+import { NextMark } from './Guide'
+import { STEP_HOME, nextStep } from '../lib/guide'
 import { ExportMenu } from './ExportMenu'
 import { ImportButton } from './ImportButton'
 
@@ -32,6 +34,7 @@ function ModuleNav() {
   const hasSchema = useStore((s) => s.schema !== null)
   const graph = useStore((s) => s.graph)
   const caps = useStore((s) => s.capabilities)
+  const step = useStore(nextStep)
 
   /**
    * W29. "No source loaded" used to be the only way a module could be
@@ -59,6 +62,8 @@ function ModuleNav() {
         const active = module === m.id
         const lockReason = lockOf(m.id)
         const locked = lockReason !== null
+        // The next step lives in another module: its tab is the thing to press.
+        const next = step !== null && STEP_HOME[step].module === m.id && !active && !locked
         const done =
           (m.id === 'preprocess' && hasSchema) ||
           (m.id === 'discovery' && (graph?.n_edges ?? 0) > 0)
@@ -68,26 +73,31 @@ function ModuleNav() {
             onClick={() => !locked && setModule(m.id)}
             disabled={locked}
             title={lockReason ?? `${m.label} — ${m.sub}`}
-            aria-label={`Step ${m.n}: ${m.label}${locked ? ` (${lockReason})` : ''}`}
+            aria-label={`Step ${m.n}: ${m.label}${locked ? ` (${lockReason})` : next ? ' (next step)' : ''}`}
             aria-current={active ? 'page' : undefined}
             className={`group relative flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-left transition-all duration-150 min-[1400px]:gap-2 min-[1400px]:px-2.5 ${
               active
                 ? 'bg-surface text-ink shadow-[var(--ck-shadow)]'
                 : locked
                   ? 'cursor-not-allowed text-faint/70'
-                  : 'text-muted hover:bg-surface/70 hover:text-ink'
+                  : next
+                    ? 'bg-indigo text-onaccent shadow-sm hover:brightness-110'
+                    : 'text-muted hover:bg-surface/70 hover:text-ink'
             }`}
           >
             <span
               className={`grid size-[18px] shrink-0 place-items-center rounded-md font-mono text-[10px] font-semibold transition-colors ${
+                // Tinted, not filled: filled indigo is the next step (lib/guide.ts).
                 active
-                  ? 'bg-indigo text-onaccent'
-                  : done
-                    ? 'bg-green/15 text-green'
-                    : 'bg-surface3 text-faint'
+                  ? 'bg-indigo/15 text-indigo'
+                  : next
+                    ? 'bg-onaccent/20 text-onaccent'
+                    : done
+                      ? 'bg-green/15 text-green'
+                      : 'bg-surface3 text-faint'
               }`}
             >
-              {done && !active ? <Icon name="check" className="text-[11px]" /> : m.n}
+              {done && !active && !next ? <Icon name="check" className="text-[11px]" /> : m.n}
             </span>
             {/* Three widths, one set of functions (HIG layout › Adaptability): the
                 two-line label only where it fits beside everything else; the label
@@ -97,13 +107,16 @@ function ModuleNav() {
                 out of sight behind a hidden scrollbar. */}
             <span className="hidden flex-col leading-tight min-[1400px]:flex">
               <span className="text-[13px] font-medium">{m.label}</span>
-              <span className="text-[10px] uppercase tracking-wide text-faint">
+              <span
+                className={`text-[10px] uppercase tracking-wide ${next ? 'text-onaccent' : 'text-faint'}`}
+              >
                 {m.built ? m.sub : 'planned'}
               </span>
             </span>
             <span className="hidden text-[13px] font-medium md:max-[1399px]:inline">
               {m.label}
             </span>
+            {next && <NextMark />}
           </button>
         )
       })}
@@ -114,6 +127,13 @@ function ModuleNav() {
 export function TopBar() {
   const { leftOpen, rightOpen, theme, busy } = useStore()
   const { toggleLeft, toggleRight, toggleTheme, newProject } = useStore()
+  // A next step inside a collapsed rail is invisible, so the rail's own toggle stands in.
+  const hiddenRail = useStore((s) => {
+    const step = nextStep(s)
+    if (!step || STEP_HOME[step].module !== s.module) return null
+    const rail = STEP_HOME[step].rail
+    return (rail === 'left' && !s.leftOpen) || (rail === 'right' && !s.rightOpen) ? rail : null
+  })
 
   return (
     <header className="themed z-30 flex h-13 shrink-0 items-center gap-3 border-b border-line bg-surface/85 px-3 py-2 backdrop-blur-xl">
@@ -121,8 +141,8 @@ export function TopBar() {
 
       <div className="flex shrink-0 items-center gap-0.5 border-l border-line pl-2">
         <IconButton
-          label={leftOpen ? 'Hide left sidebar (⌘[)' : 'Show left sidebar (⌘[)'}
-          variant="ghost"
+          label={leftOpen ? 'Hide left sidebar (⌘[)' : `Show left sidebar (⌘[)${hiddenRail === 'left' ? ' (next step)' : ''}`}
+          variant={hiddenRail === 'left' ? 'primary' : 'ghost'}
           size="sm"
           active={leftOpen}
           onClick={toggleLeft}
@@ -130,8 +150,8 @@ export function TopBar() {
           <Icon name="panelLeft" className="text-[15px]" />
         </IconButton>
         <IconButton
-          label={rightOpen ? 'Hide right sidebar (⌘])' : 'Show right sidebar (⌘])'}
-          variant="ghost"
+          label={rightOpen ? 'Hide right sidebar (⌘])' : `Show right sidebar (⌘])${hiddenRail === 'right' ? ' (next step)' : ''}`}
+          variant={hiddenRail === 'right' ? 'primary' : 'ghost'}
           size="sm"
           active={rightOpen}
           onClick={toggleRight}

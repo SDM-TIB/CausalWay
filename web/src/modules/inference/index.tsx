@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useStore } from '../../stores/useStore'
+import { StepHint } from '../../app/Guide'
+import { boardMoved } from '../../lib/guide'
 import { AppShell } from '../../app/AppShell'
 import { Button, Empty, Icon, Note, Panel, Select } from '../../app/ui'
 import { BoardLegend, QueryBoard, defaultValue, useBoardMenu } from '../query/QueryBoard'
@@ -61,27 +63,7 @@ export function InferenceModule() {
 
   // The cards are stale the moment the board changes: showing yesterday's posterior
   // under today's estimand is the one way this screen could actively mislead.
-  //
-  // Compare the *assignments*, not the two rendered estimands. Those strings agree only
-  // by luck: the board rounds for display (`fmtValue` → `29.0`) while the server prints
-  // the value it was actually handed (`28.9822`), so one click on a density curve left
-  // the badge saying "board moved — predict again" over an answer that was current, and
-  // no amount of predicting cleared it. A warning that never goes away is a warning
-  // nobody reads. Module 4 has compared assignments all along; this matches it.
-  const stale = useMemo(() => {
-    if (!prediction) return Object.keys(assignments).length > 0
-    const matches = (answered: Record<string, unknown>, mode: string) => {
-      const pinned = Object.entries(assignments).filter(([, a]) => a.mode === mode)
-      return (
-        pinned.length === Object.keys(answered).length &&
-        pinned.every(([k, a]) => String(answered[k]) === String(a.value))
-      )
-    }
-    return !(
-      matches(prediction.evidence, 'observed') &&
-      matches(prediction.interventions, 'intervened')
-    )
-  }, [prediction, assignments])
+  const stale = useMemo(() => boardMoved(prediction, assignments), [prediction, assignments])
 
   /** Clicking a chart pins a value, keeping whatever role the node already had. */
   const onPick = useCallback(
@@ -145,6 +127,8 @@ export function InferenceModule() {
               onRelayout={() => setRelayout((n) => n + 1)}
               onClear={clearBoard}
               onPredict={predict}
+              predictStep="predict"
+              extra={<StepHint step="pin">Click a bar or a curve on any card to set a value</StepHint>}
               predictTitle="Recompute every node's distribution under the current observations and interventions"
             />
             {/* Relative + absolute: React Flow is `height: 100%`, which does not resolve

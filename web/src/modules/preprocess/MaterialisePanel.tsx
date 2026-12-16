@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useStore } from '../../stores/useStore'
 import type { GraphPatternPreview } from '../../api/client'
+import { StepButton } from '../../app/Guide'
 import { Badge, Button, Field, Icon, Info, Input, Note, Panel, StatGrid, Tabs } from '../../app/ui'
 
 /**
@@ -59,15 +60,15 @@ export function MaterialisePanel() {
             Stop
           </Button>
         ) : (
-          <Button
-            variant="primary"
+          <StepButton
+            step="materialise"
             disabled={empty}
             title={empty ? `Component ${effective} has no retained nodes to select.` : undefined}
             onClick={() => materialise(limit)}
           >
             <Icon name="play" className="text-[12px]" />
             {mat ? 'Re-run' : 'Materialise'}
-          </Button>
+          </StepButton>
         )}
         {components.length > 1 && effective !== null && (
           <Badge tone="teal" title="The connected component this query runs over. Change it in Join scope.">

@@ -1,3 +1,5 @@
+import { StepButton } from '../../app/Guide'
+import type { GuideStep } from '../../lib/guide'
 import { Badge, Button, Icon, Info, Spinner } from '../../app/ui'
 
 /**
@@ -23,6 +25,7 @@ export function CommandBar({
   onRelayout,
   onClear,
   onPredict,
+  predictStep,
   predictLabel = 'Predict',
   predictDisabled,
   predictTitle,
@@ -41,6 +44,8 @@ export function CommandBar({
   onRelayout: () => void
   onClear: () => void
   onPredict: () => void
+  /** Which guide step this board's Predict is; modules 3 and 4 share the bar. */
+  predictStep: GuideStep
   predictLabel?: string
   predictDisabled?: boolean
   predictTitle?: string
@@ -114,16 +119,16 @@ export function CommandBar({
           <Icon name="x" className="text-[12px]" />
           Clear
         </Button>
-        <Button
+        <StepButton
+          step={predictStep}
           size="sm"
-          variant="primary"
           onClick={onPredict}
           disabled={busy || predictDisabled}
           title={predictTitle}
         >
           {busy ? <Spinner className="text-[12px]" /> : <Icon name="play" className="text-[12px]" />}
           {predictLabel}
-        </Button>
+        </StepButton>
       </div>
     </div>
   )

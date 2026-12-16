@@ -46,6 +46,7 @@ src/
 ├── stores/useStore.ts        one Zustand store: project, nodes, ledger, priors, model, answers, UI
 ├── app/                      TopBar, AppShell, ExportMenu, ImportButton, modules registry, ui primitives
 ├── lib/num.ts                number/name formatting, used by every chart and card
+├── lib/guide.ts              which control is the suggested next step (pure, derived from the store)
 ├── flow/                     cards, floating edges, DAG layout, layout sync
 │   ├── DistCard.tsx          the distribution card modules 3 and 4 both render
 │   └── charts/               BarDistribution (categorical) · DensityCurve (continuous)
@@ -79,6 +80,11 @@ is `null`, which is every ordinary project.
 - **Colour is load-bearing.** teal = class/entity, amber = literal, sky = numeric, indigo =
   causal/selected/target, green = valid/observed, orange = conflict/intervened/severed, red =
   invalid/failing. Every value is defined per scheme in `tokens.css`; nothing hard-codes a hex.
+- **Filled indigo means "next step", and only one control has it.** `lib/guide.ts` derives the
+  suggested step from the store (furthest progress first), and `StepButton` / `StepHint` in
+  `app/Guide.tsx` draw it, with an arrow and "(next step)" for screen readers so colour is never
+  the only signal. A step in another module lights that module's tab. It never disables anything.
+  Don't add `variant="primary"` to a module: two filled buttons and the guide stops guiding.
 - **Tailwind extracts class names statically**, so tones are looked up as whole literals
   (`TONES` and `ROLE` in `flow/cards.tsx`) rather than built by interpolation. `` `text-${tone}` ``
   silently produces no CSS.
