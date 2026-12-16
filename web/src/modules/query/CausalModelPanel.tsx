@@ -15,6 +15,7 @@ import {
   Switch,
   Tabs,
 } from '../../app/ui'
+import { StepButton } from '../../app/Guide'
 import type { ModelKind } from '../../api/client'
 import { fmtNum } from '../../lib/num'
 
@@ -176,11 +177,8 @@ export function CausalModelPanel({ step }: { step?: string }) {
         </>
       )}
 
-      {/* Primary only until a model exists: after that the module's one primary
-          action is Predict on the board, and a second filled button here competed
-          with it (HIG toolbars › one prominent action). */}
-      <Button
-        variant={model ? 'default' : 'primary'}
+      <StepButton
+        step="train"
         className="w-full"
         disabled={!!busy || (kind === 'cbn' && cbnBlocked) || nEdges === 0}
         onClick={() => fitModel({ kind, ordinal: kind === 'scm' ? ordinal : [] })}
@@ -192,7 +190,7 @@ export function CausalModelPanel({ step }: { step?: string }) {
         {model ? 'Retrain Causal Model' : 'Train Causal Model'}{' '}
         ({nEdges} edge{nEdges === 1 ? '' : 's'}
         {model && model.kind !== kind ? `, as ${kind.toUpperCase()}` : ''})
-      </Button>
+      </StepButton>
 
       {model && (
         <>
@@ -414,14 +412,15 @@ export function EvaluationPanel() {
           </div>
         )}
       </div>
-      <Button
+      <StepButton
+        step="evaluate"
         className="w-full"
         disabled={!!busy}
         onClick={() => evaluate({ cv_splits: 5, gcm, falsify })}
       >
         <Icon name="check" className="text-[13px]" />
         {evaluation ? 'Re-evaluate' : 'Evaluate'}
-      </Button>
+      </StepButton>
 
       {!evaluation ? (
         <p className="text-[12px] text-muted">

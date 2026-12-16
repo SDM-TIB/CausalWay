@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useStore } from '../../stores/useStore'
 import { Badge, Button, Combobox, Empty, Note, Panel, Select } from '../../app/ui'
+import { StepHint } from '../../app/Guide'
 import type { ModelInfo } from '../../api/client'
 import { fmtValue, shortIri, shortName } from '../../lib/num'
 
@@ -95,6 +96,7 @@ export function UnitPanel({ step }: { step?: string }) {
         <Note tone="warn">{capabilities?.entities.reason}</Note>
       )}
 
+      <StepHint step="unit">Pick a unit to ask about</StepHint>
       {/* Searchable, naturally sorted, grouped by class. A native select listed four
           hundred `patient_N` in arrival order (…499, 21, 31…), which is not a way to
           find patient 13. */}

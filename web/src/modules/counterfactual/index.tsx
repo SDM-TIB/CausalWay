@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useStore } from '../../stores/useStore'
+import { StepHint } from '../../app/Guide'
+import { counterfactualMoved, unitMoved } from '../../lib/guide'
 import { AppShell } from '../../app/AppShell'
 import { Badge, Button, Empty, Note, Panel } from '../../app/ui'
 import { BoardLegend, QueryBoard, defaultValue, useBoardMenu } from '../query/QueryBoard'
@@ -57,7 +59,7 @@ export function CounterfactualModule() {
               inference module first.
             </Empty>
             <div className="mt-3 flex justify-center">
-              <Button variant="primary" onClick={() => setModule('inference')}>
+              <Button onClick={() => setModule('inference')}>
                 Go to inference
               </Button>
             </div>
@@ -80,7 +82,7 @@ export function CounterfactualModule() {
               question.
             </Empty>
             <div className="mt-3 flex justify-center">
-              <Button variant="primary" onClick={() => setModule('inference')}>
+              <Button onClick={() => setModule('inference')}>
                 Refit as an SCM
               </Button>
             </div>
@@ -110,19 +112,8 @@ export function CounterfactualModule() {
           .join(', ')}} | ${unitLabel})`
     : 'P(V) — choose a unit'
 
-  // A hypothetical unit has no IRI to compare, so its answer is stale when the
-  // *values* moved. Comparing `entity` alone (null === null) would have called
-  // every edit of a described unit fresh.
-  const unitChanged = observed
-    ? !cfPrediction?.hypothetical ||
-      JSON.stringify(cfPrediction.factual) !== JSON.stringify(observed)
-    : cfPrediction?.entity !== entity
-  const stale = !cfPrediction || unitChanged ||
-    JSON.stringify(Object.keys(cfPrediction.interventions).sort()) !==
-      JSON.stringify(Object.keys(hypotheticals).sort()) ||
-    Object.entries(hypotheticals).some(
-      ([k, a]) => String(cfPrediction.interventions[k]) !== String(a.value),
-    )
+  const unitChanged = unitMoved(cfPrediction, entity, observed)
+  const stale = counterfactualMoved(cfPrediction, entity, observed, hypotheticals)
 
   // The unit's own values, preferred from the answer (which reports them alongside the
   // counterfactual) and otherwise from the unit lookup, so the baseline is on the cards
@@ -158,23 +149,29 @@ export function CounterfactualModule() {
               // observational distribution, so *which* coupling answered is part of the
               // answer and cannot be dropped — but it is one word, not a paragraph.
               extra={
-                cfPrediction?.coupling && cfPrediction.entity === entity && !stale ? (
-                  <Badge
-                    tone="orange"
-                    className="shrink-0"
-                    title={
-                      'A categorical counterfactual is not identified by the observational ' +
-                      'distribution — several couplings fit the same data and disagree here. ' +
-                      'Gumbel-max fixes one, and the export records that choice.'
-                    }
-                  >
-                    {cfPrediction.coupling}
-                  </Badge>
-                ) : null
+                <>
+                  <StepHint step="hypothetical">
+                    Click a bar or a curve to set what would have been different
+                  </StepHint>
+                  {cfPrediction?.coupling && cfPrediction.entity === entity && !stale ? (
+                    <Badge
+                      tone="orange"
+                      className="shrink-0"
+                      title={
+                        'A categorical counterfactual is not identified by the observational ' +
+                        'distribution — several couplings fit the same data and disagree here. ' +
+                        'Gumbel-max fixes one, and the export records that choice.'
+                      }
+                    >
+                      {cfPrediction.coupling}
+                    </Badge>
+                  ) : null}
+                </>
               }
               onRelayout={() => setRelayout((n) => n + 1)}
               onClear={clearHypotheticals}
               onPredict={predictCounterfactual}
+              predictStep="cf-predict"
               predictLabel="Predict"
               predictDisabled={!hasUnit || nHyp === 0}
               predictTitle={

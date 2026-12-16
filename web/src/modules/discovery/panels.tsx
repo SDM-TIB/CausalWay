@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../../stores/useStore'
+import { StepButton } from '../../app/Guide'
 import { Badge, Button, Field, Icon, Info, Input, Note, Panel, Select, StatGrid, Switch } from '../../app/ui'
 
 const CONTINUOUS_NOTE =
@@ -121,10 +122,8 @@ export function MethodPanel() {
         </Field>
       </div>
 
-      {/* Bordered, not filled: module 2's one primary action is handing the curated
-          graph to inference. Three filled indigo buttons in one view also spent the
-          colour that means "causal / selected" on chrome. */}
-      <Button
+      <StepButton
+        step="run"
         className="w-full"
         disabled={!!busy || info?.disabled}
         onClick={() =>
@@ -138,7 +137,7 @@ export function MethodPanel() {
       >
         <Icon name="play" className="text-[12px]" />
         Run {method}
-      </Button>
+      </StepButton>
 
       {ctx && (
         <div className="rounded-lg border border-line bg-surface2 p-2">
@@ -291,7 +290,8 @@ export function EdgeListPanel() {
             className="w-16"
           />
         </Field>
-        <Button
+        <StepButton
+          step="select"
           size="sm"
           disabled={!!busy || !ledger?.edges.length}
           onClick={() => selectTopK(k)}
@@ -299,7 +299,7 @@ export function EdgeListPanel() {
         >
           <Icon name="check" className="text-[12px]" />
           Select top {k}
-        </Button>
+        </StepButton>
       </div>
       <ul className="-mx-1 max-h-[44vh] overflow-y-auto">
         {rows.map((e) => {
@@ -428,9 +428,9 @@ export function CuratedGraphPanel() {
               topologically invalid and the export records it as such.
             </Note>
           )}
-          <Button className="w-full" variant="primary" onClick={() => setModule('inference')}>
+          <StepButton step="handoff" className="w-full" onClick={() => setModule('inference')}>
             Take {n} edge{n === 1 ? '' : 's'} to inference
-          </Button>
+          </StepButton>
         </>
       )}
     </Panel>

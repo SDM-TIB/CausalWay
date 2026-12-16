@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useStore } from '../../stores/useStore'
 import type { NodeInfo, ObjectRole, TableLift } from '../../api/client'
+import { StepButton } from '../../app/Guide'
 import { Badge, Button, Field, Icon, Info, Input, Note, Panel, Select, StatGrid, Switch } from '../../app/ui'
 
 /**
@@ -76,13 +77,14 @@ export function SourcePanel() {
           ))}
         </Select>
       </Field>
-      <Button
+      <StepButton
+        step="load"
         className="w-full"
         disabled={!projectId || !chosen}
         onClick={() => loadSample(chosen)}
       >
         Load sample
-      </Button>
+      </StepButton>
 
       <div className="flex items-center gap-2 pt-1">
         <span className="h-px flex-1 bg-line" />

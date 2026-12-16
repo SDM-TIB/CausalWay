@@ -69,6 +69,7 @@ const PATHS: Record<string, ReactNode> = {
   ),
   check: <path d="M4.4 10.4 8 14l7.6-8" />,
   x: <path d="M5 5l10 10M15 5L5 15" />,
+  arrowRight: <path d="M4 10h12M11 5l5 5-5 5" />,
   chevron: <path d="M6 8l4 4 4-4" />,
   info: (
     <>
@@ -131,7 +132,7 @@ export function Icon({ name, className = '' }: { name: keyof typeof PATHS; class
 /* ------------------------------------------------------------------ *
  * Buttons
  * ------------------------------------------------------------------ */
-type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'default' | 'primary' | 'ghost' | 'danger'
   size?: 'sm' | 'md'
   active?: boolean

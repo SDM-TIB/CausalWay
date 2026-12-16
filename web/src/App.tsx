@@ -7,6 +7,7 @@ import { PreprocessModule } from './modules/preprocess'
 import { DiscoveryModule } from './modules/discovery'
 import { InferenceModule } from './modules/inference'
 import { CounterfactualModule } from './modules/counterfactual'
+import { GuideReveal } from './app/Guide'
 import { Empty, Panel } from './app/ui'
 
 export default function App() {
@@ -39,6 +40,7 @@ export default function App() {
       ) : (
         <CounterfactualModule />
       )}
+      <GuideReveal />
       <Toaster />
     </div>
   )

@@ -40,7 +40,8 @@ export function PreprocessModule() {
             <Empty icon="layers">
               Load a knowledge graph on the left — a bundled sample, an RDF file, or a SPARQL
               endpoint. The induced ontology appears here as a draggable diagram, and every property
-              on it becomes a candidate causal variable you can keep or drop.
+              on it becomes a candidate causal variable you can keep or drop. The filled button is always the
+              suggested next step; you can do things in any other order too.
             </Empty>
           </Panel>
         )
